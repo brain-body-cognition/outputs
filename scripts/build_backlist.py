@@ -242,7 +242,6 @@ def render_paper_page(e: dict) -> str:
     has_pdf = (ROOT / e["slug"] / "paper.pdf").exists()
     is_pub = e["status"] == "published"
     badge_text = "Published" if is_pub else "Preprint"
-    badge_cls = "badge badge-published" if is_pub else "badge badge-preprint"
     venue_label = e.get("journal") or strip_md(e["venue_md"]).split(",")[0].strip()
     if not venue_label or venue_label.lower().startswith("manuscript"):
         venue_label = "Preprint"
@@ -358,10 +357,9 @@ def render_paper_page(e: dict) -> str:
     .wp-topbar-links a {{ color: rgba(255, 255, 255, 0.78); text-decoration: none; font-weight: 500; }}
     .wp-topbar-links a:hover {{ color: #ffffff; }}
     .page-grid {{ max-width: 1120px; margin: 0 auto; padding: 2.2rem 1.5rem 4rem; display: grid; grid-template-columns: minmax(0, 740px) minmax(0, 300px); gap: 3rem; align-items: start; }}
-    .eyebrow {{ display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-size: 0.84rem; color: var(--wp-muted); margin-bottom: 0.65rem; }}
-    .badge {{ font-size: 0.72rem; font-weight: 600; padding: 0.16rem 0.56rem; border-radius: 4px; }}
-    .badge-published {{ background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }}
-    .badge-preprint {{ background: var(--wp-surface); color: var(--wp-navy); border: 1px solid var(--wp-border); }}
+    .eyebrow {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem; font-size: 0.82rem; color: var(--wp-muted); margin-bottom: 0.6rem; }}
+    .eyebrow-status {{ font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--wp-navy); }}
+    .eyebrow-sep {{ color: #94a3b8; }}
     h1 {{ font-family: var(--wp-serif); font-size: 1.95rem; line-height: 1.22; font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); margin: 0 0 0.75rem 0; }}
     .authors {{ font-size: 0.96rem; font-weight: 600; color: var(--wp-ink); margin: 0 0 0.25rem 0; }}
     .venue {{ font-size: 0.9rem; color: var(--wp-muted); margin: 0 0 1.6rem 0; }}
@@ -415,7 +413,8 @@ def render_paper_page(e: dict) -> str:
   <div class="page-grid">
     <main>
       <div class="eyebrow">
-        <span class="{badge_cls}">{badge_text}</span>
+        <span class="eyebrow-status">{badge_text}</span>
+        <span class="eyebrow-sep" aria-hidden="true">&middot;</span>
         <span>{html.escape(eyebrow_venue)}</span>
       </div>
       <h1>{html.escape(e["title"])}</h1>
@@ -634,9 +633,8 @@ def main():
                 if it.get("code_url"):
                     links.append(f'<a href="{html.escape(it["code_url"])}">Code ↗</a>')
 
-            tag_cls = "status-tag status-published" if it["status"] == "published" else "status-tag"
             cards.append(f"""      <article class="paper-card" data-status="{it["status"]}">
-        <div class="paper-meta"><span>{html.escape(it["meta_line"])}</span><span class="{tag_cls}">{it["status_label"]}</span></div>
+        <div class="paper-meta"><span>{html.escape(it["meta_line"])}</span><span class="status-label">{it["status_label"]}</span></div>
         <h3 class="paper-title"><a href="{it["slug"]}/">{html.escape(it["title"])}</a></h3>
         <p class="paper-authors">{html.escape(it["authors_display"])}</p>
         <p class="paper-summary">{it["summary_html"]}</p>
@@ -712,8 +710,7 @@ def main():
     .paper-card {{ border: 1px solid var(--wp-border); border-radius: 8px; padding: 1.25rem 1.45rem; background: #ffffff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }}
     .paper-card[hidden] {{ display: none; }}
     .paper-meta {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.8rem; color: var(--wp-muted); font-weight: 500; margin-bottom: 0.4rem; }}
-    .status-tag {{ font-size: 0.71rem; font-weight: 600; padding: 0.14rem 0.52rem; border-radius: 4px; background: var(--wp-surface); color: var(--wp-ink); border: 1px solid var(--wp-border); }}
-    .status-tag.status-published {{ background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }}
+    .status-label {{ font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--wp-muted); }}
     .paper-title {{ font-family: var(--wp-serif); font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); font-size: 1.22rem; line-height: 1.3; margin: 0 0 0.3rem 0; }}
     .paper-title a {{ color: var(--wp-ink); text-decoration: none; }}
     .paper-title a:hover {{ color: var(--wp-teal); }}
