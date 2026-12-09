@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Brain, Body &amp; Cognition Working Papers</title>
+  <meta name="description" content="About the Brain, Body &amp; Cognition Group working papers, preprints, and open web editions at the University of Hull.">
+  <link rel="icon" type="image/png" href="assets/bbc-logo.png">
+  <style>
+    :root {
+      --wp-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --wp-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --wp-navy: #0b1c31;
+      --wp-teal: #0f766e;
+      --wp-ink: #111827;
+      --wp-body: #1f2937;
+      --wp-muted: #4b5563;
+      --wp-border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--wp-sans); font-size: 16.5px; line-height: 1.72; color: var(--wp-body); background: #ffffff; -webkit-font-smoothing: antialiased; }
+    .wp-topbar { width: 100%; background: var(--wp-navy); border-bottom: 1px solid #071322; }
+    .wp-topbar-inner { max-width: 1040px; margin: 0 auto; padding: 0.7rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .wp-brand { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #ffffff; }
+    .wp-brand img { display: block; flex-shrink: 0; }
+    .wp-brand-text { display: inline-flex; align-items: baseline; gap: 0.45rem; font-size: 0.94rem; }
+    .wp-brand-name { font-weight: 600; color: #ffffff; letter-spacing: -0.01em; }
+    .wp-brand-sep { color: rgba(255, 255, 255, 0.35); }
+    .wp-brand-series { font-weight: 400; color: rgba(255, 255, 255, 0.78); }
+    .wp-topbar-links { display: inline-flex; align-items: center; gap: 1.25rem; font-size: 0.82rem; }
+    .wp-topbar-links a { color: rgba(255, 255, 255, 0.78); text-decoration: none; font-weight: 500; }
+    .wp-topbar-links a:hover, .wp-topbar-links a.active { color: #ffffff; }
+    .container { max-width: 740px; margin: 0 auto; padding: 2.6rem 1.5rem 4rem; }
+    h1 { font-size: 1.95rem; line-height: 1.2; font-weight: 750; letter-spacing: -0.025em; color: var(--wp-ink); margin: 0 0 1.4rem 0; }
+    p { margin: 0 0 1.15rem 0; }
+    a { color: var(--wp-navy); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 2.5px; }
+    a:hover { color: var(--wp-teal); text-decoration-color: var(--wp-teal); }
+    code { font-family: var(--wp-mono); font-size: 0.84em; background: #f3f4f6; padding: 0.08em 0.32em; border-radius: 4px; color: #1e293b; }
+    .back-link { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--wp-border); font-size: 0.88rem; }
+    @media (max-width: 720px) { .wp-topbar-links { display: none; } h1 { font-size: 1.55rem; } }
+  </style>
+</head>
+<body>
+  <div class="wp-topbar" role="banner">
+    <div class="wp-topbar-inner">
+      <a class="wp-brand" href="./">
+        <img src="assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="32" height="32">
+        <span class="wp-brand-text">
+          <span class="wp-brand-name">Brain, Body &amp; Cognition</span>
+          <span class="wp-brand-sep">/</span>
+          <span class="wp-brand-series">Working Papers</span>
+        </span>
+      </a>
+      <nav class="wp-topbar-links" aria-label="Group links">
+        <a class="active" href="about.html">About</a>
+        <a href="https://github.com/brain-body-cognition">GitHub</a>
+        <a href="https://brain-body-cognition.github.io/phrenic/">Phrenic</a>
+        <a href="https://brain-body-cognition.github.io/neuroresp/">NeuroResp</a>
+        <a href="https://github.com/brain-body-cognition/harp">HARP</a>
+      </nav>
+    </div>
+  </div>
+  <main class="container">
+    <h1>About</h1>
+    <p>This site collects working papers, preprints, and open web editions of published articles from the Brain, Body &amp; Cognition Group at the University of Hull, led by <a href="https://shanelindsay.github.io/">Shane Lindsay</a>.</p>
+    <p>Much of the technical work behind empirical research, including sensor benchmarks, hardware audits, replications, and null results, rarely fits well into standard journal formats or waits a long time in review. Sharing those reports here as versioned working papers makes them easy to read, test, and cite straight away. Putting our preprints and published articles on the same site keeps everything in one place with the same format.</p>
+    <p>Each entry pairs a web reading view with an archival PDF, plain Markdown, a BibTeX file, summary tables, open code, and links to interactive tools or explainers where they help. Keeping the text, tables, and metadata together makes the work easier to inspect, reuse, and index.</p>
+    <p>Entries are clearly labelled as working papers, preprints, or peer-reviewed articles. Standalone working papers use Zenodo DOIs, preprints link to their bioRxiv or PsyArXiv DOIs, and pages stay live once a paper is published in a journal.</p>
+    <p>Work here combines reproducible open-source pipelines with AI-assisted scientific workflows. Because the underlying code and data are published with each paper, every result can be checked independently. The authors are responsible for all analyses and claims.</p>
+    <p>Text and figures are licensed under CC BY 4.0 and code under MIT unless noted otherwise. Repositories, software (<code>phrenic</code>, <code>neuroresp</code>), and data archives (<code>HARP</code>) live at <a href="https://github.com/brain-body-cognition">github.com/brain-body-cognition</a>.</p>
+    <p class="back-link"><a href="./">&larr; Back to Working Papers</a></p>
+  </main>
+</body>
+</html>
