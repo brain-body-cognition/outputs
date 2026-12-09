@@ -1,0 +1,11 @@
+# Brain, Body & Cognition Working Papers
+
+> Working papers, technical benchmarks, and methodological reports from the Brain, Body & Cognition Group (University of Hull, led by Shane Lindsay). Each entry provides an HTML reading page, archival PDF, plain Markdown edition (paper.md), BibTeX bibliography, and companion data or interactive explainers.
+
+- Series index: https://brain-body-cognition.github.io/working-papers/
+- Structured catalog (JSON): https://brain-body-cognition.github.io/working-papers/catalog.json
+- Repository: https://github.com/brain-body-cognition/working-papers
+
+## Papers
+
+- [No. 2026-01: Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities](https://brain-body-cognition.github.io/working-papers/2026-01-phrenic-detection-qc/paper.md): Benchmarks phrenic v0.7.0 across capnography, spirometry-paired dual straps, ICU thoracic impedance, hold belts, and PSG, distinguishing waveform precision (Frame A) from transducer stiction and AC high-pass phase advance (Frame B). HTML: https://brain-body-cognition.github.io/working-papers/2026-01-phrenic-detection-qc/ | PDF: https://brain-body-cognition.github.io/working-papers/2026-01-phrenic-detection-qc/paper.pdf | Benchmark CSV: https://brain-body-cognition.github.io/working-papers/2026-01-phrenic-detection-qc/tables/scorecard_open.csv | Interactive simulator: https://brain-body-cognition.github.io/phrenic/

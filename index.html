@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Working Papers — Brain, Body &amp; Cognition Group</title>
+  <meta name="description" content="Working papers, technical benchmarks, and methodological reports from the Brain, Body &amp; Cognition Group at the University of Hull.">
+  <link rel="icon" type="image/png" href="assets/bbc-logo.png">
+  <link rel="alternate" type="application/json" href="catalog.json" title="Series catalog (JSON)">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Series index (llms.txt)">
+  <style>
+    :root {
+      --wp-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --wp-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --wp-navy: #0b1c31;
+      --wp-navy-hover: #163253;
+      --wp-teal: #0f766e;
+      --wp-ink: #111827;
+      --wp-body: #1f2937;
+      --wp-muted: #4b5563;
+      --wp-subtle: #6b7280;
+      --wp-border: #e5e7eb;
+      --wp-surface: #f8f9fa;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--wp-sans); font-size: 16px; line-height: 1.65; color: var(--wp-body); background: #ffffff; -webkit-font-smoothing: antialiased; }
+    .wp-topbar { width: 100%; background: var(--wp-navy); border-bottom: 1px solid #071322; }
+    .wp-topbar-inner { max-width: 1040px; margin: 0 auto; padding: 0.7rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .wp-brand { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #ffffff; }
+    .wp-brand img { display: block; flex-shrink: 0; }
+    .wp-brand-text { display: inline-flex; align-items: baseline; gap: 0.45rem; font-size: 0.94rem; }
+    .wp-brand-name { font-weight: 600; color: #ffffff; letter-spacing: -0.01em; }
+    .wp-brand-sep { color: rgba(255, 255, 255, 0.35); }
+    .wp-brand-series { font-weight: 400; color: rgba(255, 255, 255, 0.78); }
+    .wp-topbar-links { display: inline-flex; align-items: center; gap: 1.25rem; font-size: 0.82rem; }
+    .wp-topbar-links a { color: rgba(255, 255, 255, 0.78); text-decoration: none; font-weight: 500; }
+    .wp-topbar-links a:hover { color: #ffffff; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 2.4rem 1.5rem 3.5rem; }
+    .hero { max-width: 740px; margin-bottom: 2.2rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--wp-border); }
+    .hero h1 { font-size: 1.95rem; line-height: 1.2; font-weight: 750; letter-spacing: -0.025em; color: var(--wp-ink); margin: 0 0 0.65rem 0; }
+    .hero p { margin: 0; color: var(--wp-muted); font-size: 0.98rem; }
+    .hero a { color: var(--wp-navy); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 2.5px; }
+    .section-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--wp-subtle); margin: 0 0 1rem 0; }
+    .paper-list { display: flex; flex-direction: column; gap: 1.15rem; margin-bottom: 2.6rem; }
+    .paper-card { border: 1px solid var(--wp-border); border-radius: 8px; padding: 1.35rem 1.5rem; background: #ffffff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }
+    .paper-meta { font-size: 0.8rem; color: var(--wp-muted); font-weight: 500; margin-bottom: 0.45rem; }
+    .paper-title { font-size: 1.24rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 0.35rem 0; }
+    .paper-title a { color: var(--wp-ink); text-decoration: none; }
+    .paper-title a:hover { color: var(--wp-teal); }
+    .paper-authors { font-size: 0.88rem; color: var(--wp-muted); margin: 0 0 0.75rem 0; }
+    .paper-summary { font-size: 0.92rem; color: var(--wp-body); margin: 0 0 1rem 0; max-width: 78ch; }
+    .paper-summary code { font-family: var(--wp-mono); font-size: 0.84em; background: #f3f4f6; padding: 0.08em 0.32em; border-radius: 4px; color: #1e293b; }
+    .paper-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
+    .paper-links a { display: inline-flex; align-items: center; font-size: 0.8rem; font-weight: 550; padding: 0.36rem 0.78rem; border-radius: 6px; text-decoration: none; border: 1px solid #d1d5db; color: var(--wp-ink); background: #ffffff; }
+    .paper-links a.primary { background: var(--wp-navy); border-color: var(--wp-navy); color: #ffffff; }
+    .paper-links a.primary:hover { background: var(--wp-navy-hover); }
+    .paper-links a:not(.primary):hover { border-color: var(--wp-navy); }
+    .about { border-top: 1px solid var(--wp-border); padding-top: 1.6rem; max-width: 740px; font-size: 0.88rem; color: var(--wp-muted); }
+    .about h2 { font-size: 0.95rem; font-weight: 650; color: var(--wp-ink); margin: 0 0 0.45rem 0; }
+    .about p { margin: 0 0 0.75rem 0; }
+    .about a { color: var(--wp-navy); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 2px; }
+    @media (max-width: 720px) { .wp-topbar-links { display: none; } .hero h1 { font-size: 1.55rem; } .paper-card { padding: 1.1rem 1.15rem; } }
+  </style>
+</head>
+<body>
+  <div class="wp-topbar" role="banner">
+    <div class="wp-topbar-inner">
+      <a class="wp-brand" href="./">
+        <img src="assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="32" height="32">
+        <span class="wp-brand-text">
+          <span class="wp-brand-name">Brain, Body &amp; Cognition</span>
+          <span class="wp-brand-sep">/</span>
+          <span class="wp-brand-series">Working Papers</span>
+        </span>
+      </a>
+      <nav class="wp-topbar-links" aria-label="Group links">
+        <a href="https://github.com/brain-body-cognition">GitHub</a>
+        <a href="https://brain-body-cognition.github.io/phrenic/">Phrenic</a>
+        <a href="https://brain-body-cognition.github.io/neuroresp/">NeuroResp</a>
+        <a href="https://github.com/brain-body-cognition/harp">HARP</a>
+      </nav>
+    </div>
+  </div>
+  <main class="container">
+    <section class="hero">
+      <h1>Working Papers</h1>
+      <p>Bounded technical benchmarks, methodological audits, replications, and empirical notes from the Brain, Body &amp; Cognition Group at the University of Hull, led by <a href="https://shanelindsay.github.io/">Shane Lindsay</a>. Each entry publishes a web reading edition, archival PDF, plain Markdown, bibliography, and companion data or interactive explainers from a single source file.</p>
+    </section>
+    <h2 class="section-label">2026</h2>
+    <div class="paper-list">
+      <article class="paper-card">
+        <div class="paper-meta">No. 2026-01, 9 December 2026</div>
+        <h3 class="paper-title"><a href="2026-01-phrenic-detection-qc/">Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities</a></h3>
+        <p class="paper-authors">Shane Lindsay — School of Psychology and Social Work, University of Hull</p>
+        <p class="paper-summary">Benchmarks the sensor-aware respiratory detection, timing-interval, and spectral quality-control framework in <code>phrenic</code> (v0.7.0) across public multi-modality datasets, separating waveform-local precision from hardware-level stiction lag and AC high-pass phase advance.</p>
+        <div class="paper-links">
+          <a class="primary" href="2026-01-phrenic-detection-qc/">Read HTML</a>
+          <a href="2026-01-phrenic-detection-qc/paper.pdf">PDF</a>
+          <a href="2026-01-phrenic-detection-qc/paper.md">Markdown</a>
+          <a href="https://brain-body-cognition.github.io/phrenic/">Phrenic Web Simulator ↗</a>
+          <a href="https://github.com/brain-body-cognition/phrenic">Code (GitHub) ↗</a>
+        </div>
+      </article>
+    </div>
+    <section class="about">
+      <h2>About This Series</h2>
+      <p>Working papers in this series have not undergone journal peer review unless an explicit published DOI is linked on the record. Where a working paper is later published in a peer-reviewed journal, its URL remains live and is updated with the published reference and DOI.</p>
+      <p><strong>Computational workflow and oversight:</strong> Analyses, benchmarks, and manuscript drafts in this series are developed using reproducible computational pipelines and AI-assisted research workflows under the direct scientific oversight and responsibility of Shane Lindsay. Source files, structured summaries, and a machine-readable series index (<a href="catalog.json">catalog.json</a>, <a href="llms.txt">llms.txt</a>) are published openly in <a href="https://github.com/brain-body-cognition/working-papers">brain-body-cognition/working-papers</a>.</p>
+    </section>
+  </main>
+</body>
+</html>

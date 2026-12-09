@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Shane Lindsay">
+<meta name="keywords" content="respiration, breath detection, signal quality index, transducer phase lag, respiratory sinus arrhythmia, open-source software">
+
+<title>Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="paper_files/libs/clipboard/clipboard.min.js"></script>
+<script src="paper_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="paper_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="paper_files/libs/quarto-html/popper.min.js"></script>
+<script src="paper_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="paper_files/libs/quarto-html/anchor.min.js"></script>
+<link href="paper_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="paper_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="paper_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="paper_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="paper_files/libs/bootstrap/bootstrap-22e60d5854011883b3e75983f2cd4cd9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="paper_files/libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="paper_files/libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="paper_files/libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<!-- Google Scholar & Highwire Press metadata -->
+<meta name="citation_title" content="Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities">
+<meta name="citation_author" content="Lindsay, Shane">
+<meta name="citation_publication_date" content="2026/12/09">
+<meta name="citation_technical_report_institution" content="University of Hull">
+<meta name="citation_technical_report_number" content="Working Paper 2026-01">
+<meta name="citation_language" content="en-GB">
+<meta name="citation_pdf_url" content="https://brain-body-cognition.github.io/working-papers/2026-01-phrenic-detection-qc/paper.pdf">
+<!-- Add citation_doi once Zenodo working-paper DOI is minted:
+<meta name="citation_doi" content="10.5281/zenodo.XXXXXXX">
+-->
+
+<!-- Machine-readable alternates for AI research agents & indexers -->
+<link rel="alternate" type="text/markdown" href="paper.md" title="Plain Markdown edition">
+<link rel="alternate" type="application/pdf" href="paper.pdf" title="Archival PDF edition">
+<link rel="alternate" type="application/x-bibtex" href="references.bib" title="References (BibTeX)">
+
+<!-- Schema.org ScholarlyArticle JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities",
+  "alternativeHeadline": "Brain, Body & Cognition Working Paper 2026-01",
+  "datePublished": "2026-12-09",
+  "inLanguage": "en-GB",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Shane Lindsay",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "School of Psychology and Social Work, University of Hull, United Kingdom"
+      }
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Brain, Body & Cognition Group, University of Hull"
+  },
+  "keywords": [
+    "respiration",
+    "breath detection",
+    "signal quality index",
+    "transducer phase lag",
+    "respiratory sinus arrhythmia",
+    "open-source software"
+  ],
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "text/html",
+      "contentUrl": "https://brain-body-cognition.github.io/working-papers/2026-01-phrenic-detection-qc/index.html"
+    },
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://brain-body-cognition.github.io/working-papers/2026-01-phrenic-detection-qc/paper.pdf"
+    },
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://brain-body-cognition.github.io/working-papers/2026-01-phrenic-detection-qc/paper.md"
+    },
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://brain-body-cognition.github.io/working-papers/2026-01-phrenic-detection-qc/tables/scorecard_open.csv"
+    }
+  ],
+  "codeRepository": "https://github.com/brain-body-cognition/phrenic",
+  "isRelatedTo": [
+    {
+      "@type": "WebApplication",
+      "name": "Phrenic Web Interactive Respiratory Simulator",
+      "url": "https://brain-body-cognition.github.io/phrenic/"
+    }
+  ]
+}
+</script>
+
+
+<link rel="stylesheet" href="working-paper.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#method" id="toc-method" class="nav-link active" data-scroll-target="#method">Method</a>
+  <ul class="collapse">
+  <li><a href="#open-licence-benchmark-and-stress-test-cohorts" id="toc-open-licence-benchmark-and-stress-test-cohorts" class="nav-link" data-scroll-target="#open-licence-benchmark-and-stress-test-cohorts">Open-Licence Benchmark and Stress-Test Cohorts</a></li>
+  <li><a href="#sensor-aware-detection-and-uncertainty-architecture" id="toc-sensor-aware-detection-and-uncertainty-architecture" class="nav-link" data-scroll-target="#sensor-aware-detection-and-uncertainty-architecture">Sensor-Aware Detection and Uncertainty Architecture</a></li>
+  <li><a href="#timefrequency-signal-quality-and-cohort-triage" id="toc-timefrequency-signal-quality-and-cohort-triage" class="nav-link" data-scroll-target="#timefrequency-signal-quality-and-cohort-triage">Time–Frequency Signal Quality and Cohort Triage</a></li>
+  <li><a href="#comparator-protocol" id="toc-comparator-protocol" class="nav-link" data-scroll-target="#comparator-protocol">Comparator Protocol</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#cross-modality-breath-detection-performance" id="toc-cross-modality-breath-detection-performance" class="nav-link" data-scroll-target="#cross-modality-breath-detection-performance">Cross-Modality Breath Detection Performance</a></li>
+  <li><a href="#frame-a-precision-versus-frame-b-transducer-distortion" id="toc-frame-a-precision-versus-frame-b-transducer-distortion" class="nav-link" data-scroll-target="#frame-a-precision-versus-frame-b-transducer-distortion">Frame A Precision Versus Frame B Transducer Distortion</a></li>
+  <li><a href="#timing-interval-calibration-and-cardiac-abstention" id="toc-timing-interval-calibration-and-cardiac-abstention" class="nav-link" data-scroll-target="#timing-interval-calibration-and-cardiac-abstention">Timing-Interval Calibration and Cardiac Abstention</a></li>
+  <li><a href="#automated-timefrequency-quality-control-and-cohort-triage" id="toc-automated-timefrequency-quality-control-and-cohort-triage" class="nav-link" data-scroll-target="#automated-timefrequency-quality-control-and-cohort-triage">Automated Time–Frequency Quality Control and Cohort Triage</a></li>
+  </ul></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#data-and-code-availability" id="toc-data-and-code-availability" class="nav-link" data-scroll-target="#data-and-code-availability">Data and Code Availability</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content" id="quarto-document-content">
+<div class="wp-topbar" role="banner">
+  <div class="wp-topbar-inner">
+    <a class="wp-brand" href="../">
+      <img src="assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="32" height="32">
+      <span class="wp-brand-text">
+        <span class="wp-brand-name">Brain, Body &amp; Cognition</span>
+        <span class="wp-brand-sep">/</span>
+        <span class="wp-brand-series">Working Papers</span>
+      </span>
+    </a>
+    <nav class="wp-topbar-links" aria-label="Group links">
+      <a href="../">GitHub</a>
+      <a href="https://brain-body-cognition.github.io/phrenic/">Phrenic</a>
+      <a href="https://brain-body-cognition.github.io/neuroresp/">NeuroResp</a>
+      <a href="https://github.com/brain-body-cognition/harp">HARP</a>
+    </nav>
+  </div>
+</div>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities</h1>
+<p class="subtitle lead">No.&nbsp;2026-01, 9 December 2026</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Shane Lindsay </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            School of Psychology and Social Work, University of Hull, United Kingdom
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+  
+    
+  </div>
+  
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>Breath-level timing underpins research linking respiration to perception, memory, pupillometry, sleep oscillations, and clinical monitoring, yet standard open-source respiratory toolboxes treat diverse transducers as clean sinusoids, omit per-breath timing uncertainty, and rely on fragile signal-quality thresholds. We present and benchmark the sensor-aware respiratory detection and quality-control framework in phrenic (v0.7.0) across public multi-modality datasets spanning capnography, spirometry-paired dual circumference straps, intensive-care thoracic impedance, multi-state hold belts, overnight polysomnography, and standalone cardiac streams. Across modalities, separating cycle confirmation from physical turn-point backtracking and fusing chest and abdominal straps matches or outperforms BreathMetrics, NeuroKit2, Physio, and ResPy on clean resting, deep, impedance, and breath-hold recordings while revealing two distinct hardware-level timing traps: mechanical tape stiction lags true airflow, whereas hidden alternating-current high-pass filters shift belt peaks ahead of lung volume. Heuristic timing intervals track observed timing errors across most modalities, while a continuous time–frequency signal quality index paired with worst-first small-multiples contact sheets cleanly separates dead, clipped, and cardiac-locked recordings from usable traces without masking voluntary holds. Together, these findings show that transducer physics and honest quality triage now matter more than generic peak-finding heuristics for reproducible respiratory physiology.</p>
+  </div>
+</div>
+
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>respiration, breath detection, signal quality index, transducer phase lag, respiratory sinus arrhythmia, open-source software</p>
+  </div>
+</div>
+
+</header>
+
+
+<div id="wp-rail" class="wp-rail" role="complementary" aria-label="Paper details, explainers, and citation">
+  <div class="wp-card">
+    <div class="wp-card-head">Downloads</div>
+    <div class="wp-card-body">
+      <a class="wp-btn-pdf" href="paper.pdf">Download PDF</a>
+      <ul class="wp-link-list">
+        <li><a href="paper.md">Markdown</a><span class="wp-link-meta">.md</span></li>
+        <li><a href="references.bib">References</a><span class="wp-link-meta">.bib</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wp-card">
+    <div class="wp-card-head">Companions &amp; Data</div>
+    <div class="wp-card-body">
+      <ul class="wp-link-list">
+        <li><a href="https://brain-body-cognition.github.io/phrenic/">Phrenic Web Simulator</a><span class="wp-link-meta">App ↗</span></li>
+        <li><a href="https://brain-body-cognition.github.io/phrenic/docs/detection-qc/">Detection &amp; QC Guide</a><span class="wp-link-meta">Docs ↗</span></li>
+        <li><a href="https://github.com/brain-body-cognition/phrenic">phrenic v0.7.0</a><span class="wp-link-meta">GitHub ↗</span></li>
+        <li><a href="tables/scorecard_open.csv">Benchmark data</a><span class="wp-link-meta">.csv</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wp-card">
+    <div class="wp-card-head">Versions &amp; Licence</div>
+    <div class="wp-card-body">
+      <div class="wp-ver-row">
+        <div class="wp-ver-top"><span>Version v1</span><span class="wp-ver-date">9 Dec 2026</span></div>
+        <div class="wp-ver-doi">Zenodo DOI pending release</div>
+      </div>
+      <p class="wp-meta-note"><strong>Licence:</strong> CC BY 4.0 (text &amp; figures); MIT (code).</p>
+    </div>
+  </div>
+
+  <div class="wp-card">
+    <div class="wp-card-head">Citation</div>
+    <div class="wp-card-body">
+      <div class="wp-cite-row">
+        <label for="wp-cite-style">Style</label>
+        <select id="wp-cite-style" class="wp-cite-select">
+          <option value="apa" selected="">APA 7</option>
+          <option value="harvard">Harvard</option>
+          <option value="vancouver">Vancouver</option>
+          <option value="ieee">IEEE</option>
+          <option value="chicago">Chicago</option>
+        </select>
+      </div>
+      <div id="wp-cite-rendered" class="wp-cite-box">Lindsay, S. (2026). Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities (Brain, Body &amp; Cognition Working Paper 2026-01). University of Hull.</div>
+      <div class="wp-cite-actions">
+        <button type="button" id="wp-copy-cite">Copy</button>
+        <button type="button" id="wp-copy-bib">BibTeX</button>
+        <button type="button" id="wp-dl-ris">RIS</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var topbar = document.querySelector(".wp-topbar");
+  if (topbar && topbar.parentNode !== document.body) { document.body.prepend(topbar); }
+  document.querySelectorAll("figcaption").forEach(function (fc) {
+    var first = fc.firstChild;
+    if (first && first.nodeType === 3) {
+      var m = first.nodeValue.match(/^(\s*(?:Figure|Table)[\s\u00a0]+[0-9A-Za-z]+\.)([\s\S]*)$/);
+      if (m) {
+        var sp = document.createElement("strong");
+        sp.className = "wp-cap-num";
+        sp.textContent = m[1].trim();
+        first.nodeValue = m[2];
+        fc.insertBefore(sp, first);
+      }
+    }
+  });
+  var rail = document.getElementById("wp-rail");
+  var sidebar = document.getElementById("quarto-margin-sidebar");
+  var main = document.getElementById("quarto-document-content");
+  function placeRail() {
+    if (!rail || !sidebar || !main) return;
+    if (window.innerWidth >= 992) {
+      if (rail.parentNode !== sidebar) sidebar.appendChild(rail);
+    } else {
+      if (rail.parentNode !== main) main.appendChild(rail);
+    }
+  }
+  placeRail();
+  window.addEventListener("resize", placeRail);
+
+  var cites = {
+    apa: "Lindsay, S. (2026). Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities (Brain, Body & Cognition Working Paper 2026-01). University of Hull.",
+    harvard: "Lindsay, S. (2026) 'Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities', Brain, Body & Cognition Working Paper 2026-01. University of Hull.",
+    vancouver: "Lindsay S. Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities. University of Hull; 2026 Dec 9. (Brain, Body & Cognition Working Paper 2026-01).",
+    ieee: "S. Lindsay, \"Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities,\" Brain, Body & Cognition Working Paper 2026-01, Univ. of Hull, Dec. 2026.",
+    chicago: "Lindsay, Shane. 2026. \"Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities.\" Brain, Body & Cognition Working Paper 2026-01. University of Hull."
+  };
+  var bibtex = "@techreport{lindsay2026phrenic_qc,\n  author = {Lindsay, Shane},\n  title = {Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities},\n  institution = {University of Hull},\n  type = {Brain, Body & Cognition Working Paper},\n  number = {2026-01},\n  year = {2026},\n  month = dec\n}";
+  var ris = "TY  - RPRT\nAU  - Lindsay, Shane\nTI  - Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities\nT2  - Brain, Body & Cognition Working Paper\nVL  - 2026-01\nPB  - University of Hull\nPY  - 2026\nDA  - 2026/12/09\nER  - \n";
+
+  var sel = document.getElementById("wp-cite-style");
+  var box = document.getElementById("wp-cite-rendered");
+  if (sel && box) {
+    sel.addEventListener("change", function () { box.textContent = cites[sel.value] || cites.apa; });
+  }
+  function flash(btn, txt) {
+    var orig = btn.textContent; btn.textContent = txt;
+    setTimeout(function () { btn.textContent = orig; }, 1400);
+  }
+  var copyBtn = document.getElementById("wp-copy-cite");
+  if (copyBtn && box) copyBtn.addEventListener("click", function () {
+    navigator.clipboard && navigator.clipboard.writeText(box.textContent.trim()).then(function () { flash(copyBtn, "Copied"); });
+  });
+  var bibBtn = document.getElementById("wp-copy-bib");
+  if (bibBtn) bibBtn.addEventListener("click", function () {
+    navigator.clipboard && navigator.clipboard.writeText(bibtex).then(function () { flash(bibBtn, "Copied"); });
+  });
+  var risBtn = document.getElementById("wp-dl-ris");
+  if (risBtn) risBtn.addEventListener("click", function () {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ris], { type: "application/x-research-info-systems" }));
+    a.download = "lindsay2026phrenic_qc.ris";
+    a.click();
+    flash(risBtn, "Saved");
+  });
+});
+</script>
+<p>Respiration shapes neural excitability, memory reactivation, autonomic tone, and pupil dynamics on a breath-by-breath timescale <span class="citation" data-cites="goheen2023 schreiner2023 schaefer2025">(<a href="#ref-goheen2023" role="doc-biblioref">Goheen et al., 2023</a>; <a href="#ref-schaefer2025" role="doc-biblioref">Schaefer et al., 2025</a>; <a href="#ref-schreiner2023" role="doc-biblioref">Schreiner et al., 2023</a>)</span>. Testing whether a cognitive event, pupil response, or cortical oscillation locks to inhalation or exhalation requires accurate breath onset and peak timestamps across heterogeneous recording setups—from calibrated clinical capnograms and pneumotachographs to wearable inductive straps, piezo belts, and bedside thoracic impedance <span class="citation" data-cites="vitazkova2024 karpiel2025">(<a href="#ref-karpiel2025" role="doc-biblioref">Karpiel et al., 2025</a>; <a href="#ref-vitazkova2024" role="doc-biblioref">Vitazkova et al., 2024</a>)</span>.</p>
+<p>Despite rapid growth in respiratory neuroscience and wearable monitoring, widely used open-source toolboxes—including BreathMetrics <span class="citation" data-cites="noto2018">(<a href="#ref-noto2018" role="doc-biblioref">Noto et al., 2018</a>)</span>, NeuroKit2 <span class="citation" data-cites="makowski2021">(<a href="#ref-makowski2021" role="doc-biblioref">Makowski et al., 2021</a>)</span>, Khodadad’s impedance peak finder <span class="citation" data-cites="khodadad2018">(<a href="#ref-khodadad2018" role="doc-biblioref">Khodadad et al., 2018</a>)</span>, and Physio—share three structural limitations. First, most pipelines apply one smoothing and peak-picking recipe across sensors whose physical waveforms differ sharply: square-wave capnograms, zero-crossing spirometry airflow, flat-topped multi-second breath holds, and cardiogenic-rippled thoracic impedance do not share one optimal turn-point definition. Second, standard detectors return bare point timestamps without breath-level uncertainty, giving analysts no warning when a shallow or noisy turn-point is poorly localised. Third, automated quality control remains fragmented: dedicated signal-quality toolkits such as <code>vital_sqi</code> <span class="citation" data-cites="le2022">(<a href="#ref-le2022" role="doc-biblioref"><span class="nocase">Le et al.</span>, 2022</a>)</span> and pulse-oximetry quality estimators <span class="citation" data-cites="karlen2012">(<a href="#ref-karlen2012" role="doc-biblioref">Karlen et al., 2012</a>)</span> focus primarily on cardiac waveforms, leaving respiratory analysts either skipping visual verification across large cohorts or relying on uncalibrated binary thresholds that misfire on routine laboratory belts and clinical airflow.</p>
+<p>A deeper measurement problem sits beneath algorithm choice. Even when a detector pinpoints peaks on a recorded belt trace to within a few tens of milliseconds (<strong>Frame A</strong>, waveform-local accuracy), the transducer itself can diverge from true lung volume or airway flow (<strong>Frame B</strong>, physiological accuracy) by hundreds of milliseconds in <em>either</em> direction. Spring-loaded rotary circumference tapes suffer Coulomb static friction that lags true airflow onset, whereas piezo and pneumatic belts wired through causal alternating-current (AC) high-pass filters advance waveform peaks ahead of true lung volume. Without hardware-aware diagnostics, downstream cross-correlations between breathing phase and pupil diameter, EEG, or fMRI quietly inherit those hardware shifts as apparent physiological lags.</p>
+<p>Here we evaluate the sensor-aware respiratory detection, timing-interval, and automated quality-control architecture implemented in <code>phrenic</code> (v0.7.0). We benchmark breath localisation and heuristic timing-interval calibration against established open-source toolboxes across publicly accessible multi-modality cohorts, quantify Frame A versus Frame B transducer offsets across both stiction-dominated and AC-coupled hardware, and stress-test continuous time–frequency signal quality and cohort-level triage across eight open-licence multi-sensor datasets.</p>
+<section id="method" class="level1">
+<h1>Method</h1>
+<section id="open-licence-benchmark-and-stress-test-cohorts" class="level2">
+<h2 class="anchored" data-anchor-id="open-licence-benchmark-and-stress-test-cohorts">Open-Licence Benchmark and Stress-Test Cohorts</h2>
+<p>All primary accuracy benchmarks, trace visualisations, and open-licence reproductions draw on publicly accessible physiological datasets with independent physical or human ground truth. No third-party raw waveforms are redistributed; upstream accessions and DOIs are cited directly.</p>
+<ol type="1">
+<li><strong>CapnoBase anaesthesia capnography <span class="citation" data-cites="karlen2013">(<a href="#ref-karlen2013" role="doc-biblioref">Karlen et al., 2013</a>)</span>:</strong> 42 eight-minute recordings (300 Hz) of end-tidal CO₂ paired with photoplethysmography (PPG) and electrocardiography (ECG), annotated by an expert human rater for inhalation onset, exhalation onset, and waveform artefacts.</li>
+<li><strong>BIDMC intensive-care dataset <span class="citation" data-cites="pimentel2017">(<a href="#ref-pimentel2017" role="doc-biblioref">Pimentel et al., 2017</a>)</span>:</strong> 53 eight-minute bedside recordings from 46 critically ill adults (125 Hz) containing thoracic impedance, ECG, and PPG, paired with two independent human breath-peak annotators (evaluated against paired-reader consensus at ±500 ms tolerance).</li>
+<li><strong>Canterbury CPAP dataset <span class="citation" data-cites="guy2023cpap">(<a href="#ref-guy2023cpap" role="doc-biblioref">Guy et al., 2023</a>)</span>:</strong> 100 Hz calibrated Venturi spirometry airflow paired simultaneously with chest and abdominal rotary circumference tapes across quiet normal breathing (<em>n</em> = 29), deep breathing (<em>n</em> = 24), and fast voluntary panting (<em>n</em> = 30), evaluated against physical airflow inspiratory onset.</li>
+<li><strong>Canterbury stepped-PEEP dataset <span class="citation" data-cites="guy2024peep">(<a href="#ref-guy2024peep" role="doc-biblioref">Guy et al., 2024</a>)</span>:</strong> 100 Hz spirometry airflow paired with chest and abdominal rotary tapes across incremental positive end-expiratory pressure (39 live-belt participants plus one dead-strap hardware control), probing mechanical tape stiction under pressure loading.</li>
+<li><strong>Szymański four-state hold dataset <span class="citation" data-cites="szymanski2025">(<a href="#ref-szymanski2025" role="doc-biblioref">Szymański et al., 2025</a>)</span>:</strong> 12 labelled 10 Hz tensometer-belt runs (3 participants; plus 24 total tensometer recordings across voluntary pauses, holds, slow, shallow, cough, and hyperventilation protocols) with human-labelled inhalation, peak retention, exhalation, and trough retention phases.</li>
+</ol>
+<p>As a development stress test across diverse hardware, the automated quality-control layer was calibrated and visually audited across eight open-licence multi-sensor datasets totalling 189 recordings (10–400 Hz): CapnoBase (<em>n</em> = 42), BIDMC (<em>n</em> = 19), Canterbury PEEP (<em>n</em> = 19), Canterbury CPAP across normal, deep, and panting conditions (<em>n</em> = 30), Szymański (<em>n</em> = 24), awake resting DC belts with ECG (<em>n</em> = 20), awake spirometry-paired dual belts (<em>n</em> = 20), and overnight polysomnography with dual inductive belts and nasal thermistor (<em>n</em> = 15). To evaluate the awake AC high-pass diagnostic flag, cardiac respiratory sinus arrhythmia (RSA) phase lags were audited across healthy awake DC-belt recordings (<em>n</em> = 60, 57 with resolved RSA) and AC-coupled belt recordings (<em>n</em> = 60, 23 with resolved RSA), alongside an independent clinical intensive-care impedance-versus-capnography alignment check (<em>n</em> = 51).</p>
+</section>
+<section id="sensor-aware-detection-and-uncertainty-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="sensor-aware-detection-and-uncertainty-architecture">Sensor-Aware Detection and Uncertainty Architecture</h2>
+<p>The unified entry point <code>detect_respiration()</code> accepts any combination of direct respiratory channels and companion cardiac streams on independent sampling clocks, routes channels through sensor-specific physics, and returns breath landmarks, four-state phase labels (inhalation, peak dwell, exhalation, trough dwell), discrete events, per-breath quality flags, and spectral diagnostics.</p>
+<p><strong>Two-stage landmark localisation.</strong> Rather than taking raw band-pass zero-crossings or raw extrema across every sensor, <code>phrenic</code> separates <em>cycle confirmation</em> from <em>turn-point localisation</em>. Candidate breaths are first confirmed on a cardiogenic-resistant smoothed trajectory so 1 Hz heartbeat ripples during pauses or apnoeas do not split single breaths. Once a genuine breath is confirmed, each onset and peak is backtracked on the native waveform to its physical corner: interpolated zero-crossings on calibrated airflow, curvature-knee transitions on square-wave capnograms, midpoint-centred plateaux on rail-clipped impedance or belt peaks, and continuous parabolic turns on flat-topped voluntary holds.</p>
+<p><strong>Konno–Mead dual-strap fusion and polarity resolution.</strong> When simultaneous thoracic and abdominal straps are supplied, <code>detect_respiration()</code> calls <code>fuse_rip_straps()</code> (with <code>align_phase=False</code> by default) to partition rib-cage and abdominal contributions following <span class="citation" data-cites="konno1967">Konno &amp; Mead (<a href="#ref-konno1967" role="doc-biblioref">1967</a>)</span>, exclude opposite-polarity or dead channels before fusion, and fold individual-strap timing disagreement into the fused breath intervals (optional phase alignment remains available on request). When belt orientation is unknown, <code>infer_polarity()</code> aligns the respiratory waveform against companion ECG or PPG cardiac RSA, abstaining cleanly when RSA coherence is weak. In awake spontaneous breathing, the residual signed phase lag between heart-rate peak and belt peak provides a hardware-free diagnostic flag for causal AC high-pass filtering under a single-pole high-pass approximation.</p>
+<p><strong>Heuristic per-breath timing intervals.</strong> Every detected onset and inspiratory end receives a nominal 90% timing interval estimated from local waveform curvature, surrounding noise floor, sampling interval, clipped-plateau width, and—when multiple respiratory channels are present—cross-sensor onset disagreement. Intervals are calibrated on grouped development splits and evaluated out of sample on held-out participants. For standalone ECG or PPG inputs without a direct respiratory sensor, <code>phrenic</code> estimates respiratory rate with spectral intervals and explicitly abstains from breath-by-breath timing when respiratory modulation is unreliable <span class="citation" data-cites="charlton2017 charlton2018 lin2025">(<a href="#ref-charlton2017" role="doc-biblioref">Charlton et al., 2017</a>; <a href="#ref-charlton2018" role="doc-biblioref">Charlton et al., 2018</a>; <a href="#ref-lin2025" role="doc-biblioref">Lin et al., 2025</a>)</span>.</p>
+</section>
+<section id="timefrequency-signal-quality-and-cohort-triage" class="level2">
+<h2 class="anchored" data-anchor-id="timefrequency-signal-quality-and-cohort-triage">Time–Frequency Signal Quality and Cohort Triage</h2>
+<p>Standard time-domain rules miss decoupled belts carrying analogue electrical noise, whereas ordinary mean-averaged Welch spectra are easily swamped by a single belt tug. On every direct respiratory channel (omitted on the standalone cardiac-derived return path), <code>detect_respiration()</code> therefore computes a deterministic <code>SpectralQC</code> summary combining three components:</p>
+<ol type="1">
+<li><strong>Robust versus raw Welch spectra (0.05–2.5 Hz, log frequency):</strong> Comparing robust median-averaged Welch power against raw mean-averaged Welch power isolates transient motion spikes into a single high-frequency spike-lift score (dB in 0.85–2.5 Hz). Fundamental breathing frequency <code>f0</code> is selected as the strongest genuine interior local peak above 0.03 Hz (preventing detrended DC nulls or flat low-frequency AC-belt drift shelves from masquerading as slow breathing), searching 0.055–0.75 Hz on belts and impedance and expanding up to 2.40 Hz on direct airway sensors that lack cardiac pulsation.</li>
+<li><strong>Continuous Time–Frequency Signal Quality Index (SQI, 0–1):</strong> A sliding Hann short-time Fourier transform (16 s window on recordings ≥ 60 s, 2 s step) combines local harmonic purity (power concentrated around <code>f0</code> and its <code>2×f0</code> shape harmonic), local respiratory log-gain relative to the recording’s 60th-percentile clean baseline, and local non-clipped/non-loose sample validity into one continuous per-frame quality curve.</li>
+<li><strong>Cross-channel coherence and hysteresis fault masking:</strong> Whenever multiple sensors are supplied, companion respiratory channels, ECG-derived heart-rate tachograms (RSA), and PPG waveforms are normalised onto one shared log-frequency axis alongside magnitude-squared coherence at <code>f0</code>. Sustained decoupled-belt stretches are masked using Schmitt-trigger hysteresis on the smoothed 4 s log-envelope (−14 dB core lasting ≥ 26 s expanding into −10 dB shoulders with brief ≤ 5 s ripples bridged), preserving bounded voluntary breath holds while masking full decoupled dropouts. Rail clipping requires plateaux within 0.5% of the segment’s actual minimum or maximum ceiling lasting ≥ 50 ms on most direct sensors (≥ 3 samples on AC-coupled belts), and direct-airway motion checks scale against each recording’s habitual 95th-percentile high-frequency energy so blower flutter or brisk panting reversals do not trigger false censoring.</li>
+</ol>
+<p>For multi-participant studies (25 to 500+ recordings), <code>qc_record()</code> compresses each run into a ~15 KB deterministic summary with downsampled spectral thumbnails and a capped-window trace (≤ 60 s, auto-centred on each recording’s worst flagged or lowest-SQI segment). <code>save_cohort_qc_report()</code> then produces a standalone worst-first HTML triage dashboard featuring study-wide systemic alerts, normative and cohort-relative breathing-rate <em>z</em>-scores, three 5×5 small-multiples contact sheets, an offline filterable table, and version-pinned CSV/JSON provenance exports.</p>
+</section>
+<section id="comparator-protocol" class="level2">
+<h2 class="anchored" data-anchor-id="comparator-protocol">Comparator Protocol</h2>
+<p><code>phrenic</code> (v0.7.0) was evaluated head-to-head against live matched runs of NeuroKit2 (both Khodadad 2018 and BioSPPy methods), Physio, and <code>neuroresp</code> on identical recordings for BIDMC, CPAP, and PEEP, plus harmonised published comparator scores for ResPy, NeuroKit2, Physio, and BreathMetrics on all 12 Szymański runs. Nearest-neighbour bipartite event matching used dataset-specific tolerances matched to each benchmark’s reference definition: ±500 ms on CapnoBase, BIDMC impedance, and Szymański; ±750 ms on CPAP normal and deep breathing, stepped PEEP (plus a ±1,250 ms stiction-tolerant check), and BIDMC standalone ECG timing; and ±400 ms on fast CPAP panting. Empirical 90% timing-interval coverage was evaluated conditionally on matched landmarks within each evaluation window.</p>
+</section>
+</section>
+<section id="results" class="level1">
+<h1>Results</h1>
+<section id="cross-modality-breath-detection-performance" class="level2">
+<h2 class="anchored" data-anchor-id="cross-modality-breath-detection-performance">Cross-Modality Breath Detection Performance</h2>
+<p>Across the five open-licence ground-truth cohorts, sensor-aware landmarking matches or outperforms established respiratory toolboxes on clean resting, deep, impedance, capnogram, and breath-hold recordings (<a href="#fig-traces" class="quarto-xref">Figure&nbsp;1</a>; <a href="#fig-scorecard" class="quarto-xref">Figure&nbsp;2</a>; <a href="#tbl-scorecard" class="quarto-xref">Table&nbsp;1</a>). On CapnoBase anaesthesia capnograms (<em>n</em> = 42), curvature-knee backtracking achieves 0.982 mean F1 (median 0.994, 46 ms median error) on exhalation onsets and 0.953 mean F1 (70 ms error) on inhalation onsets. On BIDMC intensive-care thoracic impedance (<em>n</em> = 46 participants, 53 recordings), midpoint-centred clip handling and two-stage cardiogenic rejection reach 0.896 mean F1 (median 0.966, 48 ms error), outperforming NeuroKit2 (0.845) and Physio (0.627) and matching <code>neuroresp</code> (0.897). On an independent clinical ICU cohort (<em>n</em> = 51), after fitting a constant per-run synchronisation offset (median 176 ms) between <code>phrenic</code>’s impedance and capnogram landmarks, residual cross-modality agreement reaches 0.808 median F1 with 64 ms residual error.</p>
+<p>On spirometry-paired dual rotary circumference tapes in Canterbury CPAP, Konno–Mead fusion yields 0.972 mean F1 (76 ms error) during normal breathing and 0.949 mean F1 (105 ms error) during deep breathing, improving over every single-strap comparator (<a href="#tbl-scorecard" class="quarto-xref">Table&nbsp;1</a>). On Szymański’s 10 Hz four-state hold belt, continuous parabolic turns reach 0.904 inhalation F1 (153 ms) and 0.898 exhalation F1 (195 ms) while preserving multi-second peak holds without false ripple splitting.</p>
+<p>Across all seven comparator benchmarks, <code>phrenic</code> ranks first or second on six and avoids catastrophic modality collapse (lowest F1 0.695), whereas every live comparator drops sharply on at least one dataset (NeuroKit2-BioSPPy to 0.173, <code>neuroresp</code> to 0.313, and NeuroKit2-Khodadad to 0.642 on panting; Physio to 0.627 on ICU impedance). Two specific boundaries explain the remaining rows where another detector edges ahead. First, during extreme voluntary panting (30–145 bpm on CPAP rotary tapes, ±400 ms tolerance), <code>phrenic</code> recovers a median F1 of 0.901 (mean 0.749, 24 ms error), whereas Physio scores higher (0.898) because it omits cardiogenic-ripple suppression—the exact trade-off that hurts it on ICU impedance and breath holds. Second, on stepped-PEEP rotary tapes at ±750 ms tolerance, every live detector clusters between 0.68 and 0.75 F1 (<code>phrenic</code> 0.695, 296 ms error), reflecting transducer physics rather than missed breaths.</p>
+<div id="fig-traces" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-traces-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/fig1_trace_showcase.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1. Multi-modality trace showcase across five open-licence cohorts. (a) CapnoBase 300 Hz capnogram. (b) Canterbury CPAP fused dual rotary tapes against airflow onset. (c) BIDMC intensive-care thoracic impedance against two independent human annotators. (d) Szymański 10 Hz belt with multi-second peak holds. (e) Canterbury stepped-PEEP pressure-loaded rotary tapes. Blue circles mark detected breath onsets, red squares mark inspiratory peaks, and shaded ribbons depict nominal 90% timing intervals."><img src="figures/fig1_trace_showcase.png" class="img-fluid figure-img" style="width:100.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-traces-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1. <strong>Multi-modality trace showcase across five open-licence cohorts.</strong> <strong>(a)</strong> CapnoBase 300 Hz capnogram. <strong>(b)</strong> Canterbury CPAP fused dual rotary tapes against airflow onset. <strong>(c)</strong> BIDMC intensive-care thoracic impedance against two independent human annotators. <strong>(d)</strong> Szymański 10 Hz belt with multi-second peak holds. <strong>(e)</strong> Canterbury stepped-PEEP pressure-loaded rotary tapes. Blue circles mark detected breath onsets, red squares mark inspiratory peaks, and shaded ribbons depict nominal 90% timing intervals.
+</figcaption>
+</figure>
+</div>
+<div id="fig-scorecard" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-scorecard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/fig2_scorecard.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2. Cross-modality breath and onset detection accuracy across open-licence cohorts. Mean F1 scores compare phrenic v0.7.0 against live matched runs of NeuroKit2 (Khodadad and BioSPPy), neuroresp, and Physio—plus harmonised published comparators (†) on Szymański."><img src="figures/fig2_scorecard.png" class="img-fluid figure-img" style="width:96.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scorecard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2. <strong>Cross-modality breath and onset detection accuracy across open-licence cohorts.</strong> Mean F1 scores compare <code>phrenic</code> v0.7.0 against live matched runs of NeuroKit2 (Khodadad and BioSPPy), <code>neuroresp</code>, and Physio—plus harmonised published comparators (†) on Szymański.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-scorecard" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[36,9,7,9,9,30]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-scorecard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1. <strong>Cross-modality breath and onset detection accuracy across open-licence cohorts.</strong>
+</figcaption>
+<div aria-describedby="tbl-scorecard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 9%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Benchmark cohort (modality)</th>
+<th style="text-align: right;">phrenic</th>
+<th style="text-align: center;">Rank</th>
+<th style="text-align: right;">Err (ms)</th>
+<th style="text-align: right;">90% cov.</th>
+<th style="text-align: left;">Best other (range)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CapnoBase CO₂, exhalation (n&nbsp;=&nbsp;42)</td>
+<td style="text-align: right;"><strong>0.982</strong></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">98.4%</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CapnoBase CO₂, inhalation (n&nbsp;=&nbsp;42)</td>
+<td style="text-align: right;"><strong>0.953</strong></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">87.2%</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BIDMC ICU impedance (n&nbsp;=&nbsp;46)</td>
+<td style="text-align: right;"><strong>0.896</strong></td>
+<td style="text-align: center;">2/4</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">92.3%</td>
+<td style="text-align: left;">0.897 neuroresp (0.63–0.90)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CPAP normal, dual tapes (n&nbsp;=&nbsp;29)</td>
+<td style="text-align: right;"><strong>0.972</strong></td>
+<td style="text-align: center;"><strong>1/5</strong></td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">99.3%</td>
+<td style="text-align: left;">0.962 NK2-BioSPPy (0.94–0.96)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CPAP deep, dual tapes (n&nbsp;=&nbsp;24)</td>
+<td style="text-align: right;"><strong>0.949</strong></td>
+<td style="text-align: center;"><strong>1/5</strong></td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">98.0%</td>
+<td style="text-align: left;">0.889 NK2-Khodadad (0.87–0.89)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CPAP panting, dual tapes (n&nbsp;=&nbsp;30)</td>
+<td style="text-align: right;"><strong>0.749</strong></td>
+<td style="text-align: center;">2/5</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">0.898 Physio (0.17–0.90)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PEEP stepped, dual tapes (n&nbsp;=&nbsp;39)</td>
+<td style="text-align: right;"><strong>0.695</strong></td>
+<td style="text-align: center;">3/5</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">73.9%</td>
+<td style="text-align: left;">0.751 NK2-BioSPPy (0.68–0.75)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Szymański 10 Hz belt, inhale (n&nbsp;=&nbsp;12)†</td>
+<td style="text-align: right;"><strong>0.904</strong></td>
+<td style="text-align: center;"><strong>1/5</strong>†</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">68.9%</td>
+<td style="text-align: left;">0.834 ResPy (0.67–0.83)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Szymański 10 Hz belt, exhale (n&nbsp;=&nbsp;12)†</td>
+<td style="text-align: right;"><strong>0.898</strong></td>
+<td style="text-align: center;">2/5†</td>
+<td style="text-align: right;">195</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">0.919 NK2-Khodadad (0.75–0.92)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="wp-table-note">
+<p><em>Note.</em> Mean F1, rank among matched detectors, median absolute timing error, conditional held-out nominal 90% timing-interval coverage, and strongest comparator F1 (with full comparator range). Matching tolerances are ±500 ms (CapnoBase, BIDMC, Szymański), ±750 ms (CPAP normal/deep, PEEP), and ±400 ms (CPAP panting). †Szymański comparators use harmonised published reference runs across all 12 files.</p>
+</div>
+</section>
+<section id="frame-a-precision-versus-frame-b-transducer-distortion" class="level2">
+<h2 class="anchored" data-anchor-id="frame-a-precision-versus-frame-b-transducer-distortion">Frame A Precision Versus Frame B Transducer Distortion</h2>
+<p>Separating waveform-local timing from physical airway timing explains why stepped PEEP appears mediocre at ±750 ms. On the 39 live PEEP recordings, <code>phrenic</code> tracks true breath count closely (median breath-count ratio 0.978) and abstains cleanly on the dead-strap hardware control, yet the spring-loaded rotary tapes exhibit a median signed stiction lag of -350 ms relative to Venturi airflow onset. NeuroKit2-BioSPPy (0.751) edges ahead at ±750 ms primarily because its band-pass zero-crossing fires slightly earlier on the inspiratory flank and partially offsets that mechanical lag; widening the matching tolerance from ±750 ms to ±1,250 ms to accommodate backlash lifts fused <code>phrenic</code> accuracy to 0.833 mean F1 (median 0.938).</p>
+<p>Cardiac-RSA phase-lag auditing provides a mirror-image diagnostic flag for AC-coupled belts in awake breathing. On healthy awake DC-belt recordings (<em>n</em> = 57 of 60 with resolved RSA), heart-rate peaks align near belt peaks (median HR-minus-belt lag +3 ms; 10/60 flagged). On AC-coupled laboratory belts (<em>n</em> = 23 of 60 with resolved RSA), heart-rate peaks lag belt peaks by a median of +395 ms—consistent with an inferred single-pole causal high-pass cutoff near 0.22 Hz and triggering automatic AC phase-lead warnings on 14 of 60 recordings as a hardware-free screening check.</p>
+</section>
+<section id="timing-interval-calibration-and-cardiac-abstention" class="level2">
+<h2 class="anchored" data-anchor-id="timing-interval-calibration-and-cardiac-abstention">Timing-Interval Calibration and Cardiac Abstention</h2>
+<p>Conditional on matched landmarks within each evaluation window, out-of-sample coverage of the heuristic nominal 90% timing intervals sits near or conservatively above target wherever Frame B hardware bias is small (<a href="#fig-calibration" class="quarto-xref">Figure&nbsp;3</a>): 87.2% on CapnoBase inhalation and 92.3% (median half-width ±162 ms) on BIDMC thoracic impedance, with conservative over-coverage on CapnoBase exhalation (98.4%) and CPAP rotary tapes (98.8%, ±336 ms). Predicted interval half-width correlates positively with observed absolute timing error across held-out breaths on BIDMC (Spearman ρ = +0.33), CPAP (ρ = +0.27), and PEEP (ρ = +0.41), widening on ambiguous turns and dual-strap divergence. Where unmodelled transducer stiction (PEEP, 73.9%) or coarse 10 Hz hold elbows (Szymański across all 12 runs from 3 participants, 68.9%) dominate, coverage drops below 90%, reflecting the boundary between waveform uncertainty and hardware bias.</p>
+<p>On standalone BIDMC ECG without any respiratory channel (<em>n</em> = 53), <code>phrenic</code> returns a run-level respiratory rate estimate on 45 of 53 recordings (mean absolute error 1.43 bpm; 39/45 or 86.7% covered by its spectral rate interval) and abstains completely on the remaining 8. For breath-by-breath timing (±750 ms), <code>phrenic</code> accepts 37 of 53 recordings (median F1 0.590) and flags the remainder as rate-only or abstained.</p>
+<div id="fig-calibration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-calibration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/fig3_interval_calibration.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3. Heuristic nominal 90% timing-interval validation. (a) Conditional empirical coverage on matched held-out landmarks (all 12 runs on Szymański) and run-level standalone ECG rate intervals (bottom bar, 45/53 accepted runs) relative to the nominal 90% target. (b) Quantile-binned predicted landmark half-width against observed median absolute timing error (monotonic on BIDMC and PEEP; broadly increasing with mid-quantile dips on CPAP)."><img src="figures/fig3_interval_calibration.png" class="img-fluid figure-img" style="width:100.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-calibration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3. <strong>Heuristic nominal 90% timing-interval validation.</strong> <strong>(a)</strong> Conditional empirical coverage on matched held-out landmarks (all 12 runs on Szymański) and run-level standalone ECG rate intervals (bottom bar, 45/53 accepted runs) relative to the nominal 90% target. <strong>(b)</strong> Quantile-binned predicted landmark half-width against observed median absolute timing error (monotonic on BIDMC and PEEP; broadly increasing with mid-quantile dips on CPAP).
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="automated-timefrequency-quality-control-and-cohort-triage" class="level2">
+<h2 class="anchored" data-anchor-id="automated-timefrequency-quality-control-and-cohort-triage">Automated Time–Frequency Quality Control and Cohort Triage</h2>
+<p>As a development stress test across eight open-licence cohorts (189 recordings spanning six sensor modalities and 10–400 Hz), running the spectral SQI, fault masking, and cohort dashboard produced zero runtime failures and exposed five real-hardware edge cases (quantized spirometry peaks mislabelled as rail clips, CPAP blower flutter flagged as motion, panting peaks above 0.75 Hz, slow 4.7 bpm breathing below 0.08 Hz, and overnight sleep thermistor displacement) that were subsequently resolved and visually audited via 5×5 worst-first contact sheets (<a href="#tbl-qc" class="quarto-xref">Table&nbsp;2</a>).</p>
+<p>At the single-recording level, aligning the raw waveform pixel-for-pixel above the log-frequency spectrogram, continuous SQI strip, and overlaid multi-channel coherence makes subtle degradation unmistakable (<a href="#fig-spectral-qc" class="quarto-xref">Figure&nbsp;4</a>). On BIDMC15, an amplitude collapse at 380 s lowers SQI to 0.68 before dipping below 0.40 at 420 s alongside scattered rail-clip spectrogram flashes, while ECG heart-rate modulation (RSA coherence 0.72) and PPG baseline modulation (coherence 0.53) both lock onto the 16 bpm respiratory peak beside the separate 107 bpm cardiac pulse peak.</p>
+<p>At the cohort level, capping each 5×5 trace panel to 60 s centred on each recording’s worst segment preserves individual breath morphology across 25 participants on one screen (<a href="#fig-cohort-sheet" class="quarto-xref">Figure&nbsp;5</a>). On BIDMC ICU, worst-first sorting places heavy square-top rail clipping (<code>bidmc_16</code>, <code>bidmc_17</code>), cardiac-lock splitting (<code>bidmc_13</code>, flagged at +13.7 SD above resting norms against a 20 bpm spectral fundamental), slow mechanical pauses (<code>bidmc_05</code>), and late amplitude collapse (<code>bidmc_15</code>) in the top rows, while cleanly passing unclipped traces on the bottom row. Across all eight open-licence cohorts, hysteresis decoupled-belt masking left 0 of 24 Szymański voluntary hold and pause runs with &gt; 5% of samples marked loose, preserved 97.8% of breaths in PEEP airflow after adding the habitual-transition motion guard, and achieved 94.0–100.0% per-breath <code>qc_pass</code> retention across CPAP, Schumann, and overnight sleep PSG.</p>
+<div id="fig-spectral-qc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spectral-qc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/fig4_spectral_qc.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4. Aligned single-recording spectral quality diagnostic on an intensive-care recording (BIDMC15). Thoracic impedance, ECG, and PPG are aligned pixel-for-pixel from top to bottom: primary breathing trace with rail-clip shading, log-frequency spectrogram with detected breath-rate dots, continuous Signal Quality Index (SQI), and overlaid channel spectra with cross-channel coherence."><img src="figures/fig4_spectral_qc.png" class="img-fluid figure-img" style="width:100.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spectral-qc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4. <strong>Aligned single-recording spectral quality diagnostic on an intensive-care recording (BIDMC15).</strong> Thoracic impedance, ECG, and PPG are aligned pixel-for-pixel from top to bottom: primary breathing trace with rail-clip shading, log-frequency spectrogram with detected breath-rate dots, continuous Signal Quality Index (SQI), and overlaid channel spectra with cross-channel coherence.
+</figcaption>
+</figure>
+</div>
+<div id="fig-cohort-sheet" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cohort-sheet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="figures/fig5_cohort_traces.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5. Worst-first 5×5 cohort contact sheet across 19 open-licence BIDMC ICU recordings. Each panel displays a capped ≤ 60 s window auto-centred on that recording’s worst segment. Heavy rail clipping (top-left), cardiac-lock ripple splitting (bidmc_13), slow pauses (bidmc_05), and late amplitude loss (bidmc_15) separate visually from clean passing runs (bottom row)."><img src="figures/fig5_cohort_traces.png" class="img-fluid figure-img" style="width:100.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cohort-sheet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5. <strong>Worst-first 5×5 cohort contact sheet across 19 open-licence BIDMC ICU recordings.</strong> Each panel displays a capped ≤ 60 s window auto-centred on that recording’s worst segment. Heavy rail clipping (top-left), cardiac-lock ripple splitting (<code>bidmc_13</code>), slow pauses (<code>bidmc_05</code>), and late amplitude loss (<code>bidmc_15</code>) separate visually from clean passing runs (bottom row).
+</figcaption>
+</figure>
+</div>
+<div id="tbl-qc" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,7,12,14,37]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-qc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2. <strong>Eight-cohort quality-control development stress test across 189 open-licence recordings.</strong>
+</figcaption>
+<div aria-describedby="tbl-qc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 7%">
+<col style="width: 12%">
+<col style="width: 14%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cohort (modality)</th>
+<th style="text-align: right;">Runs</th>
+<th style="text-align: right;">Median SQI</th>
+<th style="text-align: right;">Clean breaths (<code>qc_pass</code>)</th>
+<th style="text-align: left;">Key QC audit outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CapnoBase anaesthesia (capnogram + PPG)</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">Clinical CO₂ disconnections sorted #1–#3 worst-first</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BIDMC ICU (impedance + ECG + PPG)</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">69.8%</td>
+<td style="text-align: left;">Genuine rail clipping &amp; cardiac lock caught; 4 clean runs pass</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Canterbury PEEP (airflow + dual tapes)</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0.84</td>
+<td style="text-align: right;">97.8%</td>
+<td style="text-align: left;">0/19 false motion/clip warnings; dead strap &amp; tail dropout caught</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Canterbury CPAP norm / deep / pant</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0.99–1.00</td>
+<td style="text-align: right;">95.4–100.0%</td>
+<td style="text-align: left;">0/30 false clip/motion warnings across 30–145 bpm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Szymański 2025 (10 Hz hold belt)</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">0/24 voluntary hold/pause runs with &gt; 5% marked loose</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Schumann awake rest (DC belt + ECG)</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">98.8%</td>
+<td style="text-align: left;">0/20 false rate mismatches, including 4.7 bpm slow breathing</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Synchrony awake (airflow + dual RIP)</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">All 4 noisy/flatline runs sorted #1–#4 worst-first</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BOAS overnight sleep PSG (dual RIP + therm)</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0.90</td>
+<td style="text-align: right;">94.0%</td>
+<td style="text-align: left;">Electrical burst sorted #1; sleep apnoeas preserved cleanly</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="wp-table-note">
+<p><em>Note.</em> Recordings span six sensor modalities (10–400 Hz) audited across spectral SQI, hysteresis fault masking, and worst-first 5×5 contact sheets. Dashes indicate cohorts where per-breath <code>qc_pass</code> retention is not applicable or reported at the run level.</p>
+</div>
+</section>
+</section>
+<section id="discussion" class="level1">
+<h1>Discussion</h1>
+<p>Three conclusions emerge from benchmarking respiratory detection and quality control across real clinical, sleep, scanner, and laboratory hardware. First, adapting landmark rules to sensor physics—separating cardiogenic-resistant cycle confirmation from physical corner backtracking and fusing dual straps—resolves most of the failure modes that break generic peak finders across capnography, thoracic impedance, multi-second holds, and deep breathing. Second, once waveform-local timing reaches roughly tens of milliseconds, <strong>transducer physics becomes the dominant source of timing error</strong>. Both mechanical tape stiction and hidden causal AC high-pass filters shift respiratory landmarks by hundreds of milliseconds in opposite directions without degrading waveform cleanliness. Surfacing cardiac-RSA phase lag in awake spontaneous breathing offers researchers a practical, hardware-free check before interpreting fine-grained phase coupling in pupillometry, EEG, or neuroimaging. Third, combining a continuous time–frequency SQI with worst-first 5×5 capped-window contact sheets bridges the gap between blind automated exclusion and infeasible manual review across studies of tens to hundreds of participants.</p>
+<p>Several honest boundaries remain. First, protecting resting and clinical traces from cardiogenic ripple splitting inevitably limits recall during extreme voluntary panting, where simpler zero-crossing detectors remain competitive; users studying hyperventilation or sprint exercise should rely on direct airway channels where the spectral band expands cleanly without cardiac ambiguity. Second, anchoring belt polarity and AC phase lead to cardiac RSA holds cleanly in healthy awake spontaneous breathing, whereas blunted or baroreflex-shifted RSA in critically ill or positively ventilated patients means cardiac-phase diagnostics must stay scoped to spontaneous awake cohorts and abstain when RSA coherence is weak. Third, a multi-second STFT window excels at catching decoupled belts, flatlines, broadband tugs, and rate mismatches, but naturally averages over brief sub-second capnogram blips; pairing spectral SQI with per-breath <code>qc_flags</code> and visual inspection of flagged 60 s windows covers both timescales. Finally, exploratory transient labels such as coughs and swallows still await prospective human-annotated ground truth before clinical or behavioural use.</p>
+</section>
+<section id="data-and-code-availability" class="level1">
+<h1>Data and Code Availability</h1>
+<p>The open-source <code>phrenic</code> package (v0.7.0, MIT licence), including the detector, spectral SQI, cohort contact-sheet engine, and deterministic open-licence documentation figure script, is publicly available at <a href="https://github.com/brain-body-cognition/phrenic" class="uri">https://github.com/brain-body-cognition/phrenic</a>. All primary benchmark datasets are publicly available from their upstream archives: CapnoBase (<a href="https://doi.org/10.5683/SP2/NLB8IT" class="uri">https://doi.org/10.5683/SP2/NLB8IT</a>), BIDMC (<a href="https://physionet.org/content/bidmc/1.0.0/" class="uri">https://physionet.org/content/bidmc/1.0.0/</a>), Canterbury CPAP (<a href="https://doi.org/10.13026/25q9-y416" class="uri">https://doi.org/10.13026/25q9-y416</a>), Canterbury PEEP (<a href="https://doi.org/10.1016/j.dib.2024.110386" class="uri">https://doi.org/10.1016/j.dib.2024.110386</a>), and Szymański et al.&nbsp;(<a href="https://doi.org/10.1038/s41597-025-04625-5" class="uri">https://doi.org/10.1038/s41597-025-04625-5</a>). Summary benchmark CSV tables and the YAML-wired table/figure regeneration script accompany this working paper.</p>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-charlton2018" class="csl-entry" role="listitem">
+Charlton, P. H., Birrenkott, D. A., Bonnici, T., Pimentel, M. A. F., Johnson, A. E. W., Alastruey, J., Tarassenko, L., Watkinson, P. J., Beale, R., &amp; Clifton, D. A. (2018). Breathing rate estimation from the electrocardiogram and photoplethysmogram: A review. <em>IEEE Reviews in Biomedical Engineering</em>, <em>11</em>, 2–20. <a href="https://doi.org/10.1109/rbme.2017.2763681">https://doi.org/10.1109/rbme.2017.2763681</a>
+</div>
+<div id="ref-charlton2017" class="csl-entry" role="listitem">
+Charlton, P. H., Bonnici, T., Tarassenko, L., Alastruey, J., Clifton, D. A., Beale, R., &amp; Watkinson, P. J. (2017). Extraction of respiratory signals from the electrocardiogram and photoplethysmogram: Technical and physiological determinants. <em>Physiological Measurement</em>, <em>38</em>(5), 669–690. <a href="https://doi.org/10.1088/1361-6579/aa670e">https://doi.org/10.1088/1361-6579/aa670e</a>
+</div>
+<div id="ref-goheen2023" class="csl-entry" role="listitem">
+Goheen, J., Anderson, J. A. E., Zhang, J., &amp; Northoff, G. (2023). From lung to brain: Respiration modulates neural and mental activity. <em>Neuroscience Bulletin</em>, <em>39</em>(10), 1577–1590. <a href="https://doi.org/10.1007/s12264-023-01070-5">https://doi.org/10.1007/s12264-023-01070-5</a>
+</div>
+<div id="ref-guy2024peep" class="csl-entry" role="listitem">
+Guy, E. F. S., Flett, I. L., Clifton, J. A., Calje-van der Klei, T., Chen, R., Knopp, J. L., Möller, K., &amp; Chase, J. G. (2024). Pulmonary function testing dataset of pressure and flow, dynamic circumference, heart rate, and aeration monitoring. <em>Data in Brief</em>, <em>54</em>, 110386. <a href="https://doi.org/10.1016/j.dib.2024.110386">https://doi.org/10.1016/j.dib.2024.110386</a>
+</div>
+<div id="ref-guy2023cpap" class="csl-entry" role="listitem">
+Guy, E. F. S., Knopp, J., Lerios, T., &amp; Chase, J. G. (2023). <em>Pressure, flow, and dynamic thoraco-abdominal circumferences data for adults breathing under CPAP therapy (version 1.0.0)</em>. PhysioNet. <a href="https://doi.org/10.13026/25q9-y416">https://doi.org/10.13026/25q9-y416</a>
+</div>
+<div id="ref-karlen2013" class="csl-entry" role="listitem">
+Karlen, W., Raman, S., Ansermino, J. M., &amp; Dumont, G. A. (2013). Multiparameter respiratory rate estimation from the photoplethysmogram. <em>IEEE Transactions on Biomedical Engineering</em>, <em>60</em>(7), 1946–1953. <a href="https://doi.org/10.1109/tbme.2013.2246160">https://doi.org/10.1109/tbme.2013.2246160</a>
+</div>
+<div id="ref-karlen2012" class="csl-entry" role="listitem">
+Karlen, W., Kobayashi, K., Ansermino, J. M., &amp; Dumont, G. A. (2012). Photoplethysmogram signal quality estimation using repeated gaussian filters and cross-correlation. <em>Physiological Measurement</em>, <em>33</em>(10), 1617–1629. <a href="https://doi.org/10.1088/0967-3334/33/10/1617">https://doi.org/10.1088/0967-3334/33/10/1617</a>
+</div>
+<div id="ref-karpiel2025" class="csl-entry" role="listitem">
+Karpiel, I., Mysiński, M., Olesz, K., &amp; Czerw, M. (2025). Overview of respiratory sensor solutions to support patient diagnosis and monitoring. <em>Sensors</em>, <em>25</em>(4), 1078. <a href="https://doi.org/10.3390/s25041078">https://doi.org/10.3390/s25041078</a>
+</div>
+<div id="ref-khodadad2018" class="csl-entry" role="listitem">
+Khodadad, D., Nordebo, S., Müller, B., Waldmann, A., Yerworth, R., Becher, T., Frerichs, I., Sophocleous, L., Kaam, A. van, Miedema, M., Seifnaraghi, N., &amp; Bayford, R. (2018). Optimized breath detection algorithm in electrical impedance tomography. <em>Physiological Measurement</em>, <em>39</em>(9), 094001. <a href="https://doi.org/10.1088/1361-6579/aad7e6">https://doi.org/10.1088/1361-6579/aad7e6</a>
+</div>
+<div id="ref-konno1967" class="csl-entry" role="listitem">
+Konno, K., &amp; Mead, J. (1967). Measurement of the separate volume changes of rib cage and abdomen during breathing. <em>Journal of Applied Physiology</em>, <em>22</em>(3), 407–422. <a href="https://doi.org/10.1152/jappl.1967.22.3.407">https://doi.org/10.1152/jappl.1967.22.3.407</a>
+</div>
+<div id="ref-le2022" class="csl-entry" role="listitem">
+<span class="nocase">Le, V.-K. D., Ho, H. B., Karolcik, S., Hernandez, B., Greeff, H., Nguyen, V. H., Phan, N. Q. K., Le, T. P., Thwaites, L., Georgiou, P., Clifton, D., &amp; the Vietnam ICU Translational Applications Laboratory (VITAL) Investigators</span>. (2022). Vital_sqi: A python package for physiological signal quality control. <em>Frontiers in Physiology</em>, <em>13</em>, 1020458. <a href="https://doi.org/10.3389/fphys.2022.1020458">https://doi.org/10.3389/fphys.2022.1020458</a>
+</div>
+<div id="ref-lin2025" class="csl-entry" role="listitem">
+Lin, Y., Song, X., Zhao, Y., Zhang, C., &amp; Ding, X. (2025). Continuous respiratory rate monitoring through temporal fusion of ECG and PPG signals. <em>PLOS One</em>, <em>20</em>(6), e0325307. <a href="https://doi.org/10.1371/journal.pone.0325307">https://doi.org/10.1371/journal.pone.0325307</a>
+</div>
+<div id="ref-makowski2021" class="csl-entry" role="listitem">
+Makowski, D., Pham, T., Lau, Z. J., Brammer, J. C., Lespinasse, F., Pham, H., Schölzel, C., &amp; Chen, S. H. A. (2021). NeuroKit2: A python toolbox for neurophysiological signal processing. <em>Behavior Research Methods</em>, <em>53</em>(4), 1689–1696. <a href="https://doi.org/10.3758/s13428-020-01516-y">https://doi.org/10.3758/s13428-020-01516-y</a>
+</div>
+<div id="ref-noto2018" class="csl-entry" role="listitem">
+Noto, T., Zhou, G., Schuele, S., Templer, J., &amp; Zelano, C. (2018). Automated analysis of breathing waveforms using BreathMetrics: A respiratory signal processing toolbox. <em>Chemical Senses</em>, <em>43</em>(8), 583–597. <a href="https://doi.org/10.1093/chemse/bjy045">https://doi.org/10.1093/chemse/bjy045</a>
+</div>
+<div id="ref-pimentel2017" class="csl-entry" role="listitem">
+Pimentel, M. A. F., Johnson, A. E. W., Charlton, P. H., Birrenkott, D., Watkinson, P. J., Tarassenko, L., &amp; Clifton, D. A. (2017). Toward a robust estimation of respiratory rate from pulse oximeters. <em>IEEE Transactions on Biomedical Engineering</em>, <em>64</em>(8), 1914–1923. <a href="https://doi.org/10.1109/tbme.2016.2613124">https://doi.org/10.1109/tbme.2016.2613124</a>
+</div>
+<div id="ref-schaefer2025" class="csl-entry" role="listitem">
+Schaefer, M., Mathôt, S., Lundqvist, M., Lundström, J. N., &amp; Arshamian, A. (2025). The pupillary respiratory‐phase response: Pupil size is smallest around inhalation onset and largest during exhalation. <em>The Journal of Physiology</em>, <em>603</em>(6), 1607–1625. <a href="https://doi.org/10.1113/JP287205">https://doi.org/10.1113/JP287205</a>
+</div>
+<div id="ref-schreiner2023" class="csl-entry" role="listitem">
+Schreiner, T., Petzka, M., Staudigl, T., &amp; Staresina, B. P. (2023). Respiration modulates sleep oscillations and memory reactivation in humans. <em>Nature Communications</em>, <em>14</em>(1), 8351. <a href="https://doi.org/10.1038/s41467-023-43450-5">https://doi.org/10.1038/s41467-023-43450-5</a>
+</div>
+<div id="ref-szymanski2025" class="csl-entry" role="listitem">
+Szymański, J., Szefler, M., Karski, K., Krawczak, F., &amp; Jankowski, D. (2025). Parallel datasets for classification of respiratory rhythm phases. <em>Scientific Data</em>, <em>12</em>(1), 346. <a href="https://doi.org/10.1038/s41597-025-04625-5">https://doi.org/10.1038/s41597-025-04625-5</a>
+</div>
+<div id="ref-vitazkova2024" class="csl-entry" role="listitem">
+Vitazkova, D., Foltan, E., Kosnacova, H., Micjan, M., Donoval, M., Kuzma, A., Kopani, M., &amp; Vavrinsky, E. (2024). Advances in respiratory monitoring: A comprehensive review of wearable and remote technologies. <em>Biosensors</em>, <em>14</em>(2), 90. <a href="https://doi.org/10.3390/bios14020090">https://doi.org/10.3390/bios14020090</a>
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
