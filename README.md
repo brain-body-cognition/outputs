@@ -4,7 +4,7 @@ Live site: **https://brain-body-cognition.github.io/papers/**
 
 Working papers, preprints, and open web editions of published articles from the Brain, Body & Cognition Group at the University of Hull, led by [Shane Lindsay](https://shanelindsay.github.io/).
 
-Each working paper includes a web reading edition (`index.html`), an archival PDF (`paper.pdf`), plain Markdown (`paper.md`), a BibTeX bibliography (`references.bib`), and accompanying summary data or scripts. Series indexes are available in `catalog.json` and `llms.txt`.
+This repository hosts the published web reading editions (`index.html`), archival PDFs (`paper.pdf`), plain Markdown (`paper.md`), and BibTeX bibliographies (`references.bib`) for papers in the series; each entry links directly to its own code and data repository. Series indexes live in `catalog.json` and `llms.txt`.
 
 ## Papers
 
