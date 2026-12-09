@@ -313,17 +313,6 @@ def render_paper_page(e: dict) -> str:
         )
     )
 
-    note_parts = []
-    if has_pdf:
-        note_parts.append('Read the full text via the <a href="paper.pdf">archived PDF</a>')
-    if e.get("doi"):
-        if note_parts:
-            note_parts.append(f'or the <a href="https://doi.org/{html.escape(e["doi"])}">official record (DOI)</a>')
-        else:
-            note_parts.append(f'Read via the <a href="https://doi.org/{html.escape(e["doi"])}">official record (DOI)</a>')
-    elif e.get("osf"):
-        note_parts.append(f'View materials and manuscript on <a href="{html.escape(e["osf"])}">OSF</a>')
-    note_sentence = "This entry is archived as an abstract and PDF edition. " + (" ".join(note_parts) + "." if note_parts else "")
 
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
@@ -379,9 +368,7 @@ def render_paper_page(e: dict) -> str:
     .abstract-box {{ background: var(--wp-surface); border: 1px solid var(--wp-border); border-radius: 8px; padding: 1.35rem 1.5rem; margin-bottom: 1.6rem; }}
     .abstract-label {{ font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--wp-muted); margin: 0 0 0.65rem 0; }}
     .abstract-box p {{ margin: 0; font-size: 0.96rem; line-height: 1.72; color: var(--wp-body); }}
-    .pdf-note {{ font-size: 0.88rem; color: var(--wp-muted); padding-top: 1.1rem; border-top: 1px solid var(--wp-border); }}
-    .pdf-note a {{ color: var(--wp-teal); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 2px; }}
-    .back-row {{ margin-top: 0.8rem; font-size: 0.86rem; }}
+    .back-row {{ margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--wp-border); font-size: 0.86rem; }}
     .back-row a {{ color: var(--wp-teal); text-decoration: none; font-weight: 500; }}
     .back-row a:hover {{ text-decoration: underline; }}
     .rail {{ display: flex; flex-direction: column; gap: 1rem; position: sticky; top: 1.25rem; min-width: 0; }}
@@ -438,7 +425,6 @@ def render_paper_page(e: dict) -> str:
         <div class="abstract-label">Abstract</div>
         <p>{html.escape(e["abstract"])}</p>
       </section>
-      <p class="pdf-note">{note_sentence}</p>
       <p class="back-row"><a href="../">&larr; Back to all papers</a></p>
     </main>
     <aside class="rail" aria-label="Downloads and citation">
