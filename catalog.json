@@ -123,7 +123,7 @@
       }
     },
     {
-      "id": "lindsay-2026-sleep-associative-inference",
+      "id": "wibroe-2026-sleep-associative-inference",
       "status": "preprint",
       "peer_reviewed": false,
       "edition": "abstract-pdf",
@@ -131,13 +131,13 @@
       "date": "2026",
       "title": "No evidence that overnight sleep improves associative inference",
       "authors": [
-        "Lindsay, S., & Wibroe, J."
+        "Wibroe, J., & Lindsay, S."
       ],
       "doi": "10.31234/osf.io/836jh_v1",
       "urls": {
-        "html": "https://brain-body-cognition.github.io/papers/lindsay-2026-sleep-associative-inference/",
-        "bibtex": "https://brain-body-cognition.github.io/papers/lindsay-2026-sleep-associative-inference/paper.bib",
-        "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2026-sleep-associative-inference/paper.pdf",
+        "html": "https://brain-body-cognition.github.io/papers/wibroe-2026-sleep-associative-inference/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/wibroe-2026-sleep-associative-inference/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/wibroe-2026-sleep-associative-inference/paper.pdf",
         "doi": "https://doi.org/10.31234/osf.io/836jh_v1",
         "psyarxiv": "https://osf.io/preprints/psyarxiv/836jh_v1/",
         "code": "https://github.com/brain-body-cognition/sleep-associative-inference",

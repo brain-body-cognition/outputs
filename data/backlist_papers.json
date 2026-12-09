@@ -1255,10 +1255,10 @@
     "pages": ""
   },
   {
-    "slug": "lindsay-2026-sleep-associative-inference",
+    "slug": "wibroe-2026-sleep-associative-inference",
     "status": "preprint",
     "year": 2026,
-    "authors_apa": "Lindsay, S., & Wibroe, J.",
+    "authors_apa": "Wibroe, J., & Lindsay, S.",
     "title": "No evidence that overnight sleep improves associative inference",
     "venue_md": "*Manuscript under review*",
     "doi": "10.31234/osf.io/836jh_v1",
@@ -1266,7 +1266,7 @@
     "psyarxiv": "https://osf.io/preprints/psyarxiv/836jh_v1/",
     "osf": null,
     "paper_url": null,
-    "cite_md": "Lindsay, S., & Wibroe, J. (Under review). No evidence that overnight sleep improves associative inference. *Manuscript under review*.",
+    "cite_md": "Wibroe, J., & Lindsay, S. (Under review). No evidence that overnight sleep improves associative inference. *Manuscript under review*.",
     "code_url": "https://github.com/brain-body-cognition/sleep-associative-inference",
     "abstract": "Sleep can help preserve learned associations, but evidence that it also helps people draw new inferences from them is mixed. We tested both outcomes in the same task, comparing performance after a 12-hour overnight interval with performance after a daytime interval of the same length. In an online experiment, participants learned overlapping object pairs (A-B and B-C) and were tested on them immediately and again after the delay. Only at the delayed test were they asked to infer the relationship between objects linked through the shared item (A-C). We analysed accuracy and response times using Bayesian multilevel models. Memory for the learned pairs declined in both groups, and inference accuracy remained close to chance. Inferences were more likely to be correct when participants also recognised both of the pairs needed to make them. Overall, the results gave no clear evidence of an overnight benefit for memory or inference and were consistent with participants retrieving and combining the learned pairs at test.",
     "abstract_source": "pdf_or_preprint",

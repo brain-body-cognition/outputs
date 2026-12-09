@@ -128,12 +128,27 @@ EXTRACTED_ABSTRACTS = {
 
 PREPRINT_DOIS = {
     "terry-2026-fault-in-our-stars": "10.31234/osf.io/gzucd_v2",
-    "lindsay-2026-sleep-associative-inference": "10.31234/osf.io/836jh_v1",
+    "wibroe-2026-sleep-associative-inference": "10.31234/osf.io/836jh_v1",
 }
 
 ZENODO_URLS = {
-    "lindsay-2026-sleep-associative-inference": "https://doi.org/10.5281/zenodo.25009472",
+    "wibroe-2026-sleep-associative-inference": "https://doi.org/10.5281/zenodo.25009472",
 }
+
+ENTRY_OVERRIDES = {
+    "lindsay-2026-sleep-associative-inference": {
+        "slug": "wibroe-2026-sleep-associative-inference",
+        "authors_apa": "Wibroe, J., & Lindsay, S.",
+        "cite_md": "Wibroe, J., & Lindsay, S. (Under review). No evidence that overnight sleep improves associative inference. *Manuscript under review*.",
+    },
+}
+
+def preprint_venue_label(e: dict) -> str:
+    if e.get("psyarxiv") or (e.get("doi") and "osf.io" in e["doi"]):
+        return f"PsyArXiv, {e['year']}"
+    if e.get("osf"):
+        return f"OSF, {e['year']}"
+    return f"Under review, {e['year']}"
 
 def md_italics_to_html(text: str) -> str:
     esc = html.escape(text)
@@ -250,7 +265,7 @@ def render_paper_page(e: dict) -> str:
     venue_label = e.get("journal") or strip_md(e["venue_md"]).split(",")[0].strip()
     if not venue_label or venue_label.lower().startswith("manuscript"):
         venue_label = "Preprint"
-    eyebrow_venue = f"{venue_label}, {e['year']}" if is_pub else f"Preprint, {e['year']}"
+    eyebrow_venue = f"{venue_label}, {e['year']}" if is_pub else preprint_venue_label(e)
     authors_disp = format_authors_display(e)
     apa_plain = make_apa_plain(e)
     apa_html = md_italics_to_html(e["cite_md"]).rstrip(".") + (
@@ -492,8 +507,14 @@ def render_paper_page(e: dict) -> str:
 def main():
     entries = json.loads(RAW_JSON.read_text("utf-8"))
     for e in entries:
+        orig_slug = e["slug"]
+        if orig_slug in ENTRY_OVERRIDES:
+            e.update(ENTRY_OVERRIDES[orig_slug])
         if e["slug"] in EXTRACTED_ABSTRACTS:
             e["abstract"] = EXTRACTED_ABSTRACTS[e["slug"]]
+            e["abstract_source"] = "pdf_or_preprint"
+        elif orig_slug in EXTRACTED_ABSTRACTS:
+            e["abstract"] = EXTRACTED_ABSTRACTS[orig_slug]
             e["abstract_source"] = "pdf_or_preprint"
         if e["slug"] in PREPRINT_DOIS and not e.get("doi"):
             e["doi"] = PREPRINT_DOIS[e["slug"]]
@@ -522,7 +543,7 @@ def main():
         "edition": "full-web",
         "year": 2026,
         "date": "2026-12-09",
-        "meta_line": "Working Paper 2026-01, 9 December 2026",
+        "meta_line": "No. 2026-01, 9 December 2026",
         "status_label": "Working paper",
         "title": "Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities",
         "authors_display": "Shane Lindsay, University of Hull",
@@ -561,7 +582,7 @@ def main():
         venue_short = e.get("journal") or strip_md(e["venue_md"]).split(",")[0].strip()
         if not venue_short or venue_short.lower().startswith("manuscript"):
             venue_short = "Preprint / under review"
-        meta_line = f"{venue_short}, {e['year']}" if is_pub else f"Preprint, {e['year']}"
+        meta_line = f"{venue_short}, {e['year']}" if is_pub else preprint_venue_label(e)
         urls = {
             "html": f"{SITE_URL}{e['slug']}/",
             "bibtex": f"{SITE_URL}{e['slug']}/paper.bib",
