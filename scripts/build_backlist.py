@@ -144,7 +144,7 @@ ENTRY_OVERRIDES = {
 }
 
 def preprint_venue_label(e: dict) -> str:
-    if e.get("psyarxiv") or (e.get("doi") and "osf.io" in e["doi"]):
+    if e.get("psyarxiv") or (e.get("doi") and ("osf.io" in e["doi"] or e["doi"].startswith("10.31234/"))):
         return f"PsyArXiv, {e['year']}"
     if e.get("osf"):
         return f"OSF, {e['year']}"
@@ -315,7 +315,7 @@ def render_paper_page(e: dict) -> str:
     if e.get("doi"):
         lbl = "Publisher version" if is_pub else "Preprint DOI"
         rail_links.append(f'<li><a href="https://doi.org/{html.escape(e["doi"])}">{lbl}</a><span class="link-meta">DOI ↗</span></li>')
-    if e.get("psyarxiv") and (not e.get("doi") or "osf.io" not in e["doi"]):
+    if e.get("psyarxiv") and (not e.get("doi") or ("osf.io" not in e["doi"] and not e["doi"].startswith("10.31234/"))):
         rail_links.append(f'<li><a href="{html.escape(e["psyarxiv"])}">PsyArXiv preprint</a><span class="link-meta">OSF ↗</span></li>')
     if e.get("osf"):
         rail_links.append(f'<li><a href="{html.escape(e["osf"])}">OSF materials</a><span class="link-meta">OSF ↗</span></li>')
@@ -505,7 +505,7 @@ def render_paper_page(e: dict) -> str:
 """
 
 def main():
-    src_json = RAW_JSON if RAW_JSON.exists() else DATA_JSON
+    src_json = DATA_JSON
     entries = json.loads(src_json.read_text("utf-8"))
     for e in entries:
         orig_slug = e["slug"]

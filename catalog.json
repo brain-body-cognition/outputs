@@ -97,6 +97,27 @@
       ]
     },
     {
+      "id": "lindsay-2026-single-correlation-variance",
+      "status": "preprint",
+      "peer_reviewed": false,
+      "edition": "abstract-pdf",
+      "year": 2026,
+      "date": "2026",
+      "title": "Why a Single Correlation Misstates Effect Variance in Within-Participant Designs",
+      "authors": [
+        "Shane Lindsay"
+      ],
+      "doi": "10.31234/r5spf",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/lindsay-2026-single-correlation-variance/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/lindsay-2026-single-correlation-variance/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2026-single-correlation-variance/paper.pdf",
+        "doi": "https://doi.org/10.31234/r5spf",
+        "psyarxiv": "https://www.psyarxiv.org/preprint/r5spf",
+        "code": "https://github.com/shanelindsay/single-correlation-variance"
+      }
+    },
+    {
       "id": "lucas-2026-novel-words-mouse-tracking",
       "status": "preprint",
       "peer_reviewed": false,
