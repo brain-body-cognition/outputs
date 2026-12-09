@@ -358,11 +358,10 @@ def render_paper_page(e: dict) -> str:
     .wp-topbar-links a {{ color: rgba(255, 255, 255, 0.78); text-decoration: none; font-weight: 500; }}
     .wp-topbar-links a:hover {{ color: #ffffff; }}
     .page-grid {{ max-width: 1120px; margin: 0 auto; padding: 2.2rem 1.5rem 4rem; display: grid; grid-template-columns: minmax(0, 740px) minmax(0, 300px); gap: 3rem; align-items: start; }}
-    .eyebrow {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem; font-size: 0.82rem; color: var(--wp-muted); margin-bottom: 0.6rem; }}
+    .eyebrow {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem; font-size: 0.82rem; color: var(--wp-muted); margin-bottom: 0.6rem; }}
     .eyebrow-status {{ font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--wp-navy); }}
     .eyebrow-status.status-published {{ color: var(--wp-teal); }}
     .eyebrow-status.status-preprint {{ color: #1e40af; }}
-    .eyebrow-sep {{ color: #94a3b8; }}
     h1 {{ font-family: var(--wp-serif); font-size: 1.95rem; line-height: 1.22; font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); margin: 0 0 0.75rem 0; }}
     .authors {{ font-size: 0.96rem; font-weight: 600; color: var(--wp-ink); margin: 0 0 0.25rem 0; }}
     .venue {{ font-size: 0.9rem; color: var(--wp-muted); margin: 0 0 1.6rem 0; }}
@@ -417,7 +416,6 @@ def render_paper_page(e: dict) -> str:
     <main>
       <div class="eyebrow">
         <span class="{badge_cls}">{badge_text}</span>
-        <span class="eyebrow-sep" aria-hidden="true">&middot;</span>
         <span>{html.escape(eyebrow_venue)}</span>
       </div>
       <h1>{html.escape(e["title"])}</h1>
