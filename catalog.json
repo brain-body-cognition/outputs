@@ -30,6 +30,38 @@
       }
     },
     {
+      "id": "recent-remote-cue-generalisation",
+      "status": "working-paper",
+      "peer_reviewed": false,
+      "edition": "full-web",
+      "year": 2026,
+      "date": "2026-12-09",
+      "title": "Distinguishing recent from remote memory through cue generalisation",
+      "authors": [
+        "Shane Lindsay"
+      ],
+      "doi": null,
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/",
+        "pdf": "https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/paper.pdf",
+        "markdown": "https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/paper.md",
+        "bibtex": "https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/references.bib",
+        "target_article": "https://doi.org/10.1017/s0140525x26107523"
+      },
+      "number": "2026-02",
+      "version": "v1",
+      "license_text": "CC-BY-4.0",
+      "keywords": [
+        "memory consolidation",
+        "complementary learning systems",
+        "word learning",
+        "fast mapping",
+        "lexical competition",
+        "proactive interference",
+        "cue generalisation"
+      ]
+    },
+    {
       "id": "phrenic-detection-qc",
       "status": "working-paper",
       "peer_reviewed": false,

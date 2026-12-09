@@ -1,0 +1,772 @@
+@font-face { font-family: "Newsreader"; font-weight: 500; font-display: swap; src: url("assets/fonts/newsreader-500.ttf") format("truetype"); }
+@font-face { font-family: "Newsreader"; font-weight: 600; font-display: swap; src: url("assets/fonts/newsreader-600.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("assets/fonts/ibm-plex-sans-400.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url("assets/fonts/ibm-plex-sans-500.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url("assets/fonts/ibm-plex-sans-600.ttf") format("truetype"); }
+
+/* Web-first 3-column academic publishing layout for Brain, Body & Cognition.
+   Left sticky Contents, airy left-aligned reading column, and modular right-rail
+   cards (Paper, Companions & Data, Versions & Licence, multi-style Citation).
+   Zero pastel tints, zero decorative middle dots, seamless navy brand header. */
+
+:root {
+  --wp-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --wp-serif: "Newsreader", Georgia, serif;
+  --wp-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --wp-navy: #0b1e33;
+  --wp-navy-hover: #163253;
+  --wp-teal: #007a70;
+  --wp-ink: #0b1e33;
+  --wp-body: #0b1e33;
+  --wp-muted: #586577;
+  --wp-subtle: #586577;
+  --wp-border: #d8dde4;
+  --wp-surface: #f2f5f8;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--wp-serif);
+  color: var(--wp-navy);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+body {
+  font-family: var(--wp-sans);
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: var(--wp-body);
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Full-width deep navy institutional header matching bbc-logo.png seamlessly */
+.wp-topbar {
+  width: 100%;
+  background: var(--wp-navy);
+  border-bottom: 2px solid #01cfba;
+  font-family: var(--wp-sans);
+  margin-bottom: 1.5rem;
+}
+
+.wp-topbar-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.65rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none !important;
+  color: #ffffff !important;
+}
+
+.wp-brand img {
+  display: block;
+  flex-shrink: 0;
+}
+
+.wp-brand-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+
+.wp-brand-name {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.wp-brand-sep {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.wp-brand-series {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.wp-topbar-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.82rem;
+}
+
+.wp-topbar-links a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.wp-topbar-links a:hover {
+  color: #ffffff;
+}
+
+/* True 3-column Quarto grid polish */
+#quarto-content.page-columns {
+  padding-top: 0.25rem;
+}
+
+/* Left sticky Contents sidebar */
+#quarto-sidebar {
+  background: transparent !important;
+  border-right: none !important;
+  padding-top: 0.35rem;
+}
+
+#TOC {
+  font-family: var(--wp-sans);
+  font-size: 0.8rem;
+}
+
+/* Keep TOC links visible even over file:// when Quarto's collapse JS is skipped */
+#TOC > ul,
+#TOC > ul.collapse,
+#TOC ul ul,
+#TOC ul ul.collapse {
+  display: block !important;
+  visibility: visible !important;
+}
+
+#TOC #toc-title {
+  font-family: var(--wp-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--wp-navy);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+
+#TOC ul li a,
+#TOC .nav-link {
+  color: #586577 !important;
+  border-left: 2px solid #f2f5f8;
+  padding: 0.24rem 0 0.24rem 0.75rem;
+  line-height: 1.38;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+#TOC ul li a:hover,
+#TOC .nav-link:hover {
+  color: var(--wp-ink) !important;
+  border-left-color: #9ca3af !important;
+}
+
+#TOC ul li a.active,
+#TOC .nav-link.active {
+  color: var(--wp-navy) !important;
+  font-weight: 600;
+  border-left-color: var(--wp-navy) !important;
+}
+
+/* Title block: crisp modern scholarly hero */
+header#title-block-header {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-top: 0;
+  margin-bottom: 2rem;
+}
+
+header#title-block-header .quarto-title {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+header#title-block-header .subtitle {
+  order: -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--wp-sans);
+  font-size: 0.82rem;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--wp-muted);
+  margin: 0 0 0.7rem 0;
+  line-height: 1.35;
+}
+
+.wp-eyebrow-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.wp-pill {
+  display: inline-block;
+  font-family: var(--wp-sans);
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.18rem 0.58rem;
+  border-radius: 4px;
+  line-height: 1.35;
+  background: var(--wp-navy);
+  color: #ffffff;
+}
+
+header#title-block-header h1.title {
+  font-family: var(--wp-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--wp-navy);
+  font-size: 2.02rem;
+  line-height: 1.18;
+  text-align: left !important;
+  margin: 0 0 0.85rem 0;
+  padding: 0;
+  border: none;
+}
+
+/* Stacked author & affiliation */
+header#title-block-header .quarto-title-meta-heading {
+  display: none !important;
+}
+
+header#title-block-header .quarto-title-meta-author {
+  display: block !important;
+  grid-template-columns: none !important;
+  margin: 0 0 1.25rem 0;
+  padding: 0;
+}
+
+header#title-block-header .quarto-title-meta-contents {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+header#title-block-header .author {
+  font-family: var(--wp-sans);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--wp-ink);
+  margin: 0 0 0.14rem 0;
+}
+
+header#title-block-header .affiliation {
+  font-family: var(--wp-sans);
+  font-size: 0.86rem;
+  color: var(--wp-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+header#title-block-header .quarto-title-meta {
+  display: none !important;
+}
+
+/* Crisp modern Abstract card (neutral surface, clean typography) */
+header#title-block-header .abstract {
+  background: var(--wp-surface);
+  border: 1px solid var(--wp-border);
+  border-radius: 8px;
+  padding: 1.2rem 1.35rem;
+  margin: 0 0 0.9rem 0;
+  font-family: var(--wp-sans);
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--wp-body);
+}
+
+header#title-block-header .abstract .block-title {
+  font-family: var(--wp-sans);
+  font-size: 0.72rem;
+  font-weight: 700 !important;
+  text-align: left;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: var(--wp-subtle);
+  margin-bottom: 0.5rem;
+}
+
+header#title-block-header .abstract p {
+  margin-bottom: 0;
+  text-align: left;
+}
+
+header#title-block-header .keywords {
+  font-family: var(--wp-sans);
+  font-size: 0.82rem;
+  color: var(--wp-muted);
+  margin: 0;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--wp-border);
+  line-height: 1.5;
+}
+
+header#title-block-header .keywords .block-title {
+  display: inline;
+  font-family: var(--wp-sans);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--wp-ink);
+}
+
+header#title-block-header .keywords .block-title::after {
+  content: ": ";
+}
+
+header#title-block-header .keywords p {
+  display: inline;
+  margin: 0;
+}
+
+/* Right-rail modular cards (all visible above the fold) */
+#quarto-margin-sidebar {
+  padding-top: 0.2rem;
+}
+
+.wp-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  font-family: var(--wp-sans);
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: var(--wp-muted);
+}
+
+.wp-card {
+  background: #ffffff;
+  border: 1px solid var(--wp-border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.wp-card-head {
+  font-family: var(--wp-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--wp-navy);
+  background: var(--wp-surface);
+  border-bottom: 1px solid var(--wp-border);
+  padding: 0.5rem 0.85rem;
+  font-size: 0.73rem;
+}
+
+.wp-card-body {
+  padding: 0.75rem 0.85rem;
+}
+
+.wp-btn-pdf {
+  display: block;
+  text-align: center;
+  font-family: var(--wp-sans);
+  font-size: 0.81rem;
+  font-weight: 600;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  background: var(--wp-navy);
+  color: #ffffff !important;
+  text-decoration: none !important;
+  margin-bottom: 0.65rem;
+  transition: background 0.15s ease;
+}
+
+.wp-btn-pdf:hover {
+  background: var(--wp-navy-hover);
+  color: #ffffff !important;
+}
+
+.wp-link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.wp-link-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.28rem 0;
+  border-bottom: 1px solid #f2f5f8;
+}
+
+.wp-link-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.wp-link-list a {
+  color: var(--wp-ink);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.wp-link-list a:hover {
+  color: var(--wp-teal);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.wp-link-meta {
+  font-size: 0.7rem;
+  color: var(--wp-subtle);
+  white-space: nowrap;
+}
+
+/* Version row */
+.wp-ver-row {
+  background: var(--wp-surface);
+  border: 1px solid var(--wp-border);
+  border-left: 3px solid var(--wp-navy);
+  border-radius: 5px;
+  padding: 0.48rem 0.6rem;
+  margin-bottom: 0.55rem;
+}
+
+.wp-ver-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 600;
+  color: var(--wp-ink);
+  font-size: 0.77rem;
+}
+
+.wp-ver-date {
+  font-weight: 400;
+  font-size: 0.71rem;
+  color: var(--wp-muted);
+}
+
+.wp-ver-doi {
+  font-family: var(--wp-mono);
+  font-size: 0.68rem;
+  color: var(--wp-muted);
+  margin-top: 0.16rem;
+}
+
+.wp-meta-note {
+  font-size: 0.73rem;
+  color: var(--wp-muted);
+  margin: 0.32rem 0 0 0;
+  line-height: 1.44;
+}
+
+.wp-meta-note strong {
+  color: var(--wp-ink);
+  font-weight: 600;
+}
+
+/* Multi-style Citation card */
+.wp-cite-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.wp-cite-row label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--wp-muted);
+  margin: 0;
+}
+
+.wp-cite-select {
+  font-family: var(--wp-sans);
+  font-size: 0.74rem;
+  padding: 0.22rem 0.45rem;
+  border: 1px solid #d8dde4;
+  border-radius: 5px;
+  background: #ffffff;
+  color: var(--wp-ink);
+  flex: 1;
+}
+
+.wp-cite-box {
+  font-family: var(--wp-sans);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--wp-ink);
+  background: var(--wp-surface);
+  border: 1px solid var(--wp-border);
+  border-radius: 5px;
+  padding: 0.55rem 0.6rem;
+  margin: 0 0 0.55rem 0;
+  word-break: break-word;
+}
+
+.wp-cite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.wp-cite-actions button {
+  font-family: var(--wp-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.26rem 0.58rem;
+  border-radius: 5px;
+  border: 1px solid #d8dde4;
+  background: #ffffff;
+  color: var(--wp-ink);
+  cursor: pointer;
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+
+.wp-cite-actions button:hover {
+  border-color: var(--wp-navy);
+  color: var(--wp-navy);
+}
+
+/* Body headings: clean modern left-aligned web hierarchy */
+main section > h1 {
+  font-family: var(--wp-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--wp-navy);
+  font-size: 1.38rem;
+  text-align: left;
+  margin-top: 2.6rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--wp-border);
+}
+
+main section > h2 {
+  font-family: var(--wp-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--wp-navy);
+  font-size: 1.1rem;
+  margin-top: 1.9rem;
+  margin-bottom: 0.6rem;
+  border-bottom: none;
+}
+
+main section > h3 {
+  font-family: var(--wp-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--wp-navy);
+  font-size: 0.98rem;
+  margin-top: 1.4rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Clean left-aligned readable body copy (no justified rivers) */
+main p {
+  text-align: left;
+  margin-bottom: 1.05rem;
+}
+
+main p a,
+main li a {
+  color: var(--wp-teal);
+  text-decoration: underline;
+  text-decoration-color: #cbd5e1;
+  text-underline-offset: 2.5px;
+}
+
+main p a:hover,
+main li a:hover {
+  color: var(--wp-teal);
+  text-decoration-color: var(--wp-teal);
+}
+
+p code, li code, td code, th code, figcaption code, .wp-table-note code {
+  font-family: var(--wp-mono);
+  font-size: 0.84em;
+  color: #1e293b;
+  background: #f2f5f8;
+  padding: 0.08em 0.32em;
+  border-radius: 4px;
+}
+
+/* Figures & captions */
+.quarto-figure {
+  margin: 1.85rem 0;
+}
+
+.quarto-figure img {
+  border: 1px solid var(--wp-border);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+figcaption {
+  font-family: var(--wp-sans);
+  font-size: 0.85rem;
+  line-height: 1.54;
+  color: var(--wp-muted);
+  margin-top: 0.6rem;
+  text-align: left;
+}
+
+figcaption strong,
+figcaption .wp-cap-num {
+  color: var(--wp-ink);
+  font-weight: 650;
+}
+
+.quarto-float-tbl figcaption {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  color: var(--wp-muted);
+  font-weight: 400;
+}
+
+.wp-table-note {
+  font-family: var(--wp-sans);
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: var(--wp-muted);
+  margin-top: -0.95rem;
+  margin-bottom: 1.65rem;
+}
+
+.wp-table-note p {
+  margin: 0;
+  text-align: left;
+}
+
+/* Booktabs tables with responsive overflow wrapper */
+#quarto-document-content,
+div.quarto-float:has(> figure.quarto-float-tbl),
+figure.quarto-float-tbl {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+figure.quarto-float-tbl > div,
+.quarto-float-tbl > figure > div {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+table.table, main table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--wp-sans);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  margin: 0.4rem 0 1.5rem;
+}
+
+main table thead th {
+  border-top: 2px solid var(--wp-ink);
+  border-bottom: 1px solid var(--wp-ink);
+  padding: 0.5rem 0.55rem;
+  font-weight: 600;
+  color: var(--wp-ink);
+  background: transparent;
+}
+
+main table tbody td {
+  padding: 0.45rem 0.55rem;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+}
+
+main table tbody tr:last-child td {
+  border-bottom: 1.8px solid var(--wp-ink);
+}
+
+/* References */
+#refs {
+  font-family: var(--wp-sans);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--wp-body);
+}
+
+#refs .csl-entry {
+  padding-left: 1.6rem;
+  text-indent: -1.6rem;
+  margin-bottom: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+#refs a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 991px) {
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  body {
+    font-size: 16px;
+  }
+  .wp-topbar-inner {
+    padding: 0.65rem 1rem;
+  }
+  .wp-topbar-links {
+    display: none;
+  }
+  #quarto-content.page-columns,
+  #quarto-document-content {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #quarto-content.page-columns {
+    padding: 0 1rem !important;
+  }
+  #quarto-document-content {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  #quarto-sidebar,
+  #quarto-sidebar-toc-left,
+  #quarto-margin-sidebar {
+    display: none !important;
+  }
+  main, main section, #refs {
+    overflow-wrap: break-word;
+  }
+  header#title-block-header h1.title {
+    font-size: 1.62rem;
+  }
+  header#title-block-header .abstract {
+    padding: 1rem 1.05rem;
+  }
+  .wp-rail {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  table.table, main table {
+    min-width: 520px;
+  }
+}
+
+@media print {
+  .wp-topbar, .wp-rail, .wp-eyebrow-badges, #quarto-sidebar, #quarto-margin-sidebar {
+    display: none !important;
+  }
+}

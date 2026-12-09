@@ -1,0 +1,203 @@
+---
+title: "Distinguishing recent from remote memory through cue generalisation"
+subtitle: "Working Paper 2026-02, 9 December 2026"
+paper-label: "Working Paper 2026-02"
+paper-date: "9 December 2026"
+running-author: "Lindsay"
+running-title: "Recent and remote memory through cue generalisation"
+author:
+  - name: Shane Lindsay
+    affiliation: "School of Psychology and Social Work, University of Hull, United Kingdom"
+affil-lines:
+  - "School of Psychology and Social Work, University of Hull, United Kingdom"
+abstract: |
+  Wixted and Yilmaz's (2026) Table 1 separates hippocampal episodes in recent long-term store (LTS) from overlapping cortical representations in remote LTS, yet both systems can produce competition at retrieval when items share a cue. Word learning and fast mapping research shows why a single task cannot separate them, and how release from proactive interference and cue generalisation can.
+keywords:
+  - memory consolidation
+  - complementary learning systems
+  - word learning
+  - fast mapping
+  - lexical competition
+  - proactive interference
+  - cue generalisation
+bibliography: references.bib
+csl: apa.csl
+citeproc: true
+lang: en-GB
+crossref:
+  title-delim: "."
+format:
+  html:
+    output-file: index.html
+    theme: cosmo
+    css: working-paper.css
+    include-in-header: paper-head.html
+    include-before-body: paper-topbar.html
+    toc: true
+    toc-location: left
+    toc-depth: 2
+    toc-expand: true
+    toc-title: Contents
+    grid:
+      sidebar-width: 230px
+      body-width: 740px
+      margin-width: 270px
+    citations-hover: true
+    lightbox: true
+    embed-resources: false
+    format-links: false
+  typst:
+    citeproc: true
+    keep-typ: false
+    template-partials:
+      - typst-show.typ
+  gfm:
+    output-file: paper.md
+    citeproc: true
+    wrap: none
+---
+
+::: {.content-visible when-format="html"}
+```{=html}
+<div id="wp-rail" class="wp-rail" role="complementary" aria-label="Paper details, target article, and citation">
+  <div class="wp-card">
+    <div class="wp-card-head">Downloads</div>
+    <div class="wp-card-body">
+      <a class="wp-btn-pdf" href="paper.pdf">Download PDF</a>
+      <ul class="wp-link-list">
+        <li><a href="paper.md">Markdown</a><span class="wp-link-meta">.md</span></li>
+        <li><a href="references.bib">References</a><span class="wp-link-meta">.bib</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wp-card">
+    <div class="wp-card-head">Target Article</div>
+    <div class="wp-card-body">
+      <ul class="wp-link-list">
+        <li><a href="https://doi.org/10.1017/s0140525x26107523">Wixted &amp; Yilmaz (2026)</a><span class="wp-link-meta">DOI ↗</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wp-card">
+    <div class="wp-card-head">Versions &amp; Licence</div>
+    <div class="wp-card-body">
+      <div class="wp-ver-row">
+        <div class="wp-ver-top"><span>Version v1</span><span class="wp-ver-date">9 Dec 2026</span></div>
+      </div>
+      <p class="wp-meta-note"><strong>Licence:</strong> CC BY 4.0.</p>
+    </div>
+  </div>
+
+  <div class="wp-card">
+    <div class="wp-card-head">Citation</div>
+    <div class="wp-card-body">
+      <div class="wp-cite-row">
+        <label for="wp-cite-style">Style</label>
+        <select id="wp-cite-style" class="wp-cite-select">
+          <option value="apa" selected>APA 7</option>
+          <option value="harvard">Harvard</option>
+          <option value="vancouver">Vancouver</option>
+          <option value="ieee">IEEE</option>
+          <option value="chicago">Chicago</option>
+        </select>
+      </div>
+      <div id="wp-cite-rendered" class="wp-cite-box">Lindsay, S. (2026). Distinguishing recent from remote memory through cue generalisation (Brain, Body &amp; Cognition Working Paper 2026-02). University of Hull.</div>
+      <div class="wp-cite-actions">
+        <button type="button" id="wp-copy-cite">Copy</button>
+        <button type="button" id="wp-copy-bib">BibTeX</button>
+        <button type="button" id="wp-dl-ris">RIS</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var topbar = document.querySelector(".wp-topbar");
+  if (topbar && topbar.parentNode !== document.body) { document.body.prepend(topbar); }
+  var rail = document.getElementById("wp-rail");
+  var sidebar = document.getElementById("quarto-margin-sidebar");
+  var main = document.getElementById("quarto-document-content");
+  function placeRail() {
+    if (!rail || !sidebar || !main) return;
+    if (window.innerWidth >= 992) {
+      if (rail.parentNode !== sidebar) sidebar.appendChild(rail);
+    } else {
+      if (rail.parentNode !== main || rail !== main.lastElementChild) main.appendChild(rail);
+    }
+  }
+  placeRail();
+  window.addEventListener("resize", placeRail);
+
+  var cites = {
+    apa: "Lindsay, S. (2026). Distinguishing recent from remote memory through cue generalisation (Brain, Body & Cognition Working Paper 2026-02). University of Hull.",
+    harvard: "Lindsay, S. (2026) 'Distinguishing recent from remote memory through cue generalisation', Brain, Body & Cognition Working Paper 2026-02. University of Hull.",
+    vancouver: "Lindsay S. Distinguishing recent from remote memory through cue generalisation. University of Hull; 2026 Dec 9. (Brain, Body & Cognition Working Paper 2026-02).",
+    ieee: "S. Lindsay, \"Distinguishing recent from remote memory through cue generalisation,\" Brain, Body & Cognition Working Paper 2026-02, Univ. of Hull, Dec. 2026.",
+    chicago: "Lindsay, Shane. 2026. \"Distinguishing recent from remote memory through cue generalisation.\" Brain, Body & Cognition Working Paper 2026-02. University of Hull."
+  };
+  var bibtex = "@techreport{lindsay2026cue_generalisation,\n  author = {Lindsay, Shane},\n  title = {Distinguishing recent from remote memory through cue generalisation},\n  institution = {University of Hull},\n  type = {Brain, Body & Cognition Working Paper},\n  number = {2026-02},\n  year = {2026},\n  month = dec\n}";
+  var ris = "TY  - RPRT\nAU  - Lindsay, Shane\nTI  - Distinguishing recent from remote memory through cue generalisation\nT2  - Brain, Body & Cognition Working Paper\nVL  - 2026-02\nPB  - University of Hull\nPY  - 2026\nDA  - 2026/12/09\nER  - \n";
+
+  var sel = document.getElementById("wp-cite-style");
+  var box = document.getElementById("wp-cite-rendered");
+  if (sel && box) {
+    sel.addEventListener("change", function () { box.textContent = cites[sel.value] || cites.apa; });
+  }
+  function flash(btn, txt) {
+    var orig = btn.textContent; btn.textContent = txt;
+    setTimeout(function () { btn.textContent = orig; }, 1400);
+  }
+  var copyBtn = document.getElementById("wp-copy-cite");
+  if (copyBtn && box) copyBtn.addEventListener("click", function () {
+    navigator.clipboard && navigator.clipboard.writeText(box.textContent.trim()).then(function () { flash(copyBtn, "Copied"); });
+  });
+  var bibBtn = document.getElementById("wp-copy-bib");
+  if (bibBtn) bibBtn.addEventListener("click", function () {
+    navigator.clipboard && navigator.clipboard.writeText(bibtex).then(function () { flash(bibBtn, "Copied"); });
+  });
+  var risBtn = document.getElementById("wp-dl-ris");
+  if (risBtn) risBtn.addEventListener("click", function () {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ris], { type: "application/x-research-info-systems" }));
+    a.download = "lindsay2026cue_generalisation.ris";
+    a.click();
+    flash(risBtn, "Saved");
+  });
+});
+</script>
+```
+:::
+
+In updating Atkinson and Shiffrin [-@atkinson1968] through Complementary Learning Systems [CLS\; @mcclelland1995], Wixted and Yilmaz [-@wixted2026] separate recent and remote long-term store (LTS) by their neural code: sparse hippocampal indices for recent LTS versus stabilised, overlapping cortical representations for remote LTS (Table 1; Figure 9). Comparing Table 1 with their account of interference points to a problem for behavioural measurement. In Table 1, remote LTS is defined by overlapping cortical representations in which "retrieval-level competition persists when multiple representations share a cue." Yet recent LTS can also produce cue competition, because "proactive interference increases as similar prior episodes accumulate" (Table 1) and a single cue can co-activate several distinct hippocampally indexed episodes. In addition, pattern completion of a hippocampal index can re-drive cortex toward an earlier activity pattern (Figure 2). If a shared retrieval cue can cause competition both within consolidated cortical codes in remote LTS and when a hippocampal index re-drives cortical populations from recent LTS, how can we tell behaviourally which parts of a new memory have entered remote LTS?
+
+# Lexical competition in adult word learning
+
+Adult word learning has used the CLS framework to track how new episodes enter the lexical network of remote LTS [@davis2009rstb; @lindsay2010; @gaskell2024]. In spoken word recognition, candidates that share an onset cue compete for recognition, which is the same cue-overload competition that Wixted and Yilmaz [-@wixted2026] use to explain working memory limits. Gaskell and Dumay [-@gaskell2003] taught participants novel spoken words such as *cathedruke* that shared their onset with familiar base words like *cathedral*. Right after phoneme monitoring training, participants recognised the novel forms accurately in forced-choice tests, showing intact episodic memory in recent LTS, yet learning *cathedruke* did not slow pause detection or lexical decision responses to *cathedral* [see @bowers2005, for written words]. Across spoken and written modalities, lexical competition usually, though not always [@kapnoula2015], emerges after offline consolidation, especially overnight sleep [@dumay2007; @wang2017; @schimke2021], where it tracks sleep spindle activity [@tamminen2010] and a shift from hippocampal modulation to neocortical responses in superior temporal gyrus [@davis2009jocn].
+
+In the CLS model of word learning, the onset of lexical competition is taken as the behavioural sign that a novel word token has become an integrated lexical type in remote LTS. When competition appears on the same day as training, however, Table 1 leaves its source open: does competition on Day 1 come from consolidated cortical weights in remote LTS, temporary cortical bindings, or hippocampal reinstatement from recent LTS?
+
+# Waking interleaving and fast mapping
+
+Lindsay and Gaskell [-@lindsay2013] ran three experiments testing whether phonological lexical competition can emerge across a waking day without sleep. When participants had spaced exposure and retrieval practice on the novel words (*cathedruke*) across the day while lexical decisions on the base words (*cathedral*) were held back until the final session (Experiment 2), recognition and recall were high, yet lexical competition did not appear until the next day. When the base words (*cathedral*) were included in lexical decision tasks across the day's sessions alongside either spaced or massed exposure to the novel words (Experiments 1 and 3), lexical competition emerged on Day 1. We designed that manipulation around the CLS prediction that interleaving new items with existing neighbours avoids catastrophic interference in shared cortical weights [@mcclelland1995]. In Wixted and Yilmaz's [-@wixted2026] framework, though, presenting *cathedral* and *cathedruke* across the same sessions also links both items to shared context cues in recent LTS. Hearing *cathedral* at test could then complete the hippocampal index for *cathedruke* and re-drive its cortical representation (Figure 2), slowing lexical decisions through recent LTS reinstatement. That route fits Lindsay and Gaskell's [-@lindsay2013, p. 619] suggestion that waking interleaving may produce a narrow interaction between specific items rather than broader restructuring of the lexicon.
+
+The same ambiguity runs through debates over whether fast mapping provides a shortcut into cortex. Coutanche and Thompson-Schill [-@coutanche2014] reported that inferring a novel written word's referent alongside a familiar animal produced lexical competition on the day of training, which they took as rapid neocortical integration along the lines of schema assimilation [@mcclelland2013; @sharon2011; see also @walker2019]. Later studies, however, found poor retention under fast mapping in patients with hippocampal amnesia [@smith2014; @warren2014; see @cooper2019] and found no reliable advantage for fast mapping over explicit encoding in producing immediate or delayed lexical competition across spoken and written words in healthy adults [@gurunandan2023; @lindsay2027]. As Gaskell and Lindsay [-@gaskell2019] argued, interference on a single task does not establish that a novel word has been integrated into neocortical lexical representations.
+
+# Cue generalisation as a diagnostic test
+
+Wixted and Yilmaz's [-@wixted2026] treatment of release from proactive interference [@wickens1970] and generalisation in consolidation [@sun2023; @spens2024] points to a way of separating these mechanisms. In their account, competition among hippocampally indexed episodes in recent LTS depends on shared context and perceptual cues and drops away when the cue becomes more diagnostic. If competition comes from recent LTS, it should weaken when the voice, modality, task, or context at test differs from encoding. Because overlapping cortical codes in remote LTS extract common structure to support generalisation [@sun2023], competition from consolidated cortical representations should transfer across surface cues, modalities, and tasks. Existing findings fit this pattern: novel words learned only in spoken form start competing with written neighbours in visual word recognition only after 24 hours of consolidation [@bakker2014], and overnight sleep strengthens automatic access to novel word meanings across semantic tasks [@tham2015]. Building cue generalisation into task models would make the boundary between recent and remote LTS in Table 1 testable.
+
+::: {.content-visible when-format="typst"}
+```{=typst}
+#pagebreak()
+#set text(size: 8.9pt)
+#set par(first-line-indent: 0pt, hanging-indent: 1.5em, leading: 0.52em, spacing: 0.48em)
+```
+:::
+
+# References
+
+::: {#refs}
+:::

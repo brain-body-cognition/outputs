@@ -558,6 +558,11 @@ def main():
             "separating waveform precision (Frame A) from transducer stiction and AC high-pass phase advance (Frame B)."
         ),
         "doi": None,
+        "license_code": "MIT",
+        "extra_links": [
+            ("phrenic web ↗", "https://brain-body-cognition.github.io/phrenic/"),
+            ("Code ↗", "https://github.com/brain-body-cognition/phrenic"),
+        ],
         "urls": {
             "html": f"{SITE_URL}phrenic-detection-qc/",
             "pdf": f"{SITE_URL}phrenic-detection-qc/paper.pdf",
@@ -571,6 +576,47 @@ def main():
         "keywords": [
             "respiration", "breath detection", "signal quality index",
             "transducer phase lag", "respiratory sinus arrhythmia", "open-source software",
+        ],
+    }
+
+    wp02 = {
+        "id": "recent-remote-cue-generalisation",
+        "slug": "recent-remote-cue-generalisation",
+        "number": "2026-02",
+        "version": "v1",
+        "status": "working-paper",
+        "peer_reviewed": False,
+        "edition": "full-web",
+        "year": 2026,
+        "date": "2026-12-09",
+        "meta_line": "No. 2026-02, 9 December 2026",
+        "status_label": "Working paper",
+        "title": "Distinguishing recent from remote memory through cue generalisation",
+        "authors_display": "Shane Lindsay, University of Hull",
+        "authors": ["Shane Lindsay"],
+        "summary_html": (
+            "Commentary on Wixted and Yilmaz (2026): both hippocampal recent LTS and consolidated cortical remote LTS can produce "
+            "cue-overload competition at retrieval. Evidence from adult word learning and fast mapping shows why a single competition "
+            "task cannot separate them, and how release from proactive interference and cue generalisation can."
+        ),
+        "summary_plain": (
+            "Commentary on Wixted and Yilmaz (2026): explains why single-task lexical competition cannot separate hippocampal recent LTS "
+            "from cortical remote LTS, and how release from proactive interference and cross-cue generalisation can."
+        ),
+        "doi": None,
+        "extra_links": [
+            ("Target article ↗", "https://doi.org/10.1017/s0140525x26107523"),
+        ],
+        "urls": {
+            "html": f"{SITE_URL}recent-remote-cue-generalisation/",
+            "pdf": f"{SITE_URL}recent-remote-cue-generalisation/paper.pdf",
+            "markdown": f"{SITE_URL}recent-remote-cue-generalisation/paper.md",
+            "bibtex": f"{SITE_URL}recent-remote-cue-generalisation/references.bib",
+            "target_article": "https://doi.org/10.1017/s0140525x26107523",
+        },
+        "keywords": [
+            "memory consolidation", "complementary learning systems", "word learning",
+            "fast mapping", "lexical competition", "proactive interference", "cue generalisation",
         ],
     }
 
@@ -627,10 +673,14 @@ def main():
             "paper_url": e.get("paper_url"),
         })
 
-    # Insert wp01 at top of 2026 (after 2027 published paper)
-    all_items.append(wp01)
+    # Insert full-web working papers at top of 2026 (newest working paper first)
+    all_items.extend([wp02, wp01])
     status_rank = {"working-paper": 0, "preprint": 1, "published": 2}
-    all_items.sort(key=lambda x: (-x["year"], status_rank.get(x["status"], 9)))
+    def wp_sort_num(item):
+        num = item.get("number") or ""
+        parts = num.split("-")
+        return -int(parts[1]) if len(parts) == 2 and parts[1].isdigit() else 0
+    all_items.sort(key=lambda x: (-x["year"], status_rank.get(x["status"], 9), wp_sort_num(x)))
 
     # Group by year
     years = []
@@ -650,8 +700,8 @@ def main():
             if it["edition"] == "full-web":
                 links.append(f'<a class="primary" href="{it["slug"]}/">Read</a>')
                 links.append(f'<a href="{it["slug"]}/paper.pdf">PDF</a>')
-                links.append('<a href="https://brain-body-cognition.github.io/phrenic/">phrenic web ↗</a>')
-                links.append('<a href="https://github.com/brain-body-cognition/phrenic">Code ↗</a>')
+                for lbl, href in it.get("extra_links", []):
+                    links.append(f'<a href="{html.escape(href)}">{html.escape(lbl)}</a>')
             else:
                 links.append(f'<a class="primary" href="{it["slug"]}/">Abstract</a>')
                 if it.get("has_pdf"):
@@ -852,7 +902,8 @@ def main():
             rec["number"] = it["number"]
             rec["version"] = it["version"]
             rec["license_text"] = "CC-BY-4.0"
-            rec["license_code"] = "MIT"
+            if it.get("license_code"):
+                rec["license_code"] = it["license_code"]
             rec["keywords"] = it["keywords"]
         catalog_papers.append(rec)
 

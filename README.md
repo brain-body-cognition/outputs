@@ -8,6 +8,7 @@ This repository hosts the published web reading editions (`index.html`), archiva
 
 ## Papers
 
+- **Working Paper 2026-02 (9 December 2026):** *Distinguishing recent from remote memory through cue generalisation* ([Read](https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/) | [PDF](https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/paper.pdf) | [Markdown](https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/paper.md) | [Target article](https://doi.org/10.1017/s0140525x26107523))
 - **Working Paper 2026-01 (9 December 2026):** *Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities* — [Read](https://brain-body-cognition.github.io/papers/phrenic-detection-qc/) | [PDF](https://brain-body-cognition.github.io/papers/phrenic-detection-qc/paper.pdf) | [Markdown](https://brain-body-cognition.github.io/papers/phrenic-detection-qc/paper.md) | [Phrenic Web Simulator](https://brain-body-cognition.github.io/phrenic/)
 
 ## Licences

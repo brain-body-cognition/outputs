@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Shane Lindsay">
+<meta name="keywords" content="memory consolidation, complementary learning systems, word learning, fast mapping, lexical competition, proactive interference, cue generalisation">
+
+<title>Distinguishing recent from remote memory through cue generalisation</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="paper_files/libs/clipboard/clipboard.min.js"></script>
+<script src="paper_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="paper_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="paper_files/libs/quarto-html/popper.min.js"></script>
+<script src="paper_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="paper_files/libs/quarto-html/anchor.min.js"></script>
+<link href="paper_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="paper_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="paper_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="paper_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="paper_files/libs/bootstrap/bootstrap-22e60d5854011883b3e75983f2cd4cd9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<!-- Google Scholar & Highwire Press metadata -->
+<meta name="citation_title" content="Distinguishing recent from remote memory through cue generalisation">
+<meta name="citation_author" content="Lindsay, Shane">
+<meta name="citation_publication_date" content="2026/12/09">
+<meta name="citation_technical_report_institution" content="University of Hull">
+<meta name="citation_technical_report_number" content="Working Paper 2026-02">
+<meta name="citation_language" content="en-GB">
+<meta name="citation_pdf_url" content="https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/paper.pdf">
+<!-- Add citation_doi once Zenodo working-paper DOI is minted:
+<meta name="citation_doi" content="10.5281/zenodo.XXXXXXX">
+-->
+
+<!-- Machine-readable alternates for AI research agents & indexers -->
+<link rel="alternate" type="text/markdown" href="paper.md" title="Plain Markdown edition">
+<link rel="alternate" type="application/pdf" href="paper.pdf" title="Archival PDF edition">
+<link rel="alternate" type="application/x-bibtex" href="references.bib" title="References (BibTeX)">
+
+<!-- Schema.org ScholarlyArticle JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Distinguishing recent from remote memory through cue generalisation",
+  "alternativeHeadline": "Brain, Body & Cognition Working Paper 2026-02",
+  "datePublished": "2026-12-09",
+  "inLanguage": "en-GB",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Shane Lindsay",
+      "url": "https://shanelindsay.github.io/",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "School of Psychology and Social Work, University of Hull, United Kingdom"
+      }
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Brain, Body & Cognition Group, University of Hull"
+  },
+  "keywords": [
+    "memory consolidation",
+    "complementary learning systems",
+    "word learning",
+    "fast mapping",
+    "lexical competition",
+    "proactive interference",
+    "cue generalisation"
+  ],
+  "isBasedOn": {
+    "@type": "ScholarlyArticle",
+    "name": "Revisiting Atkinson-Shiffrin: A Neural-Cognitive Framework for Working Memory",
+    "author": ["John T. Wixted", "Anne S. Yilmaz"],
+    "sameAs": "https://doi.org/10.1017/s0140525x26107523"
+  },
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "text/html",
+      "contentUrl": "https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/index.html"
+    },
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/paper.pdf"
+    },
+    {
+      "@type": "MediaObject",
+      "encodingFormat": "text/markdown",
+      "contentUrl": "https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/paper.md"
+    }
+  ]
+}
+</script>
+
+
+<link rel="stylesheet" href="working-paper.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#lexical-competition-in-adult-word-learning" id="toc-lexical-competition-in-adult-word-learning" class="nav-link active" data-scroll-target="#lexical-competition-in-adult-word-learning">Lexical competition in adult word learning</a></li>
+  <li><a href="#waking-interleaving-and-fast-mapping" id="toc-waking-interleaving-and-fast-mapping" class="nav-link" data-scroll-target="#waking-interleaving-and-fast-mapping">Waking interleaving and fast mapping</a></li>
+  <li><a href="#cue-generalisation-as-a-diagnostic-test" id="toc-cue-generalisation-as-a-diagnostic-test" class="nav-link" data-scroll-target="#cue-generalisation-as-a-diagnostic-test">Cue generalisation as a diagnostic test</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content" id="quarto-document-content">
+<div class="wp-topbar" role="banner">
+  <div class="wp-topbar-inner">
+    <div class="wp-brand-text" style="align-items:center">
+        <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="32" height="32"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
+        <span class="wp-brand-sep">/</span>
+        <a class="wp-brand-series" style="color:#d9e0e7;text-decoration:none" href="https://brain-body-cognition.github.io/papers/">Papers</a>
+      </div>
+    <nav class="wp-topbar-links" aria-label="Group links">
+        <a href="https://brain-body-cognition.github.io/papers/">Papers</a>
+        <a href="https://brain-body-cognition.github.io/phrenic/">Phrenic</a>
+        <a href="https://brain-body-cognition.github.io/neuroresp/">NeuroResp</a>
+        <a href="https://github.com/brain-body-cognition/harp">HARP</a>
+        <a href="https://github.com/brain-body-cognition">GitHub</a>
+      </nav>
+  </div>
+</div>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Distinguishing recent from remote memory through cue generalisation</h1>
+<p class="subtitle lead">Working Paper 2026-02, 9 December 2026</p>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Shane Lindsay </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            School of Psychology and Social Work, University of Hull, United Kingdom
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+  
+    
+  </div>
+  
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>Wixted and Yilmaz’s (2026) Table 1 separates hippocampal episodes in recent long-term store (LTS) from overlapping cortical representations in remote LTS, yet both systems can produce competition at retrieval when items share a cue. Word learning and fast mapping research shows why a single task cannot separate them, and how release from proactive interference and cue generalisation can.</p>
+  </div>
+</div>
+
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>memory consolidation, complementary learning systems, word learning, fast mapping, lexical competition, proactive interference, cue generalisation</p>
+  </div>
+</div>
+
+</header>
+
+
+<div id="wp-rail" class="wp-rail" role="complementary" aria-label="Paper details, target article, and citation">
+  <div class="wp-card">
+    <div class="wp-card-head">Downloads</div>
+    <div class="wp-card-body">
+      <a class="wp-btn-pdf" href="paper.pdf">Download PDF</a>
+      <ul class="wp-link-list">
+        <li><a href="paper.md">Markdown</a><span class="wp-link-meta">.md</span></li>
+        <li><a href="references.bib">References</a><span class="wp-link-meta">.bib</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wp-card">
+    <div class="wp-card-head">Target Article</div>
+    <div class="wp-card-body">
+      <ul class="wp-link-list">
+        <li><a href="https://doi.org/10.1017/s0140525x26107523">Wixted &amp; Yilmaz (2026)</a><span class="wp-link-meta">DOI ↗</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wp-card">
+    <div class="wp-card-head">Versions &amp; Licence</div>
+    <div class="wp-card-body">
+      <div class="wp-ver-row">
+        <div class="wp-ver-top"><span>Version v1</span><span class="wp-ver-date">9 Dec 2026</span></div>
+      </div>
+      <p class="wp-meta-note"><strong>Licence:</strong> CC BY 4.0.</p>
+    </div>
+  </div>
+
+  <div class="wp-card">
+    <div class="wp-card-head">Citation</div>
+    <div class="wp-card-body">
+      <div class="wp-cite-row">
+        <label for="wp-cite-style">Style</label>
+        <select id="wp-cite-style" class="wp-cite-select">
+          <option value="apa" selected="">APA 7</option>
+          <option value="harvard">Harvard</option>
+          <option value="vancouver">Vancouver</option>
+          <option value="ieee">IEEE</option>
+          <option value="chicago">Chicago</option>
+        </select>
+      </div>
+      <div id="wp-cite-rendered" class="wp-cite-box">Lindsay, S. (2026). Distinguishing recent from remote memory through cue generalisation (Brain, Body &amp; Cognition Working Paper 2026-02). University of Hull.</div>
+      <div class="wp-cite-actions">
+        <button type="button" id="wp-copy-cite">Copy</button>
+        <button type="button" id="wp-copy-bib">BibTeX</button>
+        <button type="button" id="wp-dl-ris">RIS</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var topbar = document.querySelector(".wp-topbar");
+  if (topbar && topbar.parentNode !== document.body) { document.body.prepend(topbar); }
+  var rail = document.getElementById("wp-rail");
+  var sidebar = document.getElementById("quarto-margin-sidebar");
+  var main = document.getElementById("quarto-document-content");
+  function placeRail() {
+    if (!rail || !sidebar || !main) return;
+    if (window.innerWidth >= 992) {
+      if (rail.parentNode !== sidebar) sidebar.appendChild(rail);
+    } else {
+      if (rail.parentNode !== main || rail !== main.lastElementChild) main.appendChild(rail);
+    }
+  }
+  placeRail();
+  window.addEventListener("resize", placeRail);
+
+  var cites = {
+    apa: "Lindsay, S. (2026). Distinguishing recent from remote memory through cue generalisation (Brain, Body & Cognition Working Paper 2026-02). University of Hull.",
+    harvard: "Lindsay, S. (2026) 'Distinguishing recent from remote memory through cue generalisation', Brain, Body & Cognition Working Paper 2026-02. University of Hull.",
+    vancouver: "Lindsay S. Distinguishing recent from remote memory through cue generalisation. University of Hull; 2026 Dec 9. (Brain, Body & Cognition Working Paper 2026-02).",
+    ieee: "S. Lindsay, \"Distinguishing recent from remote memory through cue generalisation,\" Brain, Body & Cognition Working Paper 2026-02, Univ. of Hull, Dec. 2026.",
+    chicago: "Lindsay, Shane. 2026. \"Distinguishing recent from remote memory through cue generalisation.\" Brain, Body & Cognition Working Paper 2026-02. University of Hull."
+  };
+  var bibtex = "@techreport{lindsay2026cue_generalisation,\n  author = {Lindsay, Shane},\n  title = {Distinguishing recent from remote memory through cue generalisation},\n  institution = {University of Hull},\n  type = {Brain, Body & Cognition Working Paper},\n  number = {2026-02},\n  year = {2026},\n  month = dec\n}";
+  var ris = "TY  - RPRT\nAU  - Lindsay, Shane\nTI  - Distinguishing recent from remote memory through cue generalisation\nT2  - Brain, Body & Cognition Working Paper\nVL  - 2026-02\nPB  - University of Hull\nPY  - 2026\nDA  - 2026/12/09\nER  - \n";
+
+  var sel = document.getElementById("wp-cite-style");
+  var box = document.getElementById("wp-cite-rendered");
+  if (sel && box) {
+    sel.addEventListener("change", function () { box.textContent = cites[sel.value] || cites.apa; });
+  }
+  function flash(btn, txt) {
+    var orig = btn.textContent; btn.textContent = txt;
+    setTimeout(function () { btn.textContent = orig; }, 1400);
+  }
+  var copyBtn = document.getElementById("wp-copy-cite");
+  if (copyBtn && box) copyBtn.addEventListener("click", function () {
+    navigator.clipboard && navigator.clipboard.writeText(box.textContent.trim()).then(function () { flash(copyBtn, "Copied"); });
+  });
+  var bibBtn = document.getElementById("wp-copy-bib");
+  if (bibBtn) bibBtn.addEventListener("click", function () {
+    navigator.clipboard && navigator.clipboard.writeText(bibtex).then(function () { flash(bibBtn, "Copied"); });
+  });
+  var risBtn = document.getElementById("wp-dl-ris");
+  if (risBtn) risBtn.addEventListener("click", function () {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ris], { type: "application/x-research-info-systems" }));
+    a.download = "lindsay2026cue_generalisation.ris";
+    a.click();
+    flash(risBtn, "Saved");
+  });
+});
+</script>
+<p>In updating Atkinson and Shiffrin <span class="citation" data-cites="atkinson1968">(<a href="#ref-atkinson1968" role="doc-biblioref">1968</a>)</span> through Complementary Learning Systems <span class="citation" data-cites="mcclelland1995">(CLS; <a href="#ref-mcclelland1995" role="doc-biblioref">McClelland et al., 1995</a>)</span>, Wixted and Yilmaz <span class="citation" data-cites="wixted2026">(<a href="#ref-wixted2026" role="doc-biblioref">2026</a>)</span> separate recent and remote long-term store (LTS) by their neural code: sparse hippocampal indices for recent LTS versus stabilised, overlapping cortical representations for remote LTS (Table 1; Figure 9). Comparing Table 1 with their account of interference points to a problem for behavioural measurement. In Table 1, remote LTS is defined by overlapping cortical representations in which “retrieval-level competition persists when multiple representations share a cue.” Yet recent LTS can also produce cue competition, because “proactive interference increases as similar prior episodes accumulate” (Table 1) and a single cue can co-activate several distinct hippocampally indexed episodes. In addition, pattern completion of a hippocampal index can re-drive cortex toward an earlier activity pattern (Figure 2). If a shared retrieval cue can cause competition both within consolidated cortical codes in remote LTS and when a hippocampal index re-drives cortical populations from recent LTS, how can we tell behaviourally which parts of a new memory have entered remote LTS?</p>
+<section id="lexical-competition-in-adult-word-learning" class="level1">
+<h1>Lexical competition in adult word learning</h1>
+<p>Adult word learning has used the CLS framework to track how new episodes enter the lexical network of remote LTS <span class="citation" data-cites="davis2009rstb lindsay2010 gaskell2024">(<a href="#ref-davis2009rstb" role="doc-biblioref">Davis &amp; Gaskell, 2009</a>; <a href="#ref-gaskell2024" role="doc-biblioref">Gaskell, 2024</a>; <a href="#ref-lindsay2010" role="doc-biblioref">Lindsay &amp; Gaskell, 2010</a>)</span>. In spoken word recognition, candidates that share an onset cue compete for recognition, which is the same cue-overload competition that Wixted and Yilmaz <span class="citation" data-cites="wixted2026">(<a href="#ref-wixted2026" role="doc-biblioref">2026</a>)</span> use to explain working memory limits. Gaskell and Dumay <span class="citation" data-cites="gaskell2003">(<a href="#ref-gaskell2003" role="doc-biblioref">2003</a>)</span> taught participants novel spoken words such as <em>cathedruke</em> that shared their onset with familiar base words like <em>cathedral</em>. Right after phoneme monitoring training, participants recognised the novel forms accurately in forced-choice tests, showing intact episodic memory in recent LTS, yet learning <em>cathedruke</em> did not slow pause detection or lexical decision responses to <em>cathedral</em> <span class="citation" data-cites="bowers2005">(see <a href="#ref-bowers2005" role="doc-biblioref">Bowers et al., 2005</a>, for written words)</span>. Across spoken and written modalities, lexical competition usually, though not always <span class="citation" data-cites="kapnoula2015">(<a href="#ref-kapnoula2015" role="doc-biblioref">Kapnoula et al., 2015</a>)</span>, emerges after offline consolidation, especially overnight sleep <span class="citation" data-cites="dumay2007 wang2017 schimke2021">(<a href="#ref-dumay2007" role="doc-biblioref">Dumay &amp; Gaskell, 2007</a>; <a href="#ref-schimke2021" role="doc-biblioref">Schimke et al., 2021</a>; <a href="#ref-wang2017" role="doc-biblioref">Wang et al., 2017</a>)</span>, where it tracks sleep spindle activity <span class="citation" data-cites="tamminen2010">(<a href="#ref-tamminen2010" role="doc-biblioref">Tamminen et al., 2010</a>)</span> and a shift from hippocampal modulation to neocortical responses in superior temporal gyrus <span class="citation" data-cites="davis2009jocn">(<a href="#ref-davis2009jocn" role="doc-biblioref">Davis et al., 2009</a>)</span>.</p>
+<p>In the CLS model of word learning, the onset of lexical competition is taken as the behavioural sign that a novel word token has become an integrated lexical type in remote LTS. When competition appears on the same day as training, however, Table 1 leaves its source open: does competition on Day 1 come from consolidated cortical weights in remote LTS, temporary cortical bindings, or hippocampal reinstatement from recent LTS?</p>
+</section>
+<section id="waking-interleaving-and-fast-mapping" class="level1">
+<h1>Waking interleaving and fast mapping</h1>
+<p>Lindsay and Gaskell <span class="citation" data-cites="lindsay2013">(<a href="#ref-lindsay2013" role="doc-biblioref">2013</a>)</span> ran three experiments testing whether phonological lexical competition can emerge across a waking day without sleep. When participants had spaced exposure and retrieval practice on the novel words (<em>cathedruke</em>) across the day while lexical decisions on the base words (<em>cathedral</em>) were held back until the final session (Experiment 2), recognition and recall were high, yet lexical competition did not appear until the next day. When the base words (<em>cathedral</em>) were included in lexical decision tasks across the day’s sessions alongside either spaced or massed exposure to the novel words (Experiments 1 and 3), lexical competition emerged on Day 1. We designed that manipulation around the CLS prediction that interleaving new items with existing neighbours avoids catastrophic interference in shared cortical weights <span class="citation" data-cites="mcclelland1995">(<a href="#ref-mcclelland1995" role="doc-biblioref">McClelland et al., 1995</a>)</span>. In Wixted and Yilmaz’s <span class="citation" data-cites="wixted2026">(<a href="#ref-wixted2026" role="doc-biblioref">2026</a>)</span> framework, though, presenting <em>cathedral</em> and <em>cathedruke</em> across the same sessions also links both items to shared context cues in recent LTS. Hearing <em>cathedral</em> at test could then complete the hippocampal index for <em>cathedruke</em> and re-drive its cortical representation (Figure 2), slowing lexical decisions through recent LTS reinstatement. That route fits Lindsay and Gaskell’s <span class="citation" data-cites="lindsay2013">(<a href="#ref-lindsay2013" role="doc-biblioref">2013, p. 619</a>)</span> suggestion that waking interleaving may produce a narrow interaction between specific items rather than broader restructuring of the lexicon.</p>
+<p>The same ambiguity runs through debates over whether fast mapping provides a shortcut into cortex. Coutanche and Thompson-Schill <span class="citation" data-cites="coutanche2014">(<a href="#ref-coutanche2014" role="doc-biblioref">2014</a>)</span> reported that inferring a novel written word’s referent alongside a familiar animal produced lexical competition on the day of training, which they took as rapid neocortical integration along the lines of schema assimilation <span class="citation" data-cites="mcclelland2013 sharon2011 walker2019">(<a href="#ref-mcclelland2013" role="doc-biblioref">McClelland, 2013</a>; <a href="#ref-sharon2011" role="doc-biblioref">Sharon et al., 2011</a>; see also <a href="#ref-walker2019" role="doc-biblioref">Walker et al., 2019</a>)</span>. Later studies, however, found poor retention under fast mapping in patients with hippocampal amnesia <span class="citation" data-cites="smith2014 warren2014 cooper2019">(<a href="#ref-smith2014" role="doc-biblioref">Smith et al., 2014</a>; <a href="#ref-warren2014" role="doc-biblioref">Warren &amp; Duff, 2014</a>; see <a href="#ref-cooper2019" role="doc-biblioref">Cooper et al., 2019</a>)</span> and found no reliable advantage for fast mapping over explicit encoding in producing immediate or delayed lexical competition across spoken and written words in healthy adults <span class="citation" data-cites="gurunandan2023 lindsay2027">(<a href="#ref-gurunandan2023" role="doc-biblioref">Gurunandan et al., 2023</a>; <a href="#ref-lindsay2027" role="doc-biblioref">Lindsay et al., 2027</a>)</span>. As Gaskell and Lindsay <span class="citation" data-cites="gaskell2019">(<a href="#ref-gaskell2019" role="doc-biblioref">2019</a>)</span> argued, interference on a single task does not establish that a novel word has been integrated into neocortical lexical representations.</p>
+</section>
+<section id="cue-generalisation-as-a-diagnostic-test" class="level1">
+<h1>Cue generalisation as a diagnostic test</h1>
+<p>Wixted and Yilmaz’s <span class="citation" data-cites="wixted2026">(<a href="#ref-wixted2026" role="doc-biblioref">2026</a>)</span> treatment of release from proactive interference <span class="citation" data-cites="wickens1970">(<a href="#ref-wickens1970" role="doc-biblioref">Wickens, 1970</a>)</span> and generalisation in consolidation <span class="citation" data-cites="sun2023 spens2024">(<a href="#ref-spens2024" role="doc-biblioref">Spens &amp; Burgess, 2024</a>; <a href="#ref-sun2023" role="doc-biblioref">Sun et al., 2023</a>)</span> points to a way of separating these mechanisms. In their account, competition among hippocampally indexed episodes in recent LTS depends on shared context and perceptual cues and drops away when the cue becomes more diagnostic. If competition comes from recent LTS, it should weaken when the voice, modality, task, or context at test differs from encoding. Because overlapping cortical codes in remote LTS extract common structure to support generalisation <span class="citation" data-cites="sun2023">(<a href="#ref-sun2023" role="doc-biblioref">Sun et al., 2023</a>)</span>, competition from consolidated cortical representations should transfer across surface cues, modalities, and tasks. Existing findings fit this pattern: novel words learned only in spoken form start competing with written neighbours in visual word recognition only after 24 hours of consolidation <span class="citation" data-cites="bakker2014">(<a href="#ref-bakker2014" role="doc-biblioref">Bakker et al., 2014</a>)</span>, and overnight sleep strengthens automatic access to novel word meanings across semantic tasks <span class="citation" data-cites="tham2015">(<a href="#ref-tham2015" role="doc-biblioref">Tham et al., 2015</a>)</span>. Building cue generalisation into task models would make the boundary between recent and remote LTS in Table 1 testable.</p>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-atkinson1968" class="csl-entry" role="listitem">
+Atkinson, R. C., &amp; Shiffrin, R. M. (1968). Human memory: A proposed system and its control processes. <em>Psychology of Learning and Motivation</em>, 89–195. <a href="https://doi.org/10.1016/S0079-7421(08)60422-3">https://doi.org/10.1016/S0079-7421(08)60422-3</a>
+</div>
+<div id="ref-bakker2014" class="csl-entry" role="listitem">
+Bakker, I., Takashima, A., Hell, J. G. van, Janzen, G., &amp; McQueen, J. M. (2014). Competition from unseen or unheard novel words: Lexical consolidation across modalities. <em>Journal of Memory and Language</em>, <em>73</em>, 116–130. <a href="https://doi.org/10.1016/j.jml.2014.03.002">https://doi.org/10.1016/j.jml.2014.03.002</a>
+</div>
+<div id="ref-bowers2005" class="csl-entry" role="listitem">
+Bowers, J. S., Davis, C. J., &amp; Hanley, D. A. (2005). Interfering neighbours: The impact of novel word learning on the identification of visually similar words. <em>Cognition</em>, <em>97</em>(3), B45–B54. <a href="https://doi.org/10.1016/j.cognition.2005.02.002">https://doi.org/10.1016/j.cognition.2005.02.002</a>
+</div>
+<div id="ref-cooper2019" class="csl-entry" role="listitem">
+Cooper, E., Greve, A., &amp; Henson, R. N. (2019). Little evidence for fast mapping (FM) in adults: A review and discussion. <em>Cognitive Neuroscience</em>, <em>10</em>(4), 196–209. <a href="https://doi.org/10.1080/17588928.2018.1542376">https://doi.org/10.1080/17588928.2018.1542376</a>
+</div>
+<div id="ref-coutanche2014" class="csl-entry" role="listitem">
+Coutanche, M. N., &amp; Thompson-Schill, S. L. (2014). Fast mapping rapidly integrates information into existing memory networks. <em>Journal of Experimental Psychology: General</em>, <em>143</em>(6), 2296–2303. <a href="https://doi.org/10.1037/xge0000020">https://doi.org/10.1037/xge0000020</a>
+</div>
+<div id="ref-davis2009jocn" class="csl-entry" role="listitem">
+Davis, M. H., Di Betta, A. M., Macdonald, M. J. E., &amp; Gaskell, M. G. (2009). Learning and consolidation of novel spoken words. <em>Journal of Cognitive Neuroscience</em>, <em>21</em>(4), 803–820. <a href="https://doi.org/10.1162/jocn.2009.21059">https://doi.org/10.1162/jocn.2009.21059</a>
+</div>
+<div id="ref-davis2009rstb" class="csl-entry" role="listitem">
+Davis, M. H., &amp; Gaskell, M. G. (2009). A complementary systems account of word learning: Neural and behavioural evidence. <em>Philosophical Transactions of the Royal Society B: Biological Sciences</em>, <em>364</em>(1536), 3773–3800. <a href="https://doi.org/10.1098/rstb.2009.0111">https://doi.org/10.1098/rstb.2009.0111</a>
+</div>
+<div id="ref-dumay2007" class="csl-entry" role="listitem">
+Dumay, N., &amp; Gaskell, M. G. (2007). Sleep-associated changes in the mental representation of spoken words. <em>Psychological Science</em>, <em>18</em>(1), 35–39. <a href="https://doi.org/10.1111/j.1467-9280.2007.01845.x">https://doi.org/10.1111/j.1467-9280.2007.01845.x</a>
+</div>
+<div id="ref-gaskell2024" class="csl-entry" role="listitem">
+Gaskell, M. G. (2024). EPS mid-career prize: An integrated framework for the learning, recognition and interpretation of words. <em>Quarterly Journal of Experimental Psychology</em>, <em>77</em>(12), 2365–2384. <a href="https://doi.org/10.1177/17470218241284289">https://doi.org/10.1177/17470218241284289</a>
+</div>
+<div id="ref-gaskell2003" class="csl-entry" role="listitem">
+Gaskell, M. G., &amp; Dumay, N. (2003). Lexical competition and the acquisition of novel words. <em>Cognition</em>, <em>89</em>(2), 105–132. <a href="https://doi.org/10.1016/S0010-0277(03)00070-2">https://doi.org/10.1016/S0010-0277(03)00070-2</a>
+</div>
+<div id="ref-gaskell2019" class="csl-entry" role="listitem">
+Gaskell, M. G., &amp; Lindsay, S. (2019). Reasons to doubt the generalizability, reliability, and diagnosticity of fast mapping (FM) for rapid lexical integration. <em>Cognitive Neuroscience</em>, <em>10</em>(4), 234–236. <a href="https://doi.org/10.1080/17588928.2019.1600487">https://doi.org/10.1080/17588928.2019.1600487</a>
+</div>
+<div id="ref-gurunandan2023" class="csl-entry" role="listitem">
+Gurunandan, K., Cooper, E., Tibon, R., Henson, R. N., &amp; Greve, A. (2023). No evidence of fast mapping in healthy adults using an implicit memory measure: Failures to replicate the lexical competition results of <span>Coutanche</span> and <span>Thompson-Schill</span> (2014). <em>Memory</em>, <em>31</em>(10), 1320–1339. <a href="https://doi.org/10.1080/09658211.2023.2262188">https://doi.org/10.1080/09658211.2023.2262188</a>
+</div>
+<div id="ref-kapnoula2015" class="csl-entry" role="listitem">
+Kapnoula, E. C., Packard, S., Gupta, P., &amp; McMurray, B. (2015). Immediate lexical integration of novel word forms. <em>Cognition</em>, <em>134</em>, 85–99. <a href="https://doi.org/10.1016/j.cognition.2014.09.007">https://doi.org/10.1016/j.cognition.2014.09.007</a>
+</div>
+<div id="ref-lindsay2010" class="csl-entry" role="listitem">
+Lindsay, S., &amp; Gaskell, M. G. (2010). A complementary systems account of word learning in L1 and L2. <em>Language Learning</em>, <em>60</em>(s2), 45–63. <a href="https://doi.org/10.1111/j.1467-9922.2010.00600.x">https://doi.org/10.1111/j.1467-9922.2010.00600.x</a>
+</div>
+<div id="ref-lindsay2013" class="csl-entry" role="listitem">
+Lindsay, S., &amp; Gaskell, M. G. (2013). Lexical integration of novel words without sleep. <em>Journal of Experimental Psychology: Learning, Memory, and Cognition</em>, <em>39</em>(2), 608–622. <a href="https://doi.org/10.1037/a0029243">https://doi.org/10.1037/a0029243</a>
+</div>
+<div id="ref-lindsay2027" class="csl-entry" role="listitem">
+Lindsay, S., Lucas, A., O’Connor, R. J., Riggs, K., &amp; Gaskell, M. G. (2027). Does fast mapping accelerate lexical integration? Evidence from spoken and written novel words. <em>Journal of Memory and Language</em>, <em>152</em>, 104815. <a href="https://doi.org/10.1016/j.jml.2026.104815">https://doi.org/10.1016/j.jml.2026.104815</a>
+</div>
+<div id="ref-mcclelland2013" class="csl-entry" role="listitem">
+McClelland, J. L. (2013). Incorporating rapid neocortical learning of new schema-consistent information into complementary learning systems theory. <em>Journal of Experimental Psychology: General</em>, <em>142</em>(4), 1190–1210. <a href="https://doi.org/10.1037/a0033812">https://doi.org/10.1037/a0033812</a>
+</div>
+<div id="ref-mcclelland1995" class="csl-entry" role="listitem">
+McClelland, J. L., McNaughton, B. L., &amp; O’Reilly, R. C. (1995). Why there are complementary learning systems in the hippocampus and neocortex: Insights from the successes and failures of connectionist models of learning and memory. <em>Psychological Review</em>, <em>102</em>(3), 419–457. <a href="https://doi.org/10.1037/0033-295X.102.3.419">https://doi.org/10.1037/0033-295X.102.3.419</a>
+</div>
+<div id="ref-schimke2021" class="csl-entry" role="listitem">
+Schimke, E. A. E., Angwin, A. J., Cheng, B. B. Y., &amp; Copland, D. A. (2021). The effect of sleep on novel word learning in healthy adults: A systematic review and meta-analysis. <em>Psychonomic Bulletin &amp; Review</em>, <em>28</em>(6), 1811–1838. <a href="https://doi.org/10.3758/s13423-021-01980-3">https://doi.org/10.3758/s13423-021-01980-3</a>
+</div>
+<div id="ref-sharon2011" class="csl-entry" role="listitem">
+Sharon, T., Moscovitch, M., &amp; Gilboa, A. (2011). Rapid neocortical acquisition of long-term arbitrary associations independent of the hippocampus. <em>Proceedings of the National Academy of Sciences</em>, <em>108</em>(3), 1146–1151. <a href="https://doi.org/10.1073/pnas.1005238108">https://doi.org/10.1073/pnas.1005238108</a>
+</div>
+<div id="ref-smith2014" class="csl-entry" role="listitem">
+Smith, C. N., Urgolites, Z. J., Hopkins, R. O., &amp; Squire, L. R. (2014). Comparison of explicit and incidental learning strategies in memory-impaired patients. <em>Proceedings of the National Academy of Sciences</em>, <em>111</em>(1), 475–479. <a href="https://doi.org/10.1073/pnas.1322263111">https://doi.org/10.1073/pnas.1322263111</a>
+</div>
+<div id="ref-spens2024" class="csl-entry" role="listitem">
+Spens, E., &amp; Burgess, N. (2024). A generative model of memory construction and consolidation. <em>Nature Human Behaviour</em>, <em>8</em>(3), 526–543. <a href="https://doi.org/10.1038/s41562-023-01799-z">https://doi.org/10.1038/s41562-023-01799-z</a>
+</div>
+<div id="ref-sun2023" class="csl-entry" role="listitem">
+Sun, W., Advani, M., Spruston, N., Saxe, A., &amp; Fitzgerald, J. E. (2023). Organizing memories for generalization in complementary learning systems. <em>Nature Neuroscience</em>, <em>26</em>(8), 1438–1448. <a href="https://doi.org/10.1038/s41593-023-01382-9">https://doi.org/10.1038/s41593-023-01382-9</a>
+</div>
+<div id="ref-tamminen2010" class="csl-entry" role="listitem">
+Tamminen, J., Payne, J. D., Stickgold, R., Wamsley, E. J., &amp; Gaskell, M. G. (2010). Sleep spindle activity is associated with the integration of new memories and existing knowledge. <em>The Journal of Neuroscience</em>, <em>30</em>(43), 14356–14360. <a href="https://doi.org/10.1523/JNEUROSCI.3028-10.2010">https://doi.org/10.1523/JNEUROSCI.3028-10.2010</a>
+</div>
+<div id="ref-tham2015" class="csl-entry" role="listitem">
+Tham, E. K. H., Lindsay, S., &amp; Gaskell, M. G. (2015). Markers of automaticity in sleep-associated consolidation of novel words. <em>Neuropsychologia</em>, <em>71</em>, 146–157. <a href="https://doi.org/10.1016/j.neuropsychologia.2015.03.025">https://doi.org/10.1016/j.neuropsychologia.2015.03.025</a>
+</div>
+<div id="ref-walker2019" class="csl-entry" role="listitem">
+Walker, S., Henderson, L. M., Fletcher, F. E., Knowland, V. C. P., Cairney, S. A., &amp; Gaskell, M. G. (2019). Learning to live with interfering neighbours: The influence of time of learning and level of encoding on word learning. <em>Royal Society Open Science</em>, <em>6</em>(4), 181842. <a href="https://doi.org/10.1098/rsos.181842">https://doi.org/10.1098/rsos.181842</a>
+</div>
+<div id="ref-wang2017" class="csl-entry" role="listitem">
+Wang, H.-C., Savage, G., Gaskell, M. G., Paulin, T., Robidoux, S., &amp; Castles, A. (2017). Bedding down new words: Sleep promotes the emergence of lexical competition in visual word recognition. <em>Psychonomic Bulletin &amp; Review</em>, <em>24</em>(4), 1186–1193. <a href="https://doi.org/10.3758/s13423-016-1182-7">https://doi.org/10.3758/s13423-016-1182-7</a>
+</div>
+<div id="ref-warren2014" class="csl-entry" role="listitem">
+Warren, D. E., &amp; Duff, M. C. (2014). Not so fast: Hippocampal amnesia slows word learning despite successful fast mapping. <em>Hippocampus</em>, <em>24</em>(8), 920–933. <a href="https://doi.org/10.1002/hipo.22279">https://doi.org/10.1002/hipo.22279</a>
+</div>
+<div id="ref-wickens1970" class="csl-entry" role="listitem">
+Wickens, D. D. (1970). Encoding categories of words: An empirical approach to meaning. <em>Psychological Review</em>, <em>77</em>(1), 1–15. <a href="https://doi.org/10.1037/h0028569">https://doi.org/10.1037/h0028569</a>
+</div>
+<div id="ref-wixted2026" class="csl-entry" role="listitem">
+Wixted, J. T., &amp; Yilmaz, A. S. (2026). Revisiting <span>Atkinson-Shiffrin</span>: A neural-cognitive framework for working memory. <em>Behavioral and Brain Sciences</em>, 1–74. <a href="https://doi.org/10.1017/s0140525x26107523">https://doi.org/10.1017/s0140525x26107523</a>
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
