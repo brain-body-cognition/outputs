@@ -1,0 +1,201 @@
+/* Opt-in light/dark mode for Brain, Body & Cognition Papers (defaults to light). */
+.wp-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin-left: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 5px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.wp-theme-toggle:hover,
+.wp-theme-toggle:focus-visible {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+html[data-theme="dark"] {
+  --wp-teal: #2ee0cc;
+  --wp-ink: #f4f7fb;
+  --wp-body: #dde6f0;
+  --wp-muted: #9fb0c3;
+  --wp-subtle: #9fb0c3;
+  --wp-border: rgba(216, 221, 228, 0.16);
+  --wp-surface: #132236;
+  --wp-btn: #1e3c5c;
+  --wp-btn-hover: #284f78;
+  --bs-body-bg: #0d1826;
+  --bs-body-color: #dde6f0;
+  --bs-emphasis-color: #f4f7fb;
+  --bs-secondary-color: #9fb0c3;
+  --bs-border-color: rgba(216, 221, 228, 0.16);
+  --bs-link-color: #2ee0cc;
+  --bs-link-hover-color: #7ef5e7;
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background: #0d1826 !important;
+  color: #dde6f0 !important;
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .paper-title a,
+html[data-theme="dark"] .quarto-title-block .title,
+html[data-theme="dark"] .section-label {
+  color: #f4f7fb !important;
+}
+
+html[data-theme="dark"] .paper-title a:hover { color: #2ee0cc !important; }
+
+html[data-theme="dark"] a { color: #2ee0cc; text-decoration-color: rgba(46, 224, 204, 0.35); }
+html[data-theme="dark"] a:hover { color: #7ef5e7; text-decoration-color: #7ef5e7; }
+html[data-theme="dark"] .wp-topbar a { color: rgba(255, 255, 255, 0.8); text-decoration: none; }
+html[data-theme="dark"] .wp-topbar a.wp-brand,
+html[data-theme="dark"] .wp-topbar a.active,
+html[data-theme="dark"] .wp-topbar a:hover { color: #ffffff; }
+
+/* Cards, buttons, filters, and archive chrome */
+html[data-theme="dark"] .paper-card,
+html[data-theme="dark"] .rail-card,
+html[data-theme="dark"] .wp-rail-card,
+html[data-theme="dark"] .filter-btn:not(.active),
+html[data-theme="dark"] .paper-links a:not(.primary),
+html[data-theme="dark"] .cite-select,
+html[data-theme="dark"] .wp-cite-select,
+html[data-theme="dark"] .btn-copy,
+html[data-theme="dark"] .wp-btn-copy {
+  background: #132236 !important;
+  border-color: rgba(216, 221, 228, 0.16) !important;
+  color: #dde6f0 !important;
+}
+
+html[data-theme="dark"] .filter-btn:not(.active):hover,
+html[data-theme="dark"] .paper-links a:not(.primary):hover,
+html[data-theme="dark"] .btn-copy:hover,
+html[data-theme="dark"] .wp-btn-copy:hover {
+  border-color: rgba(46, 224, 204, 0.55) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .filter-btn.active,
+html[data-theme="dark"] .paper-links a.primary,
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .wp-btn-primary {
+  background: #1e3c5c !important;
+  border-color: #2c527a !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .paper-links a.primary:hover,
+html[data-theme="dark"] .btn-primary:hover,
+html[data-theme="dark"] .wp-btn-primary:hover {
+  background: #284f78 !important;
+}
+
+html[data-theme="dark"] .rail-card-header,
+html[data-theme="dark"] .wp-rail-card-header,
+html[data-theme="dark"] .abstract-box,
+html[data-theme="dark"] .wp-abstract,
+html[data-theme="dark"] .cite-box,
+html[data-theme="dark"] .wp-cite-box,
+html[data-theme="dark"] .wp-callout,
+html[data-theme="dark"] code,
+html[data-theme="dark"] pre {
+  background: #101d2f !important;
+  border-color: rgba(216, 221, 228, 0.16) !important;
+  color: #dde6f0 !important;
+}
+
+html[data-theme="dark"] .rail-card-header,
+html[data-theme="dark"] .wp-rail-card-header {
+  color: #f4f7fb !important;
+}
+
+html[data-theme="dark"] .rail-links li,
+html[data-theme="dark"] .wp-rail-links li {
+  border-bottom-color: rgba(216, 221, 228, 0.1) !important;
+}
+
+html[data-theme="dark"] .rail-links a,
+html[data-theme="dark"] .wp-rail-links a {
+  color: #e6edf5 !important;
+}
+html[data-theme="dark"] .rail-links a:hover,
+html[data-theme="dark"] .wp-rail-links a:hover {
+  color: #2ee0cc !important;
+}
+
+html[data-theme="dark"] .status-published { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+html[data-theme="dark"] .status-preprint { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+html[data-theme="dark"] .status-working-paper { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+
+/* Quarto TOC, tables, blockquotes, and scientific figure plates */
+html[data-theme="dark"] #TOC a,
+html[data-theme="dark"] .sidebar nav[role="doc-toc"] ul > li > a {
+  color: #9fb0c3 !important;
+  border-left-color: rgba(216, 221, 228, 0.12) !important;
+}
+html[data-theme="dark"] #TOC a.active,
+html[data-theme="dark"] #TOC a:hover,
+html[data-theme="dark"] .sidebar nav[role="doc-toc"] ul > li > a.active,
+html[data-theme="dark"] .sidebar nav[role="doc-toc"] ul > li > a:hover {
+  color: #2ee0cc !important;
+  border-left-color: #2ee0cc !important;
+}
+
+html[data-theme="dark"] table,
+html[data-theme="dark"] .table {
+  color: #dde6f0 !important;
+  border-color: rgba(216, 221, 228, 0.18) !important;
+}
+html[data-theme="dark"] table th,
+html[data-theme="dark"] .table th {
+  background: #132236 !important;
+  color: #f4f7fb !important;
+  border-color: rgba(216, 221, 228, 0.2) !important;
+}
+html[data-theme="dark"] table td,
+html[data-theme="dark"] .table td {
+  background: transparent !important;
+  color: #dde6f0 !important;
+  border-color: rgba(216, 221, 228, 0.12) !important;
+}
+
+html[data-theme="dark"] blockquote {
+  border-left-color: #2ee0cc !important;
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] figcaption,
+html[data-theme="dark"] .figure-caption,
+html[data-theme="dark"] .quarto-title-meta-heading,
+html[data-theme="dark"] .quarto-title-meta-contents,
+html[data-theme="dark"] .paper-authors,
+html[data-theme="dark"] .paper-summary,
+html[data-theme="dark"] .paper-meta,
+html[data-theme="dark"] .site-footer {
+  color: #9fb0c3 !important;
+}
+
+/* Keep white-background scientific figures crisp and unaltered on a padded white plate */
+html[data-theme="dark"] figure img,
+html[data-theme="dark"] .figure-img,
+html[data-theme="dark"] main img:not([src$=".svg"]):not([src*="bbc-logo"]) {
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}

@@ -460,6 +460,9 @@ def render_paper_page(e: dict) -> str:
   <link rel="icon" type="image/png" href="../assets/bbc-logo.png">
   <link rel="alternate" type="application/x-bibtex" href="paper.bib" title="BibTeX citation">
   <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <script>if(localStorage.getItem('bbc-papers-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+  <script src="../assets/theme.js" defer></script>
   <script type="application/ld+json">
 {json.dumps(ld, indent=2, ensure_ascii=False)}
   </script>
@@ -875,6 +878,9 @@ def main():
   <link rel="alternate" type="application/json" href="catalog.json" title="Papers catalog (JSON)">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Papers index (llms.txt)">
   <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/theme.css">
+  <script>if(localStorage.getItem('bbc-papers-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+  <script src="assets/theme.js" defer></script>
   <style>
     :root {{
       --wp-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
