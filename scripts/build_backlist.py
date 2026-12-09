@@ -368,7 +368,7 @@ def render_paper_page(e: dict) -> str:
     html, body {{ max-width: 100%; overflow-x: hidden; }}
     body {{ margin: 0; font-family: var(--wp-sans); font-size: 16px; line-height: 1.7; color: var(--wp-body); background: #ffffff; -webkit-font-smoothing: antialiased; }}
     .wp-topbar {{ width: 100%; background: var(--wp-navy); border-bottom: 2px solid #01cfba; }}
-    .wp-topbar-inner {{ max-width: 1120px; margin: 0 auto; padding: 0.7rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }}
+    .wp-topbar-inner {{ max-width: 1120px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }}
     .wp-brand-wrap {{ display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.94rem; }}
     .wp-brand {{ display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #ffffff; }}
     .wp-brand img {{ display: block; flex-shrink: 0; }}
@@ -376,9 +376,10 @@ def render_paper_page(e: dict) -> str:
     .wp-brand-sep {{ color: rgba(255, 255, 255, 0.35); }}
     .wp-brand-series {{ font-weight: 400; color: #d9e0e7; text-decoration: none; }}
     .wp-brand-series:hover {{ color: #ffffff; }}
-    .wp-topbar-links {{ display: inline-flex; align-items: center; gap: 1.25rem; font-size: 0.82rem; flex-wrap: wrap; }}
-    .wp-topbar-links a {{ color: rgba(255, 255, 255, 0.78); text-decoration: none; font-weight: 500; }}
-    .wp-topbar-links a:hover {{ color: #ffffff; }}
+    .wp-topbar-links {{ display: inline-flex; align-items: center; gap: 8px 20px; font-size: 0.85rem; flex-wrap: wrap; }}
+    .wp-topbar-links a {{ color: rgba(255, 255, 255, 0.78); text-decoration: none; font-weight: 500; transition: color 0.15s ease; }}
+    .wp-topbar-links a:hover, .wp-topbar-links a.active, .wp-topbar-links a[aria-current="page"] {{ color: #ffffff; }}
+    .wp-topbar-links a.active, .wp-topbar-links a[aria-current="page"] {{ font-weight: 600; }}
     .page-grid {{ max-width: 1120px; margin: 0 auto; padding: 2.2rem 1.5rem 4rem; display: grid; grid-template-columns: minmax(0, 740px) minmax(0, 300px); gap: 3rem; align-items: start; }}
     .eyebrow {{ display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; font-size: 0.83rem; color: var(--wp-muted); margin-bottom: 0.65rem; }}
     .eyebrow-status {{ display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; line-height: 1.25; padding: 0.22rem 0.52rem; border-radius: 2px; background: var(--wp-btn); color: #ffffff; }}
@@ -421,15 +422,14 @@ def render_paper_page(e: dict) -> str:
   <div class="wp-topbar" role="banner">
     <div class="wp-topbar-inner">
       <div class="wp-brand-wrap">
-        <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="../assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="32" height="32"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
+        <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="../assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="30" height="30"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
         <span class="wp-brand-sep">/</span>
         <a class="wp-brand-series" href="../">Papers</a>
       </div>
       <nav class="wp-topbar-links" aria-label="Group links">
-        <a href="../">Papers</a>
-        <a href="https://brain-body-cognition.github.io/phrenic/">Phrenic</a>
-        <a href="https://brain-body-cognition.github.io/neuroresp/">NeuroResp</a>
-        <a href="https://github.com/brain-body-cognition/harp">HARP</a>
+        <a class="active" aria-current="page" href="../">Papers</a>
+        <a href="https://brain-body-cognition.github.io/phrenic/">phrenic</a>
+        <a href="https://brain-body-cognition.github.io/neuroresp/">neuroresp</a>
         <a href="https://github.com/brain-body-cognition">GitHub</a>
       </nav>
     </div>
@@ -505,7 +505,8 @@ def render_paper_page(e: dict) -> str:
 """
 
 def main():
-    entries = json.loads(RAW_JSON.read_text("utf-8"))
+    src_json = RAW_JSON if RAW_JSON.exists() else DATA_JSON
+    entries = json.loads(src_json.read_text("utf-8"))
     for e in entries:
         orig_slug = e["slug"]
         if orig_slug in ENTRY_OVERRIDES:
@@ -772,20 +773,21 @@ def main():
     html, body {{ max-width: 100%; overflow-x: hidden; }}
     body {{ margin: 0; font-family: var(--wp-sans); font-size: 16px; line-height: 1.65; color: var(--wp-body); background: #ffffff; -webkit-font-smoothing: antialiased; }}
     .wp-topbar {{ width: 100%; background: var(--wp-navy); border-bottom: 2px solid #01cfba; }}
-    .wp-topbar-inner {{ max-width: 1040px; margin: 0 auto; padding: 0.7rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }}
+    .wp-topbar-inner {{ max-width: 1040px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }}
     .wp-brand {{ display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #ffffff; }}
     .wp-brand img {{ display: block; flex-shrink: 0; }}
     .wp-brand-text {{ display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.94rem; }}
     .wp-brand-name {{ font-weight: 600; color: #ffffff; letter-spacing: -0.01em; }}
     .wp-brand-sep {{ color: rgba(255, 255, 255, 0.35); }}
     .wp-brand-series {{ font-weight: 400; color: #d9e0e7; text-decoration: none; }}
-    .wp-topbar-links {{ display: inline-flex; align-items: center; gap: 1.25rem; font-size: 0.82rem; flex-wrap: wrap; }}
-    .wp-topbar-links a {{ color: rgba(255, 255, 255, 0.78); text-decoration: none; font-weight: 500; }}
-    .wp-topbar-links a:hover {{ color: #ffffff; }}
-    .container {{ max-width: 1040px; margin: 0 auto; padding: 2.4rem 1.5rem 3.5rem; }}
-    .hero {{ max-width: 740px; margin-bottom: 1.8rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--wp-border); }}
+    .wp-topbar-links {{ display: inline-flex; align-items: center; gap: 8px 20px; font-size: 0.85rem; flex-wrap: wrap; }}
+    .wp-topbar-links a {{ color: rgba(255, 255, 255, 0.78); text-decoration: none; font-weight: 500; transition: color 0.15s ease; }}
+    .wp-topbar-links a:hover, .wp-topbar-links a.active, .wp-topbar-links a[aria-current="page"] {{ color: #ffffff; }}
+    .wp-topbar-links a.active, .wp-topbar-links a[aria-current="page"] {{ font-weight: 600; }}
+    .container {{ max-width: 1040px; margin: 0 auto; padding: 2.4rem 24px 3rem; }}
+    .hero {{ margin-bottom: 1.8rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--wp-border); }}
     .hero h1 {{ font-family: var(--wp-serif); font-weight: 600; letter-spacing: -0.015em; color: var(--wp-ink); font-size: 1.95rem; line-height: 1.2; margin: 0 0 0.65rem 0; }}
-    .hero p {{ margin: 0; color: var(--wp-muted); font-size: 0.98rem; }}
+    .hero p {{ margin: 0; max-width: 740px; color: var(--wp-muted); font-size: 0.98rem; }}
     .hero a {{ color: var(--wp-teal); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 2.5px; }}
     .filter-bar {{ display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.8rem; }}
     .filter-btn {{ font-family: var(--wp-sans); font-size: 0.8rem; font-weight: 550; padding: 0.36rem 0.82rem; border-radius: 4px; border: 1px solid #d8dde4; background: #ffffff; color: var(--wp-muted); cursor: pointer; }}
@@ -812,12 +814,16 @@ def main():
     .paper-links a.primary {{ background: var(--wp-btn); border-color: var(--wp-btn); color: #ffffff; }}
     .paper-links a.primary:hover {{ background: var(--wp-btn-hover); }}
     .paper-links a:not(.primary):hover {{ border-color: var(--wp-btn); }}
-    .about {{ border-top: 1px solid var(--wp-border); padding-top: 1.5rem; max-width: 740px; font-size: 0.88rem; color: var(--wp-muted); }}
-    .about p {{ margin: 0 0 0.75rem 0; }}
-    .about a {{ color: var(--wp-teal); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 2px; }}
+    .site-footer {{ border-top: 1px solid var(--wp-border); padding: 32px 0 42px; color: var(--wp-muted); font-size: 0.92rem; }}
+    .site-footer-inner {{ max-width: 1040px; margin: 0 auto; padding-inline: 24px; }}
+    .site-footer p {{ margin: 0 0 12px; max-width: 74ch; }}
+    .site-footer a {{ color: var(--wp-teal); text-decoration: none; text-underline-offset: 0.17em; }}
+    .site-footer a:hover {{ text-decoration: underline; }}
+    .site-footer-links {{ display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.89rem; }}
     @media (max-width: 720px) {{
-      .wp-topbar-inner {{ padding: 0.65rem 1rem; }}
-      .container {{ padding: 1.6rem 1rem 3rem; }}
+      .wp-topbar-inner {{ padding: 10px 18px; }}
+      .container {{ padding: 1.6rem 18px 2.5rem; }}
+      .site-footer-inner {{ padding-inline: 18px; }}
       .hero h1 {{ font-size: 1.55rem; }}
       .paper-card {{ padding: 1.05rem 1.1rem; }}
     }}
@@ -827,15 +833,14 @@ def main():
   <div class="wp-topbar" role="banner">
     <div class="wp-topbar-inner">
       <div class="wp-brand-text">
-        <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="32" height="32"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
+        <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="30" height="30"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
         <span class="wp-brand-sep">/</span>
         <a class="wp-brand-series" href="./">Papers</a>
       </div>
       <nav class="wp-topbar-links" aria-label="Group links">
-        <a href="./">Papers</a>
-        <a href="https://brain-body-cognition.github.io/phrenic/">Phrenic</a>
-        <a href="https://brain-body-cognition.github.io/neuroresp/">NeuroResp</a>
-        <a href="https://github.com/brain-body-cognition/harp">HARP</a>
+        <a class="active" aria-current="page" href="./">Papers</a>
+        <a href="https://brain-body-cognition.github.io/phrenic/">phrenic</a>
+        <a href="https://brain-body-cognition.github.io/neuroresp/">neuroresp</a>
         <a href="https://github.com/brain-body-cognition">GitHub</a>
       </nav>
     </div>
@@ -852,10 +857,18 @@ def main():
       <button type="button" class="filter-btn" data-filter="working-paper">Working papers ({n_wp})</button>
     </div>
 {chr(10).join(sections_html)}
-    <section class="about">
-      <p>Read more on the <a href="about.html">About</a> page; each entry links directly to its archived PDF, official record, and code or data repository where available.</p>
-    </section>
   </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Each entry links to its archived PDF, official record, and code or data repository where available. See the <a href="about.html">About</a> page for versioning and open-science notes.</p>
+      <div class="site-footer-links">
+        <a href="https://brain-body-cognition.github.io/">Brain, Body &amp; Cognition Group</a>
+        <a href="about.html">About Papers</a>
+        <a href="https://shanelindsay.github.io/">Shane Lindsay</a>
+        <a href="https://github.com/brain-body-cognition">GitHub</a>
+      </div>
+    </div>
+  </footer>
   <script>
   document.addEventListener("DOMContentLoaded", function () {{
     var groups = Array.prototype.slice.call(document.querySelectorAll(".year-group"));

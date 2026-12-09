@@ -53,11 +53,12 @@ body {
 .wp-topbar-inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 0.65rem 1.75rem;
+  padding: 10px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 8px 24px;
+  flex-wrap: wrap;
 }
 
 .wp-brand {
@@ -99,8 +100,9 @@ body {
 .wp-topbar-links {
   display: inline-flex;
   align-items: center;
-  gap: 1.25rem;
-  font-size: 0.82rem;
+  gap: 8px 20px;
+  font-size: 0.85rem;
+  flex-wrap: wrap;
 }
 
 .wp-topbar-links a {
@@ -110,8 +112,15 @@ body {
   transition: color 0.15s ease;
 }
 
-.wp-topbar-links a:hover {
+.wp-topbar-links a:hover,
+.wp-topbar-links a.active,
+.wp-topbar-links a[aria-current="page"] {
   color: #ffffff;
+}
+
+.wp-topbar-links a.active,
+.wp-topbar-links a[aria-current="page"] {
+  font-weight: 600;
 }
 
 /* True 3-column Quarto grid polish */
@@ -760,10 +769,7 @@ main table tbody tr:last-child td {
     font-size: 16px;
   }
   .wp-topbar-inner {
-    padding: 0.65rem 1rem;
-  }
-  .wp-topbar-links {
-    display: none;
+    padding: 10px 18px;
   }
   #quarto-content.page-columns,
   #quarto-document-content {
