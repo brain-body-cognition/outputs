@@ -1,17 +1,18 @@
 {
-  "series": "Brain, Body & Cognition Working Papers",
+  "series": "Brain, Body & Cognition Papers",
   "institution": "University of Hull",
   "lead": "Shane Lindsay",
-  "site_url": "https://brain-body-cognition.github.io/working-papers/",
-  "repository": "https://github.com/brain-body-cognition/working-papers",
+  "site_url": "https://brain-body-cognition.github.io/papers/",
+  "repository": "https://github.com/brain-body-cognition/papers",
   "updated": "2026-12-09",
   "papers": [
     {
-      "id": "2026-01-phrenic-detection-qc",
+      "id": "phrenic-detection-qc",
       "number": "2026-01",
       "version": "v1",
       "status": "working-paper",
       "peer_reviewed": false,
+      "topics": ["methods-software"],
       "date": "2026-12-09",
       "title": "Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities",
       "authors": [
@@ -21,11 +22,11 @@
       "license_text": "CC-BY-4.0",
       "license_code": "MIT",
       "urls": {
-        "html": "https://brain-body-cognition.github.io/working-papers/2026-01-phrenic-detection-qc/",
-        "pdf": "https://brain-body-cognition.github.io/working-papers/2026-01-phrenic-detection-qc/paper.pdf",
-        "markdown": "https://brain-body-cognition.github.io/working-papers/2026-01-phrenic-detection-qc/paper.md",
-        "bibtex": "https://brain-body-cognition.github.io/working-papers/2026-01-phrenic-detection-qc/references.bib",
-        "benchmark_csv": "https://brain-body-cognition.github.io/working-papers/2026-01-phrenic-detection-qc/tables/scorecard_open.csv",
+        "html": "https://brain-body-cognition.github.io/papers/phrenic-detection-qc/",
+        "pdf": "https://brain-body-cognition.github.io/papers/phrenic-detection-qc/paper.pdf",
+        "markdown": "https://brain-body-cognition.github.io/papers/phrenic-detection-qc/paper.md",
+        "bibtex": "https://brain-body-cognition.github.io/papers/phrenic-detection-qc/references.bib",
+        "benchmark_csv": "https://brain-body-cognition.github.io/papers/phrenic-detection-qc/tables/scorecard_open.csv",
         "explainer": "https://brain-body-cognition.github.io/phrenic/",
         "docs": "https://brain-body-cognition.github.io/phrenic/docs/detection-qc/",
         "code": "https://github.com/brain-body-cognition/phrenic"

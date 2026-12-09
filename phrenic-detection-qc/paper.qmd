@@ -1,6 +1,6 @@
 ---
 title: "Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities"
-subtitle: "No. 2026-01, 9 December 2026"
+subtitle: "Working Paper 2026-01, 9 December 2026"
 paper-label: "Working Paper 2026-01"
 paper-date: "9 December 2026"
 running-author: "Lindsay"

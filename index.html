@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Working Papers — Brain, Body &amp; Cognition Group</title>
-  <meta name="description" content="Working papers, technical benchmarks, and methodological reports from the Brain, Body &amp; Cognition Group at the University of Hull.">
+  <title>Papers — Brain, Body &amp; Cognition Group</title>
+  <meta name="description" content="Working papers, preprints, and open web editions of published articles from the Brain, Body &amp; Cognition Group at the University of Hull.">
   <link rel="icon" type="image/png" href="assets/bbc-logo.png">
-  <link rel="alternate" type="application/json" href="catalog.json" title="Series catalog (JSON)">
-  <link rel="alternate" type="text/plain" href="llms.txt" title="Series index (llms.txt)">
+  <link rel="alternate" type="application/json" href="catalog.json" title="Papers catalog (JSON)">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Papers index (llms.txt)">
   <style>
     :root {
       --wp-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
@@ -40,10 +40,17 @@
     .hero h1 { font-size: 1.95rem; line-height: 1.2; font-weight: 750; letter-spacing: -0.025em; color: var(--wp-ink); margin: 0 0 0.65rem 0; }
     .hero p { margin: 0; color: var(--wp-muted); font-size: 0.98rem; }
     .hero a { color: var(--wp-navy); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 2.5px; }
+    .filter-bar { display: none; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+    .filter-bar.visible { display: flex; }
+    .filter-btn { font-family: var(--wp-sans); font-size: 0.8rem; font-weight: 550; padding: 0.34rem 0.78rem; border-radius: 6px; border: 1px solid #d1d5db; background: #ffffff; color: var(--wp-muted); cursor: pointer; }
+    .filter-btn.active { background: var(--wp-navy); border-color: var(--wp-navy); color: #ffffff; }
+    .filter-btn:not(.active):hover { border-color: var(--wp-navy); color: var(--wp-ink); }
     .section-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--wp-subtle); margin: 0 0 1rem 0; }
     .paper-list { display: flex; flex-direction: column; gap: 1.15rem; margin-bottom: 2.6rem; }
     .paper-card { border: 1px solid var(--wp-border); border-radius: 8px; padding: 1.35rem 1.5rem; background: #ffffff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }
-    .paper-meta { font-size: 0.8rem; color: var(--wp-muted); font-weight: 500; margin-bottom: 0.45rem; }
+    .paper-card[hidden] { display: none; }
+    .paper-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.8rem; color: var(--wp-muted); font-weight: 500; margin-bottom: 0.45rem; }
+    .status-tag { font-size: 0.71rem; font-weight: 600; padding: 0.14rem 0.52rem; border-radius: 4px; background: var(--wp-surface); color: var(--wp-ink); border: 1px solid var(--wp-border); }
     .paper-title { font-size: 1.24rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 0.35rem 0; }
     .paper-title a { color: var(--wp-ink); text-decoration: none; }
     .paper-title a:hover { color: var(--wp-teal); }
@@ -70,7 +77,7 @@
         <span class="wp-brand-text">
           <span class="wp-brand-name">Brain, Body &amp; Cognition</span>
           <span class="wp-brand-sep">/</span>
-          <span class="wp-brand-series">Working Papers</span>
+          <span class="wp-brand-series">Papers</span>
         </span>
       </a>
       <nav class="wp-topbar-links" aria-label="Group links">
@@ -84,28 +91,50 @@
   </div>
   <main class="container">
     <section class="hero">
-      <h1>Working Papers</h1>
-      <p>Technical reports, methodological studies, replications, and research notes from the Brain, Body &amp; Cognition Group at the University of Hull, led by <a href="https://shanelindsay.github.io/">Shane Lindsay</a>. Each paper is published as a web reading edition alongside an archival PDF, companion data, open code, and interactive explainers where relevant.</p>
+      <h1>Papers</h1>
+      <p>Working papers, preprints, and open web editions of published articles from the Brain, Body &amp; Cognition Group at the University of Hull, led by <a href="https://shanelindsay.github.io/">Shane Lindsay</a>.</p>
     </section>
+    <div id="status-filters" class="filter-bar" role="tablist" aria-label="Filter papers by status">
+      <button type="button" class="filter-btn active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="published">Published</button>
+      <button type="button" class="filter-btn" data-filter="preprint">Preprints</button>
+      <button type="button" class="filter-btn" data-filter="working-paper">Working papers</button>
+    </div>
     <h2 class="section-label">2026</h2>
     <div class="paper-list">
-      <article class="paper-card">
-        <div class="paper-meta">No. 2026-01, 9 December 2026</div>
-        <h3 class="paper-title"><a href="2026-01-phrenic-detection-qc/">Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities</a></h3>
+      <article class="paper-card" data-status="working-paper" data-topics="methods-software">
+        <div class="paper-meta"><span>Working Paper 2026-01, 9 December 2026</span><span class="status-tag">Working paper</span></div>
+        <h3 class="paper-title"><a href="phrenic-detection-qc/">Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities</a></h3>
         <p class="paper-authors">Shane Lindsay, University of Hull</p>
         <p class="paper-summary">Evaluates breath-landmark detection, per-breath timing uncertainty, and automated quality control in <code>phrenic</code> (v0.7.0) across public capnography, spirometry, thoracic impedance, belt, and sleep datasets, showing how tape stiction and AC high-pass filtering shift respiratory timing independently of detector accuracy.</p>
         <div class="paper-links">
-          <a class="primary" href="2026-01-phrenic-detection-qc/">Read</a>
-          <a href="2026-01-phrenic-detection-qc/paper.pdf">PDF</a>
+          <a class="primary" href="phrenic-detection-qc/">Read</a>
+          <a href="phrenic-detection-qc/paper.pdf">PDF</a>
           <a href="https://brain-body-cognition.github.io/phrenic/">Phrenic Web Simulator ↗</a>
           <a href="https://github.com/brain-body-cognition/phrenic">Code ↗</a>
         </div>
       </article>
     </div>
     <section class="about">
-      <h2>About This Series</h2>
-      <p>Working papers here are shared ahead of, or alongside, journal peer review. When a paper is later published in a journal, its URL stays live and links to the published version and DOI. Read more on the <a href="about.html">About</a> page, or browse source files in <a href="https://github.com/brain-body-cognition/working-papers">brain-body-cognition/working-papers</a>.</p>
+      <p>Learn about versioning, peer review, and our open-science workflow on the <a href="about.html">About</a> page, or browse source files in <a href="https://github.com/brain-body-cognition/papers">brain-body-cognition/papers</a>.</p>
     </section>
   </main>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".paper-card"));
+    var statuses = new Set(cards.map(function (c) { return c.getAttribute("data-status"); }));
+    var bar = document.getElementById("status-filters");
+    if (bar && statuses.size > 1) {
+      bar.classList.add("visible");
+      bar.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var f = btn.getAttribute("data-filter");
+          bar.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          cards.forEach(function (c) { c.hidden = (f !== "all" && c.getAttribute("data-status") !== f); });
+        });
+      });
+    }
+  });
+  </script>
 </body>
 </html>
