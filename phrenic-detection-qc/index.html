@@ -181,21 +181,18 @@ div.csl-indent {
 <main class="content" id="quarto-document-content">
 <div class="wp-topbar" role="banner">
   <div class="wp-topbar-inner">
-    <a class="wp-brand" href="../">
-      <img src="assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="32" height="32">
-      <span class="wp-brand-text">
-        <span class="wp-brand-name">Brain, Body &amp; Cognition</span>
+    <div class="wp-brand-text" style="align-items:center">
+        <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="32" height="32"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
         <span class="wp-brand-sep">/</span>
-        <span class="wp-brand-series">Papers</span>
-      </span>
-    </a>
+        <a class="wp-brand-series" style="color:#d9e0e7;text-decoration:none" href="https://brain-body-cognition.github.io/papers/">Papers</a>
+      </div>
     <nav class="wp-topbar-links" aria-label="Group links">
-      <a href="../about.html">About</a>
-      <a href="https://github.com/brain-body-cognition">GitHub</a>
-      <a href="https://brain-body-cognition.github.io/phrenic/">Phrenic</a>
-      <a href="https://brain-body-cognition.github.io/neuroresp/">NeuroResp</a>
-      <a href="https://github.com/brain-body-cognition/harp">HARP</a>
-    </nav>
+        <a href="https://brain-body-cognition.github.io/papers/">Papers</a>
+        <a href="https://brain-body-cognition.github.io/phrenic/">Phrenic</a>
+        <a href="https://brain-body-cognition.github.io/neuroresp/">NeuroResp</a>
+        <a href="https://github.com/brain-body-cognition/harp">HARP</a>
+        <a href="https://github.com/brain-body-cognition">GitHub</a>
+      </nav>
   </div>
 </div>
 
@@ -230,7 +227,7 @@ div.csl-indent {
 <div>
   <div class="abstract">
     <div class="block-title">Abstract</div>
-    <p>Breath-level timing underpins research linking respiration to perception, memory, pupillometry, sleep oscillations, and clinical monitoring, yet standard open-source respiratory toolboxes treat diverse transducers as clean sinusoids, omit per-breath timing uncertainty, and rely on fragile signal-quality thresholds. We present and benchmark the sensor-aware respiratory detection and quality-control framework in phrenic (v0.7.0) across public multi-modality datasets spanning capnography, spirometry-paired dual circumference straps, intensive-care thoracic impedance, multi-state hold belts, overnight polysomnography, and standalone cardiac streams. Across modalities, separating cycle confirmation from physical turn-point backtracking and fusing chest and abdominal straps matches or outperforms BreathMetrics, NeuroKit2, Physio, and ResPy on clean resting, deep, impedance, and breath-hold recordings while revealing two distinct hardware-level timing traps: mechanical tape stiction lags true airflow, whereas hidden alternating-current high-pass filters shift belt peaks ahead of lung volume. Heuristic timing intervals track observed timing errors across most modalities, while a continuous time–frequency signal quality index paired with worst-first small-multiples contact sheets cleanly separates dead, clipped, and cardiac-locked recordings from usable traces without masking voluntary holds. Together, these findings show that transducer physics and honest quality triage now matter more than generic peak-finding heuristics for reproducible respiratory physiology.</p>
+    <p>Breath-level timing underpins research linking respiration to perception, memory, pupillometry, sleep oscillations, and clinical monitoring, yet standard open-source respiratory toolboxes treat diverse transducers as clean sinusoids, omit per-breath timing uncertainty, and rely on fragile signal-quality thresholds. We present and benchmark the sensor-aware respiratory detection and quality-control framework in phrenic across public multi-modality datasets spanning capnography, spirometry-paired dual circumference straps, intensive-care thoracic impedance, multi-state hold belts, overnight polysomnography, and standalone cardiac streams. Across modalities, separating cycle confirmation from physical turn-point backtracking and fusing chest and abdominal straps matches or outperforms BreathMetrics, NeuroKit2, Physio, and ResPy on clean resting, deep, impedance, and breath-hold recordings while revealing two distinct hardware-level timing traps: mechanical tape stiction lags true airflow, whereas hidden alternating-current high-pass filters shift belt peaks ahead of lung volume. Heuristic timing intervals track observed timing errors across most modalities, while a continuous time–frequency signal quality index paired with worst-first small-multiples contact sheets cleanly separates dead, clipped, and cardiac-locked recordings from usable traces without masking voluntary holds. Together, these findings show that transducer physics and honest quality triage now matter more than generic peak-finding heuristics for reproducible respiratory physiology.</p>
   </div>
 </div>
 
@@ -262,7 +259,7 @@ div.csl-indent {
       <ul class="wp-link-list">
         <li><a href="https://brain-body-cognition.github.io/phrenic/">Phrenic Web Simulator</a><span class="wp-link-meta">App ↗</span></li>
         <li><a href="https://brain-body-cognition.github.io/phrenic/docs/detection-qc/">Detection &amp; QC Guide</a><span class="wp-link-meta">Docs ↗</span></li>
-        <li><a href="https://github.com/brain-body-cognition/phrenic">phrenic v0.7.0</a><span class="wp-link-meta">GitHub ↗</span></li>
+        <li><a href="https://github.com/brain-body-cognition/phrenic">phrenic</a><span class="wp-link-meta">GitHub ↗</span></li>
         <li><a href="tables/scorecard_open.csv">Benchmark data</a><span class="wp-link-meta">.csv</span></li>
       </ul>
     </div>
@@ -369,10 +366,10 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 </script>
-<p>Respiration shapes neural excitability, memory reactivation, autonomic tone, and pupil dynamics on a breath-by-breath timescale <span class="citation" data-cites="goheen2023 schreiner2023 schaefer2025">(<a href="#ref-goheen2023" role="doc-biblioref">Goheen et al., 2023</a>; <a href="#ref-schaefer2025" role="doc-biblioref">Schaefer et al., 2025</a>; <a href="#ref-schreiner2023" role="doc-biblioref">Schreiner et al., 2023</a>)</span>. Testing whether a cognitive event, pupil response, or cortical oscillation locks to inhalation or exhalation requires accurate breath onset and peak timestamps across heterogeneous recording setups—from calibrated clinical capnograms and pneumotachographs to wearable inductive straps, piezo belts, and bedside thoracic impedance <span class="citation" data-cites="vitazkova2024 karpiel2025">(<a href="#ref-karpiel2025" role="doc-biblioref">Karpiel et al., 2025</a>; <a href="#ref-vitazkova2024" role="doc-biblioref">Vitazkova et al., 2024</a>)</span>.</p>
-<p>Despite rapid growth in respiratory neuroscience and wearable monitoring, widely used open-source toolboxes—including BreathMetrics <span class="citation" data-cites="noto2018">(<a href="#ref-noto2018" role="doc-biblioref">Noto et al., 2018</a>)</span>, NeuroKit2 <span class="citation" data-cites="makowski2021">(<a href="#ref-makowski2021" role="doc-biblioref">Makowski et al., 2021</a>)</span>, Khodadad’s impedance peak finder <span class="citation" data-cites="khodadad2018">(<a href="#ref-khodadad2018" role="doc-biblioref">Khodadad et al., 2018</a>)</span>, and Physio—share three structural limitations. First, most pipelines apply one smoothing and peak-picking recipe across sensors whose physical waveforms differ sharply: square-wave capnograms, zero-crossing spirometry airflow, flat-topped multi-second breath holds, and cardiogenic-rippled thoracic impedance do not share one optimal turn-point definition. Second, standard detectors return bare point timestamps without breath-level uncertainty, giving analysts no warning when a shallow or noisy turn-point is poorly localised. Third, automated quality control remains fragmented: dedicated signal-quality toolkits such as <code>vital_sqi</code> <span class="citation" data-cites="le2022">(<a href="#ref-le2022" role="doc-biblioref"><span class="nocase">Le et al.</span>, 2022</a>)</span> and pulse-oximetry quality estimators <span class="citation" data-cites="karlen2012">(<a href="#ref-karlen2012" role="doc-biblioref">Karlen et al., 2012</a>)</span> focus primarily on cardiac waveforms, leaving respiratory analysts either skipping visual verification across large cohorts or relying on uncalibrated binary thresholds that misfire on routine laboratory belts and clinical airflow.</p>
+<p>Respiration shapes neural excitability, memory reactivation, autonomic tone, and pupil dynamics on a breath-by-breath timescale <span class="citation" data-cites="goheen2023 schreiner2023 schaefer2025">(<a href="#ref-goheen2023" role="doc-biblioref">Goheen et al., 2023</a>; <a href="#ref-schaefer2025" role="doc-biblioref">Schaefer et al., 2025</a>; <a href="#ref-schreiner2023" role="doc-biblioref">Schreiner et al., 2023</a>)</span>. Testing whether a cognitive event, pupil response, or cortical oscillation locks to inhalation or exhalation requires accurate breath onset and peak timestamps across heterogeneous recording setups, from calibrated clinical capnograms and pneumotachographs to wearable inductive straps, piezo belts, and bedside thoracic impedance <span class="citation" data-cites="vitazkova2024 karpiel2025">(<a href="#ref-karpiel2025" role="doc-biblioref">Karpiel et al., 2025</a>; <a href="#ref-vitazkova2024" role="doc-biblioref">Vitazkova et al., 2024</a>)</span>.</p>
+<p>Despite rapid growth in respiratory neuroscience and wearable monitoring, widely used open-source toolboxes (including BreathMetrics <span class="citation" data-cites="noto2018">(<a href="#ref-noto2018" role="doc-biblioref">Noto et al., 2018</a>)</span>, NeuroKit2 <span class="citation" data-cites="makowski2021">(<a href="#ref-makowski2021" role="doc-biblioref">Makowski et al., 2021</a>)</span>, Khodadad’s impedance peak finder <span class="citation" data-cites="khodadad2018">(<a href="#ref-khodadad2018" role="doc-biblioref">Khodadad et al., 2018</a>)</span>, and Physio) share three structural limitations. First, most pipelines apply one smoothing and peak-picking recipe across sensors whose physical waveforms differ sharply: square-wave capnograms, zero-crossing spirometry airflow, flat-topped multi-second breath holds, and cardiogenic-rippled thoracic impedance do not share one optimal turn-point definition. Second, standard detectors return bare point timestamps without breath-level uncertainty, giving analysts no warning when a shallow or noisy turn-point is poorly localised. Third, automated quality control remains fragmented: dedicated signal-quality toolkits such as <code>vital_sqi</code> <span class="citation" data-cites="le2022">(<a href="#ref-le2022" role="doc-biblioref"><span class="nocase">Le et al.</span>, 2022</a>)</span> and pulse-oximetry quality estimators <span class="citation" data-cites="karlen2012">(<a href="#ref-karlen2012" role="doc-biblioref">Karlen et al., 2012</a>)</span> focus primarily on cardiac waveforms, leaving respiratory analysts either skipping visual verification across large cohorts or relying on uncalibrated binary thresholds that misfire on routine laboratory belts and clinical airflow.</p>
 <p>A deeper measurement problem sits beneath algorithm choice. Even when a detector pinpoints peaks on a recorded belt trace to within a few tens of milliseconds (<strong>Frame A</strong>, waveform-local accuracy), the transducer itself can diverge from true lung volume or airway flow (<strong>Frame B</strong>, physiological accuracy) by hundreds of milliseconds in <em>either</em> direction. Spring-loaded rotary circumference tapes suffer Coulomb static friction that lags true airflow onset, whereas piezo and pneumatic belts wired through causal alternating-current (AC) high-pass filters advance waveform peaks ahead of true lung volume. Without hardware-aware diagnostics, downstream cross-correlations between breathing phase and pupil diameter, EEG, or fMRI quietly inherit those hardware shifts as apparent physiological lags.</p>
-<p>Here we evaluate the sensor-aware respiratory detection, timing-interval, and automated quality-control architecture implemented in <code>phrenic</code> (v0.7.0). We benchmark breath localisation and heuristic timing-interval calibration against established open-source toolboxes across publicly accessible multi-modality cohorts, quantify Frame A versus Frame B transducer offsets across both stiction-dominated and AC-coupled hardware, and stress-test continuous time–frequency signal quality and cohort-level triage across eight open-licence multi-sensor datasets.</p>
+<p>Here we evaluate the sensor-aware respiratory detection, timing-interval, and automated quality-control architecture implemented in <code>phrenic</code>. We benchmark breath localisation and heuristic timing-interval calibration against established open-source toolboxes across publicly accessible multi-modality cohorts, quantify Frame A versus Frame B transducer offsets across both stiction-dominated and AC-coupled hardware, and stress-test continuous time–frequency signal quality and cohort-level triage across eight open-licence multi-sensor datasets.</p>
 <section id="method" class="level1">
 <h1>Method</h1>
 <section id="open-licence-benchmark-and-stress-test-cohorts" class="level2">
@@ -392,7 +389,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>The unified entry point <code>detect_respiration()</code> accepts any combination of direct respiratory channels and companion cardiac streams on independent sampling clocks, routes channels through sensor-specific physics, and returns breath landmarks, four-state phase labels (inhalation, peak dwell, exhalation, trough dwell), discrete events, per-breath quality flags, and spectral diagnostics.</p>
 <p><strong>Two-stage landmark localisation.</strong> Rather than taking raw band-pass zero-crossings or raw extrema across every sensor, <code>phrenic</code> separates <em>cycle confirmation</em> from <em>turn-point localisation</em>. Candidate breaths are first confirmed on a cardiogenic-resistant smoothed trajectory so 1 Hz heartbeat ripples during pauses or apnoeas do not split single breaths. Once a genuine breath is confirmed, each onset and peak is backtracked on the native waveform to its physical corner: interpolated zero-crossings on calibrated airflow, curvature-knee transitions on square-wave capnograms, midpoint-centred plateaux on rail-clipped impedance or belt peaks, and continuous parabolic turns on flat-topped voluntary holds.</p>
 <p><strong>Konno–Mead dual-strap fusion and polarity resolution.</strong> When simultaneous thoracic and abdominal straps are supplied, <code>detect_respiration()</code> calls <code>fuse_rip_straps()</code> (with <code>align_phase=False</code> by default) to partition rib-cage and abdominal contributions following <span class="citation" data-cites="konno1967">Konno &amp; Mead (<a href="#ref-konno1967" role="doc-biblioref">1967</a>)</span>, exclude opposite-polarity or dead channels before fusion, and fold individual-strap timing disagreement into the fused breath intervals (optional phase alignment remains available on request). When belt orientation is unknown, <code>infer_polarity()</code> aligns the respiratory waveform against companion ECG or PPG cardiac RSA, abstaining cleanly when RSA coherence is weak. In awake spontaneous breathing, the residual signed phase lag between heart-rate peak and belt peak provides a hardware-free diagnostic flag for causal AC high-pass filtering under a single-pole high-pass approximation.</p>
-<p><strong>Heuristic per-breath timing intervals.</strong> Every detected onset and inspiratory end receives a nominal 90% timing interval estimated from local waveform curvature, surrounding noise floor, sampling interval, clipped-plateau width, and—when multiple respiratory channels are present—cross-sensor onset disagreement. Intervals are calibrated on grouped development splits and evaluated out of sample on held-out participants. For standalone ECG or PPG inputs without a direct respiratory sensor, <code>phrenic</code> estimates respiratory rate with spectral intervals and explicitly abstains from breath-by-breath timing when respiratory modulation is unreliable <span class="citation" data-cites="charlton2017 charlton2018 lin2025">(<a href="#ref-charlton2017" role="doc-biblioref">Charlton et al., 2017</a>; <a href="#ref-charlton2018" role="doc-biblioref">Charlton et al., 2018</a>; <a href="#ref-lin2025" role="doc-biblioref">Lin et al., 2025</a>)</span>.</p>
+<p><strong>Heuristic per-breath timing intervals.</strong> Every detected onset and inspiratory end receives a nominal 90% timing interval estimated from local waveform curvature, surrounding noise floor, sampling interval, clipped-plateau width, and, when multiple respiratory channels are present, cross-sensor onset disagreement. Intervals are calibrated on grouped development splits and evaluated out of sample on held-out participants. For standalone ECG or PPG inputs without a direct respiratory sensor, <code>phrenic</code> estimates respiratory rate with spectral intervals and explicitly abstains from breath-by-breath timing when respiratory modulation is unreliable <span class="citation" data-cites="charlton2017 charlton2018 lin2025">(<a href="#ref-charlton2017" role="doc-biblioref">Charlton et al., 2017</a>; <a href="#ref-charlton2018" role="doc-biblioref">Charlton et al., 2018</a>; <a href="#ref-lin2025" role="doc-biblioref">Lin et al., 2025</a>)</span>.</p>
 </section>
 <section id="timefrequency-signal-quality-and-cohort-triage" class="level2">
 <h2 class="anchored" data-anchor-id="timefrequency-signal-quality-and-cohort-triage">Time–Frequency Signal Quality and Cohort Triage</h2>
@@ -406,7 +403,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </section>
 <section id="comparator-protocol" class="level2">
 <h2 class="anchored" data-anchor-id="comparator-protocol">Comparator Protocol</h2>
-<p><code>phrenic</code> (v0.7.0) was evaluated head-to-head against live matched runs of NeuroKit2 (both Khodadad 2018 and BioSPPy methods), Physio, and <code>neuroresp</code> on identical recordings for BIDMC, CPAP, and PEEP, plus harmonised published comparator scores for ResPy, NeuroKit2, Physio, and BreathMetrics on all 12 Szymański runs. Nearest-neighbour bipartite event matching used dataset-specific tolerances matched to each benchmark’s reference definition: ±500 ms on CapnoBase, BIDMC impedance, and Szymański; ±750 ms on CPAP normal and deep breathing, stepped PEEP (plus a ±1,250 ms stiction-tolerant check), and BIDMC standalone ECG timing; and ±400 ms on fast CPAP panting. Empirical 90% timing-interval coverage was evaluated conditionally on matched landmarks within each evaluation window.</p>
+<p><code>phrenic</code> was evaluated head-to-head against live matched runs of NeuroKit2 (both Khodadad 2018 and BioSPPy methods), Physio, and <code>neuroresp</code> on identical recordings for BIDMC, CPAP, and PEEP, plus harmonised published comparator scores for ResPy, NeuroKit2, Physio, and BreathMetrics on all 12 Szymański runs. Nearest-neighbour bipartite event matching used dataset-specific tolerances matched to each benchmark’s reference definition: ±500 ms on CapnoBase, BIDMC impedance, and Szymański; ±750 ms on CPAP normal and deep breathing, stepped PEEP (plus a ±1,250 ms stiction-tolerant check), and BIDMC standalone ECG timing; and ±400 ms on fast CPAP panting. Empirical 90% timing-interval coverage was evaluated conditionally on matched landmarks within each evaluation window.</p>
 </section>
 </section>
 <section id="results" class="level1">
@@ -415,7 +412,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <h2 class="anchored" data-anchor-id="cross-modality-breath-detection-performance">Cross-Modality Breath Detection Performance</h2>
 <p>Across the five open-licence ground-truth cohorts, sensor-aware landmarking matches or outperforms established respiratory toolboxes on clean resting, deep, impedance, capnogram, and breath-hold recordings (<a href="#fig-traces" class="quarto-xref">Figure&nbsp;1</a>; <a href="#fig-scorecard" class="quarto-xref">Figure&nbsp;2</a>; <a href="#tbl-scorecard" class="quarto-xref">Table&nbsp;1</a>). On CapnoBase anaesthesia capnograms (<em>n</em> = 42), curvature-knee backtracking achieves 0.982 mean F1 (median 0.994, 46 ms median error) on exhalation onsets and 0.953 mean F1 (70 ms error) on inhalation onsets. On BIDMC intensive-care thoracic impedance (<em>n</em> = 46 participants, 53 recordings), midpoint-centred clip handling and two-stage cardiogenic rejection reach 0.896 mean F1 (median 0.966, 48 ms error), outperforming NeuroKit2 (0.845) and Physio (0.627) and matching <code>neuroresp</code> (0.897). On an independent clinical ICU cohort (<em>n</em> = 51), after fitting a constant per-run synchronisation offset (median 176 ms) between <code>phrenic</code>’s impedance and capnogram landmarks, residual cross-modality agreement reaches 0.808 median F1 with 64 ms residual error.</p>
 <p>On spirometry-paired dual rotary circumference tapes in Canterbury CPAP, Konno–Mead fusion yields 0.972 mean F1 (76 ms error) during normal breathing and 0.949 mean F1 (105 ms error) during deep breathing, improving over every single-strap comparator (<a href="#tbl-scorecard" class="quarto-xref">Table&nbsp;1</a>). On Szymański’s 10 Hz four-state hold belt, continuous parabolic turns reach 0.904 inhalation F1 (153 ms) and 0.898 exhalation F1 (195 ms) while preserving multi-second peak holds without false ripple splitting.</p>
-<p>Across all seven comparator benchmarks, <code>phrenic</code> ranks first or second on six and avoids catastrophic modality collapse (lowest F1 0.695), whereas every live comparator drops sharply on at least one dataset (NeuroKit2-BioSPPy to 0.173, <code>neuroresp</code> to 0.313, and NeuroKit2-Khodadad to 0.642 on panting; Physio to 0.627 on ICU impedance). Two specific boundaries explain the remaining rows where another detector edges ahead. First, during extreme voluntary panting (30–145 bpm on CPAP rotary tapes, ±400 ms tolerance), <code>phrenic</code> recovers a median F1 of 0.901 (mean 0.749, 24 ms error), whereas Physio scores higher (0.898) because it omits cardiogenic-ripple suppression—the exact trade-off that hurts it on ICU impedance and breath holds. Second, on stepped-PEEP rotary tapes at ±750 ms tolerance, every live detector clusters between 0.68 and 0.75 F1 (<code>phrenic</code> 0.695, 296 ms error), reflecting transducer physics rather than missed breaths.</p>
+<p>Across all seven comparator benchmarks, <code>phrenic</code> ranks first or second on six and avoids catastrophic modality collapse (lowest F1 0.695), whereas every live comparator drops sharply on at least one dataset (NeuroKit2-BioSPPy to 0.173, <code>neuroresp</code> to 0.313, and NeuroKit2-Khodadad to 0.642 on panting; Physio to 0.627 on ICU impedance). Two specific boundaries explain the remaining rows where another detector edges ahead. First, during extreme voluntary panting (30–145 bpm on CPAP rotary tapes, ±400 ms tolerance), <code>phrenic</code> recovers a median F1 of 0.901 (mean 0.749, 24 ms error), whereas Physio scores higher (0.898) because it omits cardiogenic-ripple suppression, the exact trade-off that hurts it on ICU impedance and breath holds. Second, on stepped-PEEP rotary tapes at ±750 ms tolerance, every live detector clusters between 0.68 and 0.75 F1 (<code>phrenic</code> 0.695, 296 ms error), reflecting transducer physics rather than missed breaths.</p>
 <div id="fig-traces" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-traces-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -429,10 +426,10 @@ Figure&nbsp;1. <strong>Multi-modality trace showcase across five open-licence co
 <div id="fig-scorecard" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-scorecard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="figures/fig2_scorecard.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2. Cross-modality breath and onset detection accuracy across open-licence cohorts. Mean F1 scores compare phrenic v0.7.0 against live matched runs of NeuroKit2 (Khodadad and BioSPPy), neuroresp, and Physio—plus harmonised published comparators (†) on Szymański."><img src="figures/fig2_scorecard.png" class="img-fluid figure-img" style="width:96.0%"></a>
+<a href="figures/fig2_scorecard.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2. Cross-modality breath and onset detection accuracy across open-licence cohorts. Mean F1 scores compare phrenic against live matched runs of NeuroKit2 (Khodadad and BioSPPy), neuroresp, and Physio, plus harmonised published comparators (†) on Szymański."><img src="figures/fig2_scorecard.png" class="img-fluid figure-img" style="width:96.0%"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scorecard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2. <strong>Cross-modality breath and onset detection accuracy across open-licence cohorts.</strong> Mean F1 scores compare <code>phrenic</code> v0.7.0 against live matched runs of NeuroKit2 (Khodadad and BioSPPy), <code>neuroresp</code>, and Physio—plus harmonised published comparators (†) on Szymański.
+Figure&nbsp;2. <strong>Cross-modality breath and onset detection accuracy across open-licence cohorts.</strong> Mean F1 scores compare <code>phrenic</code> against live matched runs of NeuroKit2 (Khodadad and BioSPPy), <code>neuroresp</code>, and Physio, plus harmonised published comparators (†) on Szymański.
 </figcaption>
 </figure>
 </div>
@@ -465,18 +462,18 @@ Table&nbsp;1. <strong>Cross-modality breath and onset detection accuracy across 
 <tr class="odd">
 <td style="text-align: left;">CapnoBase CO₂, exhalation (n&nbsp;=&nbsp;42)</td>
 <td style="text-align: right;"><strong>0.982</strong></td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">–</td>
 <td style="text-align: right;">46</td>
 <td style="text-align: right;">98.4%</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">–</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">CapnoBase CO₂, inhalation (n&nbsp;=&nbsp;42)</td>
 <td style="text-align: right;"><strong>0.953</strong></td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">–</td>
 <td style="text-align: right;">70</td>
 <td style="text-align: right;">87.2%</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">–</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">BIDMC ICU impedance (n&nbsp;=&nbsp;46)</td>
@@ -507,7 +504,7 @@ Table&nbsp;1. <strong>Cross-modality breath and onset detection accuracy across 
 <td style="text-align: right;"><strong>0.749</strong></td>
 <td style="text-align: center;">2/5</td>
 <td style="text-align: right;">24</td>
-<td style="text-align: right;">—</td>
+<td style="text-align: right;">–</td>
 <td style="text-align: left;">0.898 Physio (0.17–0.90)</td>
 </tr>
 <tr class="odd">
@@ -531,7 +528,7 @@ Table&nbsp;1. <strong>Cross-modality breath and onset detection accuracy across 
 <td style="text-align: right;"><strong>0.898</strong></td>
 <td style="text-align: center;">2/5†</td>
 <td style="text-align: right;">195</td>
-<td style="text-align: right;">—</td>
+<td style="text-align: right;">–</td>
 <td style="text-align: left;">0.919 NK2-Khodadad (0.75–0.92)</td>
 </tr>
 </tbody>
@@ -546,7 +543,7 @@ Table&nbsp;1. <strong>Cross-modality breath and onset detection accuracy across 
 <section id="frame-a-precision-versus-frame-b-transducer-distortion" class="level2">
 <h2 class="anchored" data-anchor-id="frame-a-precision-versus-frame-b-transducer-distortion">Frame A Precision Versus Frame B Transducer Distortion</h2>
 <p>Separating waveform-local timing from physical airway timing explains why stepped PEEP appears mediocre at ±750 ms. On the 39 live PEEP recordings, <code>phrenic</code> tracks true breath count closely (median breath-count ratio 0.978) and abstains cleanly on the dead-strap hardware control, yet the spring-loaded rotary tapes exhibit a median signed stiction lag of -350 ms relative to Venturi airflow onset. NeuroKit2-BioSPPy (0.751) edges ahead at ±750 ms primarily because its band-pass zero-crossing fires slightly earlier on the inspiratory flank and partially offsets that mechanical lag; widening the matching tolerance from ±750 ms to ±1,250 ms to accommodate backlash lifts fused <code>phrenic</code> accuracy to 0.833 mean F1 (median 0.938).</p>
-<p>Cardiac-RSA phase-lag auditing provides a mirror-image diagnostic flag for AC-coupled belts in awake breathing. On healthy awake DC-belt recordings (<em>n</em> = 57 of 60 with resolved RSA), heart-rate peaks align near belt peaks (median HR-minus-belt lag +3 ms; 10/60 flagged). On AC-coupled laboratory belts (<em>n</em> = 23 of 60 with resolved RSA), heart-rate peaks lag belt peaks by a median of +395 ms—consistent with an inferred single-pole causal high-pass cutoff near 0.22 Hz and triggering automatic AC phase-lead warnings on 14 of 60 recordings as a hardware-free screening check.</p>
+<p>Cardiac-RSA phase-lag auditing provides a mirror-image diagnostic flag for AC-coupled belts in awake breathing. On healthy awake DC-belt recordings (<em>n</em> = 57 of 60 with resolved RSA), heart-rate peaks align near belt peaks (median HR-minus-belt lag +3 ms; 10/60 flagged). On AC-coupled laboratory belts (<em>n</em> = 23 of 60 with resolved RSA), heart-rate peaks lag belt peaks by a median of +395 ms, consistent with an inferred single-pole causal high-pass cutoff near 0.22 Hz and triggering automatic AC phase-lead warnings on 14 of 60 recordings as a hardware-free screening check.</p>
 </section>
 <section id="timing-interval-calibration-and-cardiac-abstention" class="level2">
 <h2 class="anchored" data-anchor-id="timing-interval-calibration-and-cardiac-abstention">Timing-Interval Calibration and Cardiac Abstention</h2>
@@ -616,7 +613,7 @@ Table&nbsp;2. <strong>Eight-cohort quality-control development stress test acros
 <td style="text-align: left;">CapnoBase anaesthesia (capnogram + PPG)</td>
 <td style="text-align: right;">42</td>
 <td style="text-align: right;">1.00</td>
-<td style="text-align: right;">—</td>
+<td style="text-align: right;">–</td>
 <td style="text-align: left;">Clinical CO₂ disconnections sorted #1–#3 worst-first</td>
 </tr>
 <tr class="even">
@@ -644,7 +641,7 @@ Table&nbsp;2. <strong>Eight-cohort quality-control development stress test acros
 <td style="text-align: left;">Szymański 2025 (10 Hz hold belt)</td>
 <td style="text-align: right;">24</td>
 <td style="text-align: right;">0.95</td>
-<td style="text-align: right;">—</td>
+<td style="text-align: right;">–</td>
 <td style="text-align: left;">0/24 voluntary hold/pause runs with &gt; 5% marked loose</td>
 </tr>
 <tr class="even">
@@ -658,7 +655,7 @@ Table&nbsp;2. <strong>Eight-cohort quality-control development stress test acros
 <td style="text-align: left;">Synchrony awake (airflow + dual RIP)</td>
 <td style="text-align: right;">20</td>
 <td style="text-align: right;">0.93</td>
-<td style="text-align: right;">—</td>
+<td style="text-align: right;">–</td>
 <td style="text-align: left;">All 4 noisy/flatline runs sorted #1–#4 worst-first</td>
 </tr>
 <tr class="even">
@@ -680,12 +677,12 @@ Table&nbsp;2. <strong>Eight-cohort quality-control development stress test acros
 </section>
 <section id="discussion" class="level1">
 <h1>Discussion</h1>
-<p>Three conclusions emerge from benchmarking respiratory detection and quality control across real clinical, sleep, scanner, and laboratory hardware. First, adapting landmark rules to sensor physics—separating cardiogenic-resistant cycle confirmation from physical corner backtracking and fusing dual straps—resolves most of the failure modes that break generic peak finders across capnography, thoracic impedance, multi-second holds, and deep breathing. Second, once waveform-local timing reaches roughly tens of milliseconds, <strong>transducer physics becomes the dominant source of timing error</strong>. Both mechanical tape stiction and hidden causal AC high-pass filters shift respiratory landmarks by hundreds of milliseconds in opposite directions without degrading waveform cleanliness. Surfacing cardiac-RSA phase lag in awake spontaneous breathing offers researchers a practical, hardware-free check before interpreting fine-grained phase coupling in pupillometry, EEG, or neuroimaging. Third, combining a continuous time–frequency SQI with worst-first 5×5 capped-window contact sheets bridges the gap between blind automated exclusion and infeasible manual review across studies of tens to hundreds of participants.</p>
+<p>Three conclusions emerge from benchmarking respiratory detection and quality control across real clinical, sleep, scanner, and laboratory hardware. First, adapting landmark rules to sensor physics (separating cardiogenic-resistant cycle confirmation from physical corner backtracking and fusing dual straps) resolves most of the failure modes that break generic peak finders across capnography, thoracic impedance, multi-second holds, and deep breathing. Second, once waveform-local timing reaches roughly tens of milliseconds, <strong>transducer physics becomes the dominant source of timing error</strong>. Both mechanical tape stiction and hidden causal AC high-pass filters shift respiratory landmarks by hundreds of milliseconds in opposite directions without degrading waveform cleanliness. Surfacing cardiac-RSA phase lag in awake spontaneous breathing offers researchers a practical, hardware-free check before interpreting fine-grained phase coupling in pupillometry, EEG, or neuroimaging. Third, combining a continuous time–frequency SQI with worst-first 5×5 capped-window contact sheets bridges the gap between blind automated exclusion and infeasible manual review across studies of tens to hundreds of participants.</p>
 <p>Several honest boundaries remain. First, protecting resting and clinical traces from cardiogenic ripple splitting inevitably limits recall during extreme voluntary panting, where simpler zero-crossing detectors remain competitive; users studying hyperventilation or sprint exercise should rely on direct airway channels where the spectral band expands cleanly without cardiac ambiguity. Second, anchoring belt polarity and AC phase lead to cardiac RSA holds cleanly in healthy awake spontaneous breathing, whereas blunted or baroreflex-shifted RSA in critically ill or positively ventilated patients means cardiac-phase diagnostics must stay scoped to spontaneous awake cohorts and abstain when RSA coherence is weak. Third, a multi-second STFT window excels at catching decoupled belts, flatlines, broadband tugs, and rate mismatches, but naturally averages over brief sub-second capnogram blips; pairing spectral SQI with per-breath <code>qc_flags</code> and visual inspection of flagged 60 s windows covers both timescales. Finally, exploratory transient labels such as coughs and swallows still await prospective human-annotated ground truth before clinical or behavioural use.</p>
 </section>
 <section id="data-and-code-availability" class="level1">
 <h1>Data and Code Availability</h1>
-<p>The open-source <code>phrenic</code> package (v0.7.0, MIT licence), including the detector, spectral SQI, cohort contact-sheet engine, and deterministic open-licence documentation figure script, is publicly available at <a href="https://github.com/brain-body-cognition/phrenic" class="uri">https://github.com/brain-body-cognition/phrenic</a>. All primary benchmark datasets are publicly available from their upstream archives: CapnoBase (<a href="https://doi.org/10.5683/SP2/NLB8IT" class="uri">https://doi.org/10.5683/SP2/NLB8IT</a>), BIDMC (<a href="https://physionet.org/content/bidmc/1.0.0/" class="uri">https://physionet.org/content/bidmc/1.0.0/</a>), Canterbury CPAP (<a href="https://doi.org/10.13026/25q9-y416" class="uri">https://doi.org/10.13026/25q9-y416</a>), Canterbury PEEP (<a href="https://doi.org/10.1016/j.dib.2024.110386" class="uri">https://doi.org/10.1016/j.dib.2024.110386</a>), and Szymański et al.&nbsp;(<a href="https://doi.org/10.1038/s41597-025-04625-5" class="uri">https://doi.org/10.1038/s41597-025-04625-5</a>). Summary benchmark CSV tables and the YAML-wired table/figure regeneration script accompany this working paper.</p>
+<p>The open-source <code>phrenic</code> package (MIT licence), including the detector, spectral SQI, cohort contact-sheet engine, and deterministic open-licence documentation figure script, is publicly available at <a href="https://github.com/brain-body-cognition/phrenic" class="uri">https://github.com/brain-body-cognition/phrenic</a>. All primary benchmark datasets are publicly available from their upstream archives: CapnoBase (<a href="https://doi.org/10.5683/SP2/NLB8IT" class="uri">https://doi.org/10.5683/SP2/NLB8IT</a>), BIDMC (<a href="https://physionet.org/content/bidmc/1.0.0/" class="uri">https://physionet.org/content/bidmc/1.0.0/</a>), Canterbury CPAP (<a href="https://doi.org/10.13026/25q9-y416" class="uri">https://doi.org/10.13026/25q9-y416</a>), Canterbury PEEP (<a href="https://doi.org/10.1016/j.dib.2024.110386" class="uri">https://doi.org/10.1016/j.dib.2024.110386</a>), and Szymański et al.&nbsp;(<a href="https://doi.org/10.1038/s41597-025-04625-5" class="uri">https://doi.org/10.1038/s41597-025-04625-5</a>). Summary benchmark CSV tables and the YAML-wired table/figure regeneration script accompany this working paper.</p>
 </section>
 <section id="references" class="level1">
 <h1>References</h1>
@@ -703,7 +700,7 @@ Goheen, J., Anderson, J. A. E., Zhang, J., &amp; Northoff, G. (2023). From lung 
 Guy, E. F. S., Flett, I. L., Clifton, J. A., Calje-van der Klei, T., Chen, R., Knopp, J. L., Möller, K., &amp; Chase, J. G. (2024). Pulmonary function testing dataset of pressure and flow, dynamic circumference, heart rate, and aeration monitoring. <em>Data in Brief</em>, <em>54</em>, 110386. <a href="https://doi.org/10.1016/j.dib.2024.110386">https://doi.org/10.1016/j.dib.2024.110386</a>
 </div>
 <div id="ref-guy2023cpap" class="csl-entry" role="listitem">
-Guy, E. F. S., Knopp, J., Lerios, T., &amp; Chase, J. G. (2023). <em>Pressure, flow, and dynamic thoraco-abdominal circumferences data for adults breathing under CPAP therapy (version 1.0.0)</em>. PhysioNet. <a href="https://doi.org/10.13026/25q9-y416">https://doi.org/10.13026/25q9-y416</a>
+Guy, E. F. S., Knopp, J., Lerios, T., &amp; Chase, J. G. (2023). <em>Pressure, flow, and dynamic thoraco-abdominal circumferences data for adults breathing under CPAP therapy</em>. PhysioNet. <a href="https://doi.org/10.13026/25q9-y416">https://doi.org/10.13026/25q9-y416</a>
 </div>
 <div id="ref-karlen2013" class="csl-entry" role="listitem">
 Karlen, W., Raman, S., Ansermino, J. M., &amp; Dumont, G. A. (2013). Multiparameter respiratory rate estimation from the photoplethysmogram. <em>IEEE Transactions on Biomedical Engineering</em>, <em>60</em>(7), 1946–1953. <a href="https://doi.org/10.1109/tbme.2013.2246160">https://doi.org/10.1109/tbme.2013.2246160</a>

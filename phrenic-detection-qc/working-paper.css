@@ -632,15 +632,16 @@ figcaption .wp-cap-num {
 
 /* Booktabs tables with responsive overflow wrapper */
 #quarto-document-content,
-.quarto-float-tbl,
-.quarto-float-tbl > figure {
+div.quarto-float:has(> figure.quarto-float-tbl),
+figure.quarto-float-tbl {
   display: block !important;
   width: 100% !important;
-  min-width: 0;
+  min-width: 0 !important;
   max-width: 100% !important;
   box-sizing: border-box;
 }
 
+figure.quarto-float-tbl > div,
 .quarto-float-tbl > figure > div {
   display: block !important;
   width: 100% !important;
@@ -695,7 +696,6 @@ main table tbody tr:last-child td {
 @media (max-width: 991px) {
   body {
     font-size: 16px;
-    overflow-x: hidden;
   }
   .wp-topbar-inner {
     padding: 0.65rem 1rem;
