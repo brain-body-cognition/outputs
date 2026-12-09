@@ -1,21 +1,34 @@
+@font-face { font-family: "Newsreader"; font-weight: 500; font-display: swap; src: url("assets/fonts/newsreader-500.ttf") format("truetype"); }
+@font-face { font-family: "Newsreader"; font-weight: 600; font-display: swap; src: url("assets/fonts/newsreader-600.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("assets/fonts/ibm-plex-sans-400.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url("assets/fonts/ibm-plex-sans-500.ttf") format("truetype"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url("assets/fonts/ibm-plex-sans-600.ttf") format("truetype"); }
+
 /* Web-first 3-column academic publishing layout for Brain, Body & Cognition.
    Left sticky Contents, airy left-aligned reading column, and modular right-rail
    cards (Paper, Companions & Data, Versions & Licence, multi-style Citation).
    Zero pastel tints, zero decorative middle dots, seamless navy brand header. */
 
 :root {
-  --wp-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --wp-serif: Charter, "Bitstream Charter", Georgia, Cambria, serif;
+  --wp-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --wp-serif: "Newsreader", Georgia, serif;
   --wp-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --wp-navy: #0b1c31;
+  --wp-navy: #0b1e33;
   --wp-navy-hover: #163253;
-  --wp-teal: #0f766e;
-  --wp-ink: #111827;
-  --wp-body: #1f2937;
-  --wp-muted: #4b5563;
-  --wp-subtle: #6b7280;
-  --wp-border: #e5e7eb;
-  --wp-surface: #f8f9fa;
+  --wp-teal: #007a70;
+  --wp-ink: #0b1e33;
+  --wp-body: #0b1e33;
+  --wp-muted: #586577;
+  --wp-subtle: #586577;
+  --wp-border: #d8dde4;
+  --wp-surface: #f2f5f8;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--wp-serif);
+  color: var(--wp-navy);
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 body {
@@ -32,7 +45,7 @@ body {
 .wp-topbar {
   width: 100%;
   background: var(--wp-navy);
-  border-bottom: 1px solid #071322;
+  border-bottom: 2px solid #01cfba;
   font-family: var(--wp-sans);
   margin-bottom: 1.5rem;
 }
@@ -128,19 +141,19 @@ body {
 }
 
 #TOC #toc-title {
-  font-family: var(--wp-sans);
+  font-family: var(--wp-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--wp-navy);
   font-size: 0.7rem;
-  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--wp-subtle);
   margin-bottom: 0.65rem;
 }
 
 #TOC ul li a,
 #TOC .nav-link {
-  color: #4b5563 !important;
-  border-left: 2px solid #f3f4f6;
+  color: #586577 !important;
+  border-left: 2px solid #f2f5f8;
   padding: 0.24rem 0 0.24rem 0.75rem;
   line-height: 1.38;
   transition: color 0.12s ease, border-color 0.12s ease;
@@ -209,12 +222,12 @@ header#title-block-header .subtitle {
 }
 
 header#title-block-header h1.title {
-  font-family: var(--wp-sans);
+  font-family: var(--wp-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--wp-navy);
   font-size: 2.02rem;
   line-height: 1.18;
-  font-weight: 750;
-  letter-spacing: -0.026em;
-  color: var(--wp-ink);
   text-align: left !important;
   margin: 0 0 0.85rem 0;
   padding: 0;
@@ -341,13 +354,14 @@ header#title-block-header .keywords p {
 }
 
 .wp-card-head {
+  font-family: var(--wp-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--wp-navy);
   background: var(--wp-surface);
   border-bottom: 1px solid var(--wp-border);
   padding: 0.5rem 0.85rem;
   font-size: 0.73rem;
-  font-weight: 650;
-  color: var(--wp-ink);
-  letter-spacing: 0.01em;
 }
 
 .wp-card-body {
@@ -386,7 +400,7 @@ header#title-block-header .keywords p {
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.28rem 0;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f2f5f8;
 }
 
 .wp-link-list li:last-child {
@@ -476,7 +490,7 @@ header#title-block-header .keywords p {
   font-family: var(--wp-sans);
   font-size: 0.74rem;
   padding: 0.22rem 0.45rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid #d8dde4;
   border-radius: 5px;
   background: #ffffff;
   color: var(--wp-ink);
@@ -508,7 +522,7 @@ header#title-block-header .keywords p {
   font-weight: 500;
   padding: 0.26rem 0.58rem;
   border-radius: 5px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #d8dde4;
   background: #ffffff;
   color: var(--wp-ink);
   cursor: pointer;
@@ -522,12 +536,12 @@ header#title-block-header .keywords p {
 
 /* Body headings: clean modern left-aligned web hierarchy */
 main section > h1 {
-  font-family: var(--wp-sans);
+  font-family: var(--wp-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--wp-navy);
   font-size: 1.38rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
   text-align: left;
-  color: var(--wp-ink);
   margin-top: 2.6rem;
   margin-bottom: 0.9rem;
   padding-bottom: 0.35rem;
@@ -535,21 +549,22 @@ main section > h1 {
 }
 
 main section > h2 {
-  font-family: var(--wp-sans);
+  font-family: var(--wp-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--wp-navy);
   font-size: 1.1rem;
-  font-weight: 650;
-  letter-spacing: -0.012em;
-  color: var(--wp-ink);
   margin-top: 1.9rem;
   margin-bottom: 0.6rem;
   border-bottom: none;
 }
 
 main section > h3 {
-  font-family: var(--wp-sans);
+  font-family: var(--wp-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--wp-navy);
   font-size: 0.98rem;
-  font-weight: 650;
-  color: #374151;
   margin-top: 1.4rem;
   margin-bottom: 0.4rem;
 }
@@ -562,7 +577,7 @@ main p {
 
 main p a,
 main li a {
-  color: var(--wp-navy);
+  color: var(--wp-teal);
   text-decoration: underline;
   text-decoration-color: #cbd5e1;
   text-underline-offset: 2.5px;
@@ -578,7 +593,7 @@ p code, li code, td code, th code, figcaption code, .wp-table-note code {
   font-family: var(--wp-mono);
   font-size: 0.84em;
   color: #1e293b;
-  background: #f3f4f6;
+  background: #f2f5f8;
   padding: 0.08em 0.32em;
   border-radius: 4px;
 }
