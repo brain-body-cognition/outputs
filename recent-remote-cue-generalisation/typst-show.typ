@@ -4,6 +4,12 @@
 $if(title)$
   title: [$title$],
 $endif$
+$if(subheading)$
+  subheading: [$subheading$],
+$endif$
+$if(target-article)$
+  target_article: [$target-article$],
+$endif$
 $if(paper-label)$
   paper_label: "$paper-label$",
 $endif$

@@ -220,6 +220,8 @@ div.csl-indent {
 </header>
 
 
+<p id="wp-subheading-src" class="wp-subheading">Commentary on Wixted and Yilmaz (2026), <em>Behavioral and Brain Sciences</em></p>
+<div id="wp-target-ref-src" class="wp-target-ref"><strong>Target article:</strong> Wixted, J. T., &amp; Yilmaz, A. S. (2026). Revisiting Atkinson-Shiffrin: A neural-cognitive framework for working memory. <em>Behavioral and Brain Sciences</em>, 1–74. <a href="https://doi.org/10.1017/s0140525x26107523">https://doi.org/10.1017/s0140525x26107523</a></div>
 <div id="wp-rail" class="wp-rail" role="complementary" aria-label="Paper details, target article, and citation">
   <div class="wp-card">
     <div class="wp-card-head">Downloads</div>
@@ -278,6 +280,12 @@ div.csl-indent {
 document.addEventListener("DOMContentLoaded", function () {
   var topbar = document.querySelector(".wp-topbar");
   if (topbar && topbar.parentNode !== document.body) { document.body.prepend(topbar); }
+  var sub = document.getElementById("wp-subheading-src");
+  var h1 = document.querySelector("header#title-block-header h1.title");
+  if (sub && h1 && h1.parentNode) { h1.parentNode.insertBefore(sub, h1.nextSibling); }
+  var tref = document.getElementById("wp-target-ref-src");
+  var abs = document.querySelector("header#title-block-header .abstract");
+  if (tref && abs && abs.parentNode) { abs.parentNode.insertBefore(tref, abs); }
   var rail = document.getElementById("wp-rail");
   var sidebar = document.getElementById("quarto-margin-sidebar");
   var main = document.getElementById("quarto-document-content");

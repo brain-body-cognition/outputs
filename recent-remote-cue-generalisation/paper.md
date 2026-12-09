@@ -1,6 +1,10 @@
 # Distinguishing recent from remote memory through cue generalisation
 Shane Lindsay
 
+*Commentary on Wixted and Yilmaz (2026), Behavioral and Brain Sciences*
+
+**Target article:** Wixted, J. T., & Yilmaz, A. S. (2026). Revisiting Atkinson-Shiffrin: A neural-cognitive framework for working memory. *Behavioral and Brain Sciences*, 1–74. <https://doi.org/10.1017/s0140525x26107523>
+
 In updating Atkinson and Shiffrin (1968) through Complementary Learning Systems (CLS; McClelland et al., 1995), Wixted and Yilmaz (2026) separate recent and remote long-term store (LTS) by their neural code: sparse hippocampal indices for recent LTS versus stabilised, overlapping cortical representations for remote LTS (Table 1; Figure 9). Comparing Table 1 with their account of interference points to a problem for behavioural measurement. In Table 1, remote LTS is defined by overlapping cortical representations in which “retrieval-level competition persists when multiple representations share a cue.” Yet recent LTS can also produce cue competition, because “proactive interference increases as similar prior episodes accumulate” (Table 1) and a single cue can co-activate several distinct hippocampally indexed episodes. In addition, pattern completion of a hippocampal index can re-drive cortex toward an earlier activity pattern (Figure 2). If a shared retrieval cue can cause competition both within consolidated cortical codes in remote LTS and when a hippocampal index re-drives cortical populations from recent LTS, how can we tell behaviourally which parts of a new memory have entered remote LTS?
 
 # Lexical competition in adult word learning

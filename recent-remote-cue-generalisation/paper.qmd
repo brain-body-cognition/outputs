@@ -1,5 +1,7 @@
 ---
 title: "Distinguishing recent from remote memory through cue generalisation"
+subheading: "Commentary on Wixted and Yilmaz (2026), *Behavioral and Brain Sciences*"
+target-article: "Wixted, J. T., & Yilmaz, A. S. (2026). Revisiting Atkinson-Shiffrin: A neural-cognitive framework for working memory. *Behavioral and Brain Sciences*, 1–74. <https://doi.org/10.1017/s0140525x26107523>"
 subtitle: "Working Paper 2026-02, 9 December 2026"
 paper-label: "Working Paper 2026-02"
 paper-date: "9 December 2026"
@@ -59,6 +61,8 @@ format:
 
 ::: {.content-visible when-format="html"}
 ```{=html}
+<p id="wp-subheading-src" class="wp-subheading">Commentary on Wixted and Yilmaz (2026), <em>Behavioral and Brain Sciences</em></p>
+<div id="wp-target-ref-src" class="wp-target-ref"><strong>Target article:</strong> Wixted, J. T., &amp; Yilmaz, A. S. (2026). Revisiting Atkinson-Shiffrin: A neural-cognitive framework for working memory. <em>Behavioral and Brain Sciences</em>, 1–74. <a href="https://doi.org/10.1017/s0140525x26107523">https://doi.org/10.1017/s0140525x26107523</a></div>
 <div id="wp-rail" class="wp-rail" role="complementary" aria-label="Paper details, target article, and citation">
   <div class="wp-card">
     <div class="wp-card-head">Downloads</div>
@@ -117,6 +121,12 @@ format:
 document.addEventListener("DOMContentLoaded", function () {
   var topbar = document.querySelector(".wp-topbar");
   if (topbar && topbar.parentNode !== document.body) { document.body.prepend(topbar); }
+  var sub = document.getElementById("wp-subheading-src");
+  var h1 = document.querySelector("header#title-block-header h1.title");
+  if (sub && h1 && h1.parentNode) { h1.parentNode.insertBefore(sub, h1.nextSibling); }
+  var tref = document.getElementById("wp-target-ref-src");
+  var abs = document.querySelector("header#title-block-header .abstract");
+  if (tref && abs && abs.parentNode) { abs.parentNode.insertBefore(tref, abs); }
   var rail = document.getElementById("wp-rail");
   var sidebar = document.getElementById("quarto-margin-sidebar");
   var main = document.getElementById("quarto-document-content");
@@ -169,6 +179,12 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 ```
+:::
+
+::: {.content-visible when-format="gfm"}
+*Commentary on Wixted and Yilmaz (2026), Behavioral and Brain Sciences*
+
+**Target article:** Wixted, J. T., & Yilmaz, A. S. (2026). Revisiting Atkinson-Shiffrin: A neural-cognitive framework for working memory. *Behavioral and Brain Sciences*, 1–74. <https://doi.org/10.1017/s0140525x26107523>
 :::
 
 In updating Atkinson and Shiffrin [-@atkinson1968] through Complementary Learning Systems [CLS\; @mcclelland1995], Wixted and Yilmaz [-@wixted2026] separate recent and remote long-term store (LTS) by their neural code: sparse hippocampal indices for recent LTS versus stabilised, overlapping cortical representations for remote LTS (Table 1; Figure 9). Comparing Table 1 with their account of interference points to a problem for behavioural measurement. In Table 1, remote LTS is defined by overlapping cortical representations in which "retrieval-level competition persists when multiple representations share a cue." Yet recent LTS can also produce cue competition, because "proactive interference increases as similar prior episodes accumulate" (Table 1) and a single cue can co-activate several distinct hippocampally indexed episodes. In addition, pattern completion of a hippocampal index can re-drive cortex toward an earlier activity pattern (Figure 2). If a shared retrieval cue can cause competition both within consolidated cortical codes in remote LTS and when a hippocampal index re-drives cortical populations from recent LTS, how can we tell behaviourally which parts of a new memory have entered remote LTS?

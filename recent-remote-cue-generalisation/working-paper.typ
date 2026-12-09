@@ -3,6 +3,8 @@
 
 #let working_paper(
   title: none,
+  subheading: none,
+  target_article: none,
   paper_label: "Working Paper",
   running_author: none,
   running_title: none,
@@ -20,13 +22,13 @@
   set page(
     width: 190mm,
     height: 260mm,
-    margin: (x: 22mm, top: 18mm, bottom: 18mm),
+    margin: (x: 21mm, top: 17mm, bottom: 17mm),
     numbering: "1",
     number-align: right,
     header: none,
   )
   set text(font: serif, size: 10.4pt, lang: "en", region: "GB", fill: black)
-  set par(justify: true, leading: 0.64em, spacing: 0.85em)
+  set par(justify: true, leading: 0.60em, spacing: 0.78em)
   set heading(numbering: none)
 
   show heading: set par(first-line-indent: 0pt)
@@ -93,7 +95,16 @@
       #set par(justify: false, leading: 0.52em)
       #text(font: serif, size: 18.5pt, hyphenate: false, weight: "bold", fill: black)[#title]
     ]
-    v(10pt)
+    if subheading != none {
+      v(4pt)
+      block[
+        #set par(justify: false, leading: 0.52em)
+        #text(font: serif, size: 11pt, fill: luma(55))[#subheading]
+      ]
+      v(8pt)
+    } else {
+      v(10pt)
+    }
   }
 
   // Authors and affiliations
@@ -110,7 +121,20 @@
         #if "id" in af and af.id != none [#super[#af.id]]#af.name #linebreak()
       ]
     ]
-    v(10pt)
+    v(8pt)
+  }
+
+  // Target article reference (for commentaries)
+  if target_article != none {
+    block(
+      width: 100%,
+      inset: (left: 8pt, top: 3pt, bottom: 3pt),
+      stroke: (left: 1.5pt + luma(165)),
+    )[
+      #set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
+      #text(size: 8.6pt, fill: luma(40))[#strong[Target article:] #target_article]
+    ]
+    v(8pt)
   }
 
   // Abstract

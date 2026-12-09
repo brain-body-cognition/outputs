@@ -229,9 +229,46 @@ header#title-block-header h1.title {
   font-size: 2.02rem;
   line-height: 1.18;
   text-align: left !important;
-  margin: 0 0 0.85rem 0;
+  margin: 0 0 0.4rem 0;
   padding: 0;
   border: none;
+}
+
+.wp-subheading {
+  font-family: var(--wp-serif);
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--wp-muted);
+  margin: 0 0 0.95rem 0;
+}
+
+.wp-target-ref {
+  font-family: var(--wp-sans);
+  font-size: 0.84rem;
+  line-height: 1.52;
+  color: var(--wp-body);
+  border-left: 3px solid var(--wp-navy);
+  padding: 0.45rem 0 0.45rem 0.85rem;
+  margin: 0 0 1.05rem 0;
+  overflow-wrap: anywhere;
+}
+
+.wp-target-ref strong {
+  color: var(--wp-navy);
+  font-weight: 600;
+}
+
+.wp-target-ref a {
+  color: var(--wp-teal);
+  text-decoration: underline;
+  text-decoration-color: #cbd5e1;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+.wp-target-ref a:hover {
+  text-decoration-color: var(--wp-teal);
 }
 
 /* Stacked author & affiliation */
