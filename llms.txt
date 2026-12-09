@@ -1,6 +1,6 @@
 # Brain, Body & Cognition Papers
 
-> Working papers, preprints, and published articles from the Brain, Body & Cognition Group (University of Hull, led by Shane Lindsay). New working papers and preprints ship as unified HTML, archival PDF, plain Markdown, and BibTeX bundles; earlier published articles are archived as abstract and PDF editions.
+> Working papers, preprints, and published articles from Brain, Body & Cognition (University of Hull, led by Shane Lindsay). New working papers and preprints ship as unified HTML, archival PDF, plain Markdown, and BibTeX bundles; earlier published articles are archived as abstract and PDF editions.
 
 - Papers index: https://brain-body-cognition.github.io/papers/
 - About: https://brain-body-cognition.github.io/papers/about.html

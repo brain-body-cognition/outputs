@@ -424,11 +424,11 @@ def render_paper_page(e: dict) -> str:
   <div class="wp-topbar" role="banner">
     <div class="wp-topbar-inner">
       <div class="wp-brand-wrap">
-        <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="../assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="30" height="30"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
+        <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="../assets/bbc-logo.png" alt="Brain, Body &amp; Cognition" width="30" height="30"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
         <span class="wp-brand-sep">/</span>
         <a class="wp-brand-series" href="../">Papers</a>
       </div>
-      <nav class="wp-topbar-links" aria-label="Group links">
+      <nav class="wp-topbar-links" aria-label="Site links">
         <a class="active" aria-current="page" href="../">Papers</a>
         <a href="https://brain-body-cognition.github.io/phrenic/">phrenic</a>
         <a href="https://brain-body-cognition.github.io/neuroresp/">neuroresp</a>
@@ -749,8 +749,8 @@ def main():
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Papers | Brain, Body &amp; Cognition Group</title>
-  <meta name="description" content="Working papers, preprints, and published articles from the Brain, Body &amp; Cognition Group at the University of Hull.">
+  <title>Papers | Brain, Body &amp; Cognition</title>
+  <meta name="description" content="Working papers, preprints, and published articles from Brain, Body &amp; Cognition at the University of Hull.">
   <link rel="icon" type="image/png" href="assets/bbc-logo.png">
   <link rel="alternate" type="application/json" href="catalog.json" title="Papers catalog (JSON)">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Papers index (llms.txt)">
@@ -835,11 +835,11 @@ def main():
   <div class="wp-topbar" role="banner">
     <div class="wp-topbar-inner">
       <div class="wp-brand-text">
-        <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="30" height="30"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
+        <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="assets/bbc-logo.png" alt="Brain, Body &amp; Cognition" width="30" height="30"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
         <span class="wp-brand-sep">/</span>
         <a class="wp-brand-series" href="./">Papers</a>
       </div>
-      <nav class="wp-topbar-links" aria-label="Group links">
+      <nav class="wp-topbar-links" aria-label="Site links">
         <a class="active" aria-current="page" href="./">Papers</a>
         <a href="https://brain-body-cognition.github.io/phrenic/">phrenic</a>
         <a href="https://brain-body-cognition.github.io/neuroresp/">neuroresp</a>
@@ -850,7 +850,7 @@ def main():
   <main class="container">
     <section class="hero">
       <h1>Papers</h1>
-      <p>Working papers, preprints, and published articles from the Brain, Body &amp; Cognition Group at the University of Hull, led by <a href="https://shanelindsay.github.io/">Shane Lindsay</a>.</p>
+      <p>Working papers, preprints, and published articles from Brain, Body &amp; Cognition at the University of Hull, led by <a href="https://shanelindsay.github.io/">Shane Lindsay</a>.</p>
     </section>
     <div id="status-filters" class="filter-bar" role="tablist" aria-label="Filter papers by status">
       <button type="button" class="filter-btn active" data-filter="all">All ({n_all})</button>
@@ -864,7 +864,7 @@ def main():
     <div class="site-footer-inner">
       <p>Each entry links to its archived PDF, official record, and code or data repository where available. See the <a href="about.html">About</a> page for versioning and open-science notes.</p>
       <div class="site-footer-links">
-        <a href="https://brain-body-cognition.github.io/">Brain, Body &amp; Cognition Group</a>
+        <a href="https://brain-body-cognition.github.io/">Brain, Body &amp; Cognition</a>
         <a href="about.html">About Papers</a>
         <a href="https://shanelindsay.github.io/">Shane Lindsay</a>
         <a href="https://github.com/brain-body-cognition">GitHub</a>
@@ -937,7 +937,7 @@ def main():
     llms_lines = [
         "# Brain, Body & Cognition Papers",
         "",
-        "> Working papers, preprints, and published articles from the Brain, Body & Cognition Group (University of Hull, led by Shane Lindsay). New working papers and preprints ship as unified HTML, archival PDF, plain Markdown, and BibTeX bundles; earlier published articles are archived as abstract and PDF editions.",
+        "> Working papers, preprints, and published articles from Brain, Body & Cognition (University of Hull, led by Shane Lindsay). New working papers and preprints ship as unified HTML, archival PDF, plain Markdown, and BibTeX bundles; earlier published articles are archived as abstract and PDF editions.",
         "",
         f"- Papers index: {SITE_URL}",
         f"- About: {SITE_URL}about.html",
