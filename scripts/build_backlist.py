@@ -145,6 +145,98 @@ ENTRY_OVERRIDES = {
     },
 }
 
+
+SERVICE_ICONS = {
+    "pdf": (
+        '<svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/>'
+        '<path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg>'
+    ),
+    "doi": (
+        '<svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
+        '<circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/>'
+        '<path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/>'
+        '<path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>'
+    ),
+    "psyarxiv": (
+        '<svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M8 2.2v11.6M6.1 13.8h3.8"/>'
+        '<path d="M3.2 4.1c0 3.7 1.85 5.5 4.8 5.5s4.8-1.8 4.8-5.5"/></svg>'
+    ),
+    "biorxiv": (
+        '<svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M4.5 2.2c0 3.6 7 3.6 7 5.8s-7 2.2-7 5.8"/>'
+        '<path d="M11.5 2.2c0 3.6-7 3.6-7 5.8s7 2.2 7 5.8"/>'
+        '<path d="M5.4 5h5.2M5.4 11h5.2"/></svg>'
+    ),
+    "osf": (
+        '<svg class="link-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">'
+        '<circle cx="8" cy="2.5" r="1.45"/><circle cx="11.9" cy="4.1" r="1.45"/>'
+        '<circle cx="13.5" cy="8" r="1.45"/><circle cx="11.9" cy="11.9" r="1.45"/>'
+        '<circle cx="8" cy="13.5" r="1.45"/><circle cx="4.1" cy="11.9" r="1.45"/>'
+        '<circle cx="2.5" cy="8" r="1.45"/><circle cx="4.1" cy="4.1" r="1.45"/></svg>'
+    ),
+    "zenodo": (
+        '<svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<rect x="1.75" y="1.75" width="12.5" height="12.5" rx="2.4"/>'
+        '<path d="M5.1 5.2h5.8L5.1 10.8h5.8"/></svg>'
+    ),
+    "github": (
+        '<svg class="link-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">'
+        '<path fill-rule="evenodd" d="M8 1.4a6.6 6.6 0 0 0-2.09 12.86c.33.06.45-.14.45-.32v-1.14'
+        'c-1.84.4-2.23-.89-2.23-.89-.3-.77-.74-.97-.74-.97-.6-.41.05-.4.05-.4.67.05 1.02.68 1.02.68'
+        '.59 1.02 1.56.72 1.94.55.06-.43.23-.72.42-.89-1.47-.17-3.01-.73-3.01-3.27 0-.72.26-1.31.68-1.77'
+        '-.07-.17-.3-.84.06-1.75 0 0 .56-.18 1.82.68a6.35 6.35 0 0 1 3.32 0c1.26-.86 1.82-.68 1.82-.68'
+        '.36.91.13 1.58.06 1.75.43.46.68 1.05.68 1.77 0 2.55-1.55 3.1-3.02 3.26.24.21.45.61.45 1.24'
+        'v1.83c0 .18.12.38.45.32A6.6 6.6 0 0 0 8 1.4z"/></svg>'
+    ),
+    "phrenic": (
+        '<svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M1.5 7.5c1.5 0 2.4-3.6 3.7-3.6s2.2 3.6 3.6 3.6 2.3-3.6 3.6-3.6 1.7 3.6 2.1 3.6"/>'
+        '<path d="M1.5 12.6h4.2V10h3.1v2.6h3.4V10h2.3"/></svg>'
+    ),
+    "web": (
+        '<svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<circle cx="8" cy="8" r="6.25"/><path d="M1.9 8h12.2M8 1.75c1.7 1.8 2.6 4 2.6 6.25s-.9 4.45-2.6 6.25'
+        'M8 1.75c-1.7 1.8-2.6 4-2.6 6.25s.9 4.45 2.6 6.25"/></svg>'
+    ),
+    "bib": (
+        '<svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M5.6 2.8c-1.1 0-1.6.6-1.6 1.7v1.8c0 .9-.4 1.5-1.2 1.7.8.2 1.2.8 1.2 1.7v1.8c0 1.1.5 1.7 1.6 1.7"/>'
+        '<path d="M10.4 2.8c1.1 0 1.6.6 1.6 1.7v1.8c0 .9.4 1.5 1.2 1.7-.8.2-1.2.8-1.2 1.7v1.8c0 1.1-.5 1.7-1.6 1.7"/></svg>'
+    ),
+}
+
+def icon_svg(name: str) -> str:
+    return SERVICE_ICONS.get(name, "")
+
+def icon_for_extra(label: str, href: str) -> str:
+    low_l = label.lower()
+    low_h = href.lower()
+    if "phrenic" in low_l or "/phrenic/" in low_h:
+        return "phrenic"
+    if "github.com" in low_h or "code" in low_l:
+        return "github"
+    if "zenodo" in low_h or "zenodo" in low_l:
+        return "zenodo"
+    if "psyarxiv" in low_h or "psyarxiv" in low_l:
+        return "psyarxiv"
+    if "biorxiv" in low_h or "biorxiv" in low_l:
+        return "biorxiv"
+    if "osf.io" in low_h or "osf" in low_l:
+        return "osf"
+    if "doi.org" in low_h or "target article" in low_l:
+        return "doi"
+    return "web"
+
 def preprint_venue_label(e: dict) -> str:
     if e.get("psyarxiv") or (e.get("doi") and ("osf.io" in e["doi"] or e["doi"].startswith("10.31234/"))):
         return f"PsyArXiv, {e['year']}"
@@ -314,25 +406,45 @@ def render_paper_page(e: dict) -> str:
 
     # Links in right rail
     rail_links = []
-    if e.get("doi"):
+    if not is_pub and e.get("psyarxiv"):
+        rail_links.append(
+            f'<li><a href="{html.escape(e["psyarxiv"])}">{icon_svg("psyarxiv")}<span>PsyArXiv preprint</span></a><span class="link-meta">PsyArXiv ↗</span></li>'
+        )
+        if e.get("doi") and "osf.io" not in e["doi"] and not e["doi"].startswith("10.31234/"):
+            rail_links.append(
+                f'<li><a href="https://doi.org/{html.escape(e["doi"])}">{icon_svg("doi")}<span>Preprint DOI</span></a><span class="link-meta">DOI ↗</span></li>'
+            )
+    elif e.get("doi"):
         lbl = "Publisher version" if is_pub else "Preprint DOI"
-        rail_links.append(f'<li><a href="https://doi.org/{html.escape(e["doi"])}">{lbl}</a><span class="link-meta">DOI ↗</span></li>')
-    if e.get("psyarxiv") and (not e.get("doi") or ("osf.io" not in e["doi"] and not e["doi"].startswith("10.31234/"))):
-        rail_links.append(f'<li><a href="{html.escape(e["psyarxiv"])}">PsyArXiv preprint</a><span class="link-meta">OSF ↗</span></li>')
+        rail_links.append(
+            f'<li><a href="https://doi.org/{html.escape(e["doi"])}">{icon_svg("doi")}<span>{lbl}</span></a><span class="link-meta">DOI ↗</span></li>'
+        )
+    if e.get("biorxiv"):
+        rail_links.append(
+            f'<li><a href="{html.escape(e["biorxiv"])}">{icon_svg("biorxiv")}<span>bioRxiv preprint</span></a><span class="link-meta">bioRxiv ↗</span></li>'
+        )
     if e.get("osf"):
-        rail_links.append(f'<li><a href="{html.escape(e["osf"])}">OSF materials</a><span class="link-meta">OSF ↗</span></li>')
+        rail_links.append(
+            f'<li><a href="{html.escape(e["osf"])}">{icon_svg("osf")}<span>OSF materials</span></a><span class="link-meta">OSF ↗</span></li>'
+        )
     if e.get("paper_url"):
-        rail_links.append(f'<li><a href="{html.escape(e["paper_url"])}">Proceedings page</a><span class="link-meta">Web ↗</span></li>')
+        rail_links.append(
+            f'<li><a href="{html.escape(e["paper_url"])}">{icon_svg("web")}<span>Proceedings page</span></a><span class="link-meta">Web ↗</span></li>'
+        )
     if e.get("code_url"):
-        rail_links.append(f'<li><a href="{html.escape(e["code_url"])}">Code &amp; data</a><span class="link-meta">GitHub ↗</span></li>')
+        rail_links.append(
+            f'<li><a href="{html.escape(e["code_url"])}">{icon_svg("github")}<span>Code &amp; data</span></a><span class="link-meta">GitHub ↗</span></li>'
+        )
     if e.get("zenodo_url"):
-        rail_links.append(f'<li><a href="{html.escape(e["zenodo_url"])}">Archived release</a><span class="link-meta">Zenodo ↗</span></li>')
-    rail_links.append('<li><a href="paper.bib">BibTeX</a><span class="link-meta">.bib</span></li>')
+        rail_links.append(
+            f'<li><a href="{html.escape(e["zenodo_url"])}">{icon_svg("zenodo")}<span>Archived release</span></a><span class="link-meta">Zenodo ↗</span></li>'
+        )
+    rail_links.append(f'<li><a href="paper.bib">{icon_svg("bib")}<span>BibTeX</span></a><span class="link-meta">.bib</span></li>')
 
     primary_btn = (
-        '<a class="btn-primary" href="paper.pdf">Download PDF</a>'
+        f'<a class="btn-primary" href="paper.pdf">{icon_svg("pdf")}<span>Download PDF</span></a>'
         if has_pdf else (
-            f'<a class="btn-primary" href="{html.escape(e.get("psyarxiv") or e.get("osf") or "#")}">Open Preprint ↗</a>'
+            f'<a class="btn-primary" href="{html.escape(e.get("psyarxiv") or e.get("biorxiv") or e.get("osf") or "#")}">Open Preprint ↗</a>'
         )
     )
 
@@ -400,13 +512,16 @@ def render_paper_page(e: dict) -> str:
     .card {{ border: 1px solid var(--wp-border); border-radius: 8px; background: #ffffff; overflow: hidden; }}
     .card-head {{ font-size: 0.76rem; font-weight: 700; color: var(--wp-ink); background: var(--wp-surface); padding: 0.55rem 0.95rem; border-bottom: 1px solid var(--wp-border); }}
     .card-body {{ padding: 0.85rem 0.95rem; }}
-    .btn-primary {{ display: block; width: 100%; text-align: center; background: var(--wp-btn); color: #ffffff; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 0.56rem 0.85rem; border-radius: 4px; margin-bottom: 0.65rem; }}
+    .btn-primary {{ display: inline-flex; align-items: center; justify-content: center; gap: 0.42rem; width: 100%; text-align: center; background: var(--wp-btn); color: #ffffff; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 0.56rem 0.85rem; border-radius: 4px; margin-bottom: 0.65rem; }}
     .btn-primary:hover {{ background: var(--wp-btn-hover); }}
+    .btn-primary .link-ico {{ width: 14px; height: 14px; flex-shrink: 0; color: rgba(255, 255, 255, 0.88); }}
     .link-list {{ list-style: none; padding: 0; margin: 0; }}
-    .link-list li {{ display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; padding: 0.34rem 0; border-top: 1px solid #f1f5f9; font-size: 0.82rem; }}
+    .link-list li {{ display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.38rem 0; border-top: 1px solid #f1f5f9; font-size: 0.82rem; }}
     .link-list li:first-child {{ border-top: none; padding-top: 0.1rem; }}
-    .link-list a {{ color: var(--wp-ink); text-decoration: none; font-weight: 500; }}
+    .link-list a {{ display: inline-flex; align-items: center; gap: 0.45rem; color: var(--wp-ink); text-decoration: none; font-weight: 500; }}
     .link-list a:hover {{ color: var(--wp-teal); }}
+    .link-list .link-ico {{ width: 14px; height: 14px; flex-shrink: 0; color: var(--wp-muted); transition: color 0.15s ease; }}
+    .link-list a:hover .link-ico {{ color: var(--wp-teal); }}
     .link-meta {{ font-family: var(--wp-mono); font-size: 0.72rem; color: var(--wp-muted); flex-shrink: 0; }}
     .cite-box {{ font-size: 0.77rem; line-height: 1.5; color: var(--wp-body); background: var(--wp-surface); border: 1px solid var(--wp-border); border-radius: 6px; padding: 0.65rem 0.75rem; margin-bottom: 0.6rem; overflow-wrap: anywhere; word-break: break-word; }}
     .cite-actions {{ display: flex; gap: 0.4rem; flex-wrap: wrap; }}
@@ -702,25 +817,30 @@ def main():
             links = []
             if it["edition"] == "full-web":
                 links.append(f'<a class="primary" href="{it["slug"]}/">Read</a>')
-                links.append(f'<a href="{it["slug"]}/paper.pdf">PDF</a>')
+                links.append(f'<a href="{it["slug"]}/paper.pdf">{icon_svg("pdf")}<span>PDF</span></a>')
                 for lbl, href in it.get("extra_links", []):
-                    links.append(f'<a href="{html.escape(href)}">{html.escape(lbl)}</a>')
+                    ico = icon_svg(icon_for_extra(lbl, href))
+                    links.append(f'<a href="{html.escape(href)}">{ico}<span>{html.escape(lbl)}</span></a>')
             else:
                 links.append(f'<a class="primary" href="{it["slug"]}/">Abstract</a>')
                 if it.get("has_pdf"):
-                    links.append(f'<a href="{it["slug"]}/paper.pdf">PDF</a>')
-                if it.get("doi"):
-                    links.append(f'<a href="https://doi.org/{html.escape(it["doi"])}">DOI ↗</a>')
+                    links.append(f'<a href="{it["slug"]}/paper.pdf">{icon_svg("pdf")}<span>PDF</span></a>')
+                if it["status"] == "preprint" and it.get("psyarxiv"):
+                    links.append(f'<a href="{html.escape(it["psyarxiv"])}">{icon_svg("psyarxiv")}<span>PsyArXiv ↗</span></a>')
+                elif it["status"] == "preprint" and it.get("biorxiv"):
+                    links.append(f'<a href="{html.escape(it["biorxiv"])}">{icon_svg("biorxiv")}<span>bioRxiv ↗</span></a>')
+                elif it.get("doi"):
+                    links.append(f'<a href="https://doi.org/{html.escape(it["doi"])}">{icon_svg("doi")}<span>DOI ↗</span></a>')
                 elif it.get("psyarxiv"):
-                    links.append(f'<a href="{html.escape(it["psyarxiv"])}">PsyArXiv ↗</a>')
+                    links.append(f'<a href="{html.escape(it["psyarxiv"])}">{icon_svg("psyarxiv")}<span>PsyArXiv ↗</span></a>')
                 elif it.get("paper_url"):
-                    links.append(f'<a href="{html.escape(it["paper_url"])}">Proceedings ↗</a>')
+                    links.append(f'<a href="{html.escape(it["paper_url"])}">{icon_svg("web")}<span>Proceedings ↗</span></a>')
                 if it.get("osf"):
-                    links.append(f'<a href="{html.escape(it["osf"])}">OSF ↗</a>')
+                    links.append(f'<a href="{html.escape(it["osf"])}">{icon_svg("osf")}<span>OSF ↗</span></a>')
                 if it.get("code_url"):
-                    links.append(f'<a href="{html.escape(it["code_url"])}">Code ↗</a>')
+                    links.append(f'<a href="{html.escape(it["code_url"])}">{icon_svg("github")}<span>GitHub ↗</span></a>')
                 if it.get("zenodo_url"):
-                    links.append(f'<a href="{html.escape(it["zenodo_url"])}">Zenodo ↗</a>')
+                    links.append(f'<a href="{html.escape(it["zenodo_url"])}">{icon_svg("zenodo")}<span>Zenodo ↗</span></a>')
 
             cards.append(f"""      <article class="paper-card" data-status="{it["status"]}">
         <div class="paper-meta"><span>{html.escape(it["meta_line"])}</span><span class="status-label status-{it["status"]}">{it["status_label"]}</span></div>
@@ -812,10 +932,12 @@ def main():
     .paper-summary {{ font-size: 0.91rem; color: var(--wp-body); margin: 0 0 0.95rem 0; max-width: 78ch; }}
     .paper-summary code {{ font-family: var(--wp-mono); font-size: 0.84em; background: #f2f5f8; padding: 0.08em 0.32em; border-radius: 4px; color: #1e293b; }}
     .paper-links {{ display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }}
-    .paper-links a {{ display: inline-flex; align-items: center; font-size: 0.8rem; font-weight: 550; padding: 0.34rem 0.76rem; border-radius: 4px; text-decoration: none; border: 1px solid #d8dde4; color: var(--wp-ink); background: #ffffff; }}
+    .paper-links a {{ display: inline-flex; align-items: center; gap: 0.38rem; font-size: 0.8rem; font-weight: 550; padding: 0.34rem 0.72rem; border-radius: 4px; text-decoration: none; border: 1px solid #d8dde4; color: var(--wp-ink); background: #ffffff; transition: border-color 0.15s ease, color 0.15s ease; }}
+    .paper-links a .link-ico {{ width: 14px; height: 14px; flex-shrink: 0; color: var(--wp-muted); transition: color 0.15s ease; }}
     .paper-links a.primary {{ background: var(--wp-btn); border-color: var(--wp-btn); color: #ffffff; }}
     .paper-links a.primary:hover {{ background: var(--wp-btn-hover); }}
     .paper-links a:not(.primary):hover {{ border-color: var(--wp-btn); }}
+    .paper-links a:not(.primary):hover .link-ico {{ color: var(--wp-teal); }}
     .site-footer {{ border-top: 1px solid var(--wp-border); padding: 32px 0 42px; color: var(--wp-muted); font-size: 0.92rem; }}
     .site-footer-inner {{ max-width: 1040px; margin: 0 auto; padding-inline: 24px; }}
     .site-footer p {{ margin: 0 0 12px; max-width: 74ch; }}

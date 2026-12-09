@@ -25,7 +25,9 @@ def format_backlist_item(e: dict) -> str:
     slug = e["slug"]
     has_pdf = (ROOT / slug / "paper.pdf").exists()
     links: list[tuple[str, str]] = []
-    if e.get("doi"):
+    if e.get("status") == "preprint" and e.get("psyarxiv"):
+        links.append(("PsyArXiv", e["psyarxiv"]))
+    elif e.get("doi"):
         links.append(("DOI", f"https://doi.org/{e['doi']}"))
     elif e.get("psyarxiv"):
         links.append(("PsyArXiv", e["psyarxiv"]))

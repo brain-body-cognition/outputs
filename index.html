@@ -66,10 +66,12 @@
     .paper-summary { font-size: 0.91rem; color: var(--wp-body); margin: 0 0 0.95rem 0; max-width: 78ch; }
     .paper-summary code { font-family: var(--wp-mono); font-size: 0.84em; background: #f2f5f8; padding: 0.08em 0.32em; border-radius: 4px; color: #1e293b; }
     .paper-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-    .paper-links a { display: inline-flex; align-items: center; font-size: 0.8rem; font-weight: 550; padding: 0.34rem 0.76rem; border-radius: 4px; text-decoration: none; border: 1px solid #d8dde4; color: var(--wp-ink); background: #ffffff; }
+    .paper-links a { display: inline-flex; align-items: center; gap: 0.38rem; font-size: 0.8rem; font-weight: 550; padding: 0.34rem 0.72rem; border-radius: 4px; text-decoration: none; border: 1px solid #d8dde4; color: var(--wp-ink); background: #ffffff; transition: border-color 0.15s ease, color 0.15s ease; }
+    .paper-links a .link-ico { width: 14px; height: 14px; flex-shrink: 0; color: var(--wp-muted); transition: color 0.15s ease; }
     .paper-links a.primary { background: var(--wp-btn); border-color: var(--wp-btn); color: #ffffff; }
     .paper-links a.primary:hover { background: var(--wp-btn-hover); }
     .paper-links a:not(.primary):hover { border-color: var(--wp-btn); }
+    .paper-links a:not(.primary):hover .link-ico { color: var(--wp-teal); }
     .site-footer { border-top: 1px solid var(--wp-border); padding: 32px 0 42px; color: var(--wp-muted); font-size: 0.92rem; }
     .site-footer-inner { max-width: 1040px; margin: 0 auto; padding-inline: 24px; }
     .site-footer p { margin: 0 0 12px; max-width: 74ch; }
@@ -122,8 +124,8 @@
         <p class="paper-summary">Fast mapping (FM) is an encoding paradigm in which a novel label is learned incidentally by inference.</p>
         <div class="paper-links">
                     <a class="primary" href="lindsay-2027-fast-mapping-accelerate-lexical/">Abstract</a>
-          <a href="lindsay-2027-fast-mapping-accelerate-lexical/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1016/j.jml.2026.104815">DOI ↗</a>
+          <a href="lindsay-2027-fast-mapping-accelerate-lexical/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1016/j.jml.2026.104815"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -138,8 +140,8 @@
         <p class="paper-summary">Commentary on Wixted and Yilmaz (2026): both hippocampal recent LTS and consolidated cortical remote LTS can produce cue-overload competition at retrieval. Evidence from adult word learning and fast mapping shows why a single competition task cannot separate them, and how release from proactive interference and cue generalisation can.</p>
         <div class="paper-links">
                     <a class="primary" href="recent-remote-cue-generalisation/">Read</a>
-          <a href="recent-remote-cue-generalisation/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1017/s0140525x26107523">Target article ↗</a>
+          <a href="recent-remote-cue-generalisation/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1017/s0140525x26107523"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>Target article ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="working-paper">
@@ -149,9 +151,9 @@
         <p class="paper-summary">Evaluates breath-landmark detection, per-breath timing uncertainty, and automated quality control in <code>phrenic</code> across public capnography, spirometry, thoracic impedance, belt, and sleep datasets, showing how tape stiction and AC high-pass filtering shift respiratory timing independently of detector accuracy.</p>
         <div class="paper-links">
                     <a class="primary" href="phrenic-detection-qc/">Read</a>
-          <a href="phrenic-detection-qc/paper.pdf">PDF</a>
-          <a href="https://brain-body-cognition.github.io/phrenic/">phrenic web ↗</a>
-          <a href="https://github.com/brain-body-cognition/phrenic">Code ↗</a>
+          <a href="phrenic-detection-qc/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://brain-body-cognition.github.io/phrenic/"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7.5c1.5 0 2.4-3.6 3.7-3.6s2.2 3.6 3.6 3.6 2.3-3.6 3.6-3.6 1.7 3.6 2.1 3.6"/><path d="M1.5 12.6h4.2V10h3.1v2.6h3.4V10h2.3"/></svg><span>phrenic web ↗</span></a>
+          <a href="https://github.com/brain-body-cognition/phrenic"><svg class="link-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.4a6.6 6.6 0 0 0-2.09 12.86c.33.06.45-.14.45-.32v-1.14c-1.84.4-2.23-.89-2.23-.89-.3-.77-.74-.97-.74-.97-.6-.41.05-.4.05-.4.67.05 1.02.68 1.02.68.59 1.02 1.56.72 1.94.55.06-.43.23-.72.42-.89-1.47-.17-3.01-.73-3.01-3.27 0-.72.26-1.31.68-1.77-.07-.17-.3-.84.06-1.75 0 0 .56-.18 1.82.68a6.35 6.35 0 0 1 3.32 0c1.26-.86 1.82-.68 1.82-.68.36.91.13 1.58.06 1.75.43.46.68 1.05.68 1.77 0 2.55-1.55 3.1-3.02 3.26.24.21.45.61.45 1.24v1.83c0 .18.12.38.45.32A6.6 6.6 0 0 0 8 1.4z"/></svg><span>Code ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="preprint">
@@ -161,9 +163,9 @@
         <p class="paper-summary">Power analyses, standardised effect sizes and meta-analyses for within-participant experiments often summarise how scores relate across conditions with a single correlation.</p>
         <div class="paper-links">
                     <a class="primary" href="lindsay-2026-single-correlation-variance/">Abstract</a>
-          <a href="lindsay-2026-single-correlation-variance/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.31234/r5spf">DOI ↗</a>
-          <a href="https://github.com/shanelindsay/single-correlation-variance">Code ↗</a>
+          <a href="lindsay-2026-single-correlation-variance/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://www.psyarxiv.org/preprint/r5spf/v1"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2v11.6M6.1 13.8h3.8"/><path d="M3.2 4.1c0 3.7 1.85 5.5 4.8 5.5s4.8-1.8 4.8-5.5"/></svg><span>PsyArXiv ↗</span></a>
+          <a href="https://github.com/shanelindsay/single-correlation-variance"><svg class="link-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.4a6.6 6.6 0 0 0-2.09 12.86c.33.06.45-.14.45-.32v-1.14c-1.84.4-2.23-.89-2.23-.89-.3-.77-.74-.97-.74-.97-.6-.41.05-.4.05-.4.67.05 1.02.68 1.02.68.59 1.02 1.56.72 1.94.55.06-.43.23-.72.42-.89-1.47-.17-3.01-.73-3.01-3.27 0-.72.26-1.31.68-1.77-.07-.17-.3-.84.06-1.75 0 0 .56-.18 1.82.68a6.35 6.35 0 0 1 3.32 0c1.26-.86 1.82-.68 1.82-.68.36.91.13 1.58.06 1.75.43.46.68 1.05.68 1.77 0 2.55-1.55 3.1-3.02 3.26.24.21.45.61.45 1.24v1.83c0 .18.12.38.45.32A6.6 6.6 0 0 0 8 1.4z"/></svg><span>GitHub ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="preprint">
@@ -173,9 +175,9 @@
         <p class="paper-summary">This study investigated lexical competition effects in novel word learning using mouse tracking methodology. We conducted two experiments examining how and when novel word representations become lexicalised, focusing on their ability to engage in competition with existing lexical entries.</p>
         <div class="paper-links">
                     <a class="primary" href="lucas-2026-novel-words-mouse-tracking/">Abstract</a>
-          <a href="lucas-2026-novel-words-mouse-tracking/paper.pdf">PDF</a>
-          <a href="https://osf.io/preprints/psyarxiv/t5cuh_v1/">PsyArXiv ↗</a>
-          <a href="https://osf.io/dbyz9/">OSF ↗</a>
+          <a href="lucas-2026-novel-words-mouse-tracking/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://www.psyarxiv.org/preprint/t5cuh/v1"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2v11.6M6.1 13.8h3.8"/><path d="M3.2 4.1c0 3.7 1.85 5.5 4.8 5.5s4.8-1.8 4.8-5.5"/></svg><span>PsyArXiv ↗</span></a>
+          <a href="https://osf.io/dbyz9/"><svg class="link-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="2.5" r="1.45"/><circle cx="11.9" cy="4.1" r="1.45"/><circle cx="13.5" cy="8" r="1.45"/><circle cx="11.9" cy="11.9" r="1.45"/><circle cx="8" cy="13.5" r="1.45"/><circle cx="4.1" cy="11.9" r="1.45"/><circle cx="2.5" cy="8" r="1.45"/><circle cx="4.1" cy="4.1" r="1.45"/></svg><span>OSF ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="preprint">
@@ -185,8 +187,8 @@
         <p class="paper-summary">Recent studies suggest that respiration may influence visuospatial processing. In two experiments, Belli and Fischer (2024) reported faster detection of targets on the right at inhalation peaks and targets on the left at exhalation troughs.</p>
         <div class="paper-links">
                     <a class="primary" href="roberts-2026-respiratory-phase-attention/">Abstract</a>
-          <a href="roberts-2026-respiratory-phase-attention/paper.pdf">PDF</a>
-          <a href="https://osf.io/n5ha3">PsyArXiv ↗</a>
+          <a href="roberts-2026-respiratory-phase-attention/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://www.psyarxiv.org/preprint/n5ha3/v2"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2v11.6M6.1 13.8h3.8"/><path d="M3.2 4.1c0 3.7 1.85 5.5 4.8 5.5s4.8-1.8 4.8-5.5"/></svg><span>PsyArXiv ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="preprint">
@@ -196,8 +198,8 @@
         <p class="paper-summary">Statistics anxiety is widely recognised as a barrier to student learning, and the Statistics Anxiety Rating Scale (STARS) is its most widely used self-report measure.</p>
         <div class="paper-links">
                     <a class="primary" href="terry-2026-fault-in-our-stars/">Abstract</a>
-          <a href="terry-2026-fault-in-our-stars/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.31234/osf.io/gzucd_v2">DOI ↗</a>
+          <a href="terry-2026-fault-in-our-stars/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://www.psyarxiv.org/preprint/gzucd/v2"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2v11.6M6.1 13.8h3.8"/><path d="M3.2 4.1c0 3.7 1.85 5.5 4.8 5.5s4.8-1.8 4.8-5.5"/></svg><span>PsyArXiv ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="preprint">
@@ -207,10 +209,10 @@
         <p class="paper-summary">Sleep can help preserve learned associations, but evidence that it also helps people draw new inferences from them is mixed.</p>
         <div class="paper-links">
                     <a class="primary" href="wibroe-2026-sleep-associative-inference/">Abstract</a>
-          <a href="wibroe-2026-sleep-associative-inference/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.31234/osf.io/836jh_v1">DOI ↗</a>
-          <a href="https://github.com/brain-body-cognition/sleep-associative-inference">Code ↗</a>
-          <a href="https://doi.org/10.5281/zenodo.25009472">Zenodo ↗</a>
+          <a href="wibroe-2026-sleep-associative-inference/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://www.psyarxiv.org/preprint/836jh/v1"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2v11.6M6.1 13.8h3.8"/><path d="M3.2 4.1c0 3.7 1.85 5.5 4.8 5.5s4.8-1.8 4.8-5.5"/></svg><span>PsyArXiv ↗</span></a>
+          <a href="https://github.com/brain-body-cognition/sleep-associative-inference"><svg class="link-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.4a6.6 6.6 0 0 0-2.09 12.86c.33.06.45-.14.45-.32v-1.14c-1.84.4-2.23-.89-2.23-.89-.3-.77-.74-.97-.74-.97-.6-.41.05-.4.05-.4.67.05 1.02.68 1.02.68.59 1.02 1.56.72 1.94.55.06-.43.23-.72.42-.89-1.47-.17-3.01-.73-3.01-3.27 0-.72.26-1.31.68-1.77-.07-.17-.3-.84.06-1.75 0 0 .56-.18 1.82.68a6.35 6.35 0 0 1 3.32 0c1.26-.86 1.82-.68 1.82-.68.36.91.13 1.58.06 1.75.43.46.68 1.05.68 1.77 0 2.55-1.55 3.1-3.02 3.26.24.21.45.61.45 1.24v1.83c0 .18.12.38.45.32A6.6 6.6 0 0 0 8 1.4z"/></svg><span>GitHub ↗</span></a>
+          <a href="https://doi.org/10.5281/zenodo.25009472"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="2.4"/><path d="M5.1 5.2h5.8L5.1 10.8h5.8"/></svg><span>Zenodo ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="preprint">
@@ -220,7 +222,7 @@
         <p class="paper-summary">Neural activity can be entrained by nasal respiration, which has motivated claims that breathing route can influence attention.</p>
         <div class="paper-links">
                     <a class="primary" href="richards-2026-oral-nasal-visual-search/">Abstract</a>
-          <a href="https://osf.io/awu5q/">OSF ↗</a>
+          <a href="https://osf.io/awu5q/"><svg class="link-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="2.5" r="1.45"/><circle cx="11.9" cy="4.1" r="1.45"/><circle cx="13.5" cy="8" r="1.45"/><circle cx="11.9" cy="11.9" r="1.45"/><circle cx="8" cy="13.5" r="1.45"/><circle cx="4.1" cy="11.9" r="1.45"/><circle cx="2.5" cy="8" r="1.45"/><circle cx="4.1" cy="4.1" r="1.45"/></svg><span>OSF ↗</span></a>
         </div>
       </article>
       </div>
@@ -235,8 +237,8 @@
         <p class="paper-summary">Insomnia is a prevalent sleep disorder associated with cognitive difficulties, including reduced performance in executive control and semantic memory.</p>
         <div class="paper-links">
                     <a class="primary" href="lyu-2025-verbal-fluency-difficulties-chinese/">Abstract</a>
-          <a href="lyu-2025-verbal-fluency-difficulties-chinese/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1080/13803395.2025.2572088">DOI ↗</a>
+          <a href="lyu-2025-verbal-fluency-difficulties-chinese/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1080/13803395.2025.2572088"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="published">
@@ -246,8 +248,8 @@
         <p class="paper-summary">There is widespread evidence that children display a mutual exclusivity response upon encountering new words. Children displaying this behaviour will select a novel, name‐unknown object in response to a novel label, rather than a familiar, name‐known object.</p>
         <div class="paper-links">
                     <a class="primary" href="mather-2025-well-children-remember-fast/">Abstract</a>
-          <a href="mather-2025-well-children-remember-fast/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1002/icd.70019">DOI ↗</a>
+          <a href="mather-2025-well-children-remember-fast/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1002/icd.70019"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="published">
@@ -257,8 +259,8 @@
         <p class="paper-summary">Studies of waking rest, whereby passive rest is compared with an active task, have shown a benefit for declarative memory during short waking rest periods, which has been argued to result from the active task disrupting slow oscillations that occur during rest.</p>
         <div class="paper-links">
                     <a class="primary" href="richards-2025-oral-breathing-disrupt-memory/">Abstract</a>
-          <a href="richards-2025-oral-breathing-disrupt-memory/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1177/17470218251328994">DOI ↗</a>
+          <a href="richards-2025-oral-breathing-disrupt-memory/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1177/17470218251328994"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="published">
@@ -268,8 +270,8 @@
         <p class="paper-summary">Although variation in effect sizes and predicted values among studies of similar phenomena is inevitable, such variation far exceeds what might be produced by sampling error alone.</p>
         <div class="paper-links">
                     <a class="primary" href="gould-2025-same-data-different-analysts/">Abstract</a>
-          <a href="gould-2025-same-data-different-analysts/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1186/s12915-024-02101-x">DOI ↗</a>
+          <a href="gould-2025-same-data-different-analysts/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1186/s12915-024-02101-x"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -284,8 +286,8 @@
         <p class="paper-summary">Using eye-tracking, we studied allocation of attention to faces where the emotional expression and eye-gaze dynamically changed in an ecologically-valid manner.</p>
         <div class="paper-links">
                     <a class="primary" href="macinska-2024-visual-attention-dynamic-emotional/">Abstract</a>
-          <a href="macinska-2024-visual-attention-dynamic-emotional/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1007/s10803-023-05979-8">DOI ↗</a>
+          <a href="macinska-2024-visual-attention-dynamic-emotional/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1007/s10803-023-05979-8"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -300,8 +302,8 @@
         <p class="paper-summary">This large, international dataset contains survey responses from N = 12,570 students from 100 universities in 35 countries, collected in 21 languages.</p>
         <div class="paper-links">
                     <a class="primary" href="terry-2023-data-international-multi-centre/">Abstract</a>
-          <a href="terry-2023-data-international-multi-centre/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.5334/jopd.80">DOI ↗</a>
+          <a href="terry-2023-data-international-multi-centre/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.5334/jopd.80"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -316,8 +318,8 @@
         <p class="paper-summary">While perceptual categories exhibit plasticity following recently heard speech, evidence of effects on production has been mixed.</p>
         <div class="paper-links">
                     <a class="primary" href="lindsay-2022-plasticity-categories-speech-perception/">Abstract</a>
-          <a href="lindsay-2022-plasticity-categories-speech-perception/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1080/23273798.2021.2018471">DOI ↗</a>
+          <a href="lindsay-2022-plasticity-categories-speech-perception/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1080/23273798.2021.2018471"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="published">
@@ -327,8 +329,8 @@
         <p class="paper-summary">In a wide ranging article in this journal, Byers‐Heinlein et al. (2022) make a persuasive case for paying close attention to reliability in developmental research.</p>
         <div class="paper-links">
                     <a class="primary" href="lindsay-2022-developmental-psychologists-should-care/">Abstract</a>
-          <a href="lindsay-2022-developmental-psychologists-should-care/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1002/icd.2321">DOI ↗</a>
+          <a href="lindsay-2022-developmental-psychologists-should-care/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1002/icd.2321"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -343,8 +345,8 @@
         <p class="paper-summary">Much of the recent masked nonword priming literature demonstrates no difference in priming between affixed and non-affixed nonword primes (e.g., maskity-MASK vs.</p>
         <div class="paper-links">
                     <a class="primary" href="tseng-2020-semantic-interpretability-influence-masked/">Abstract</a>
-          <a href="tseng-2020-semantic-interpretability-influence-masked/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1177/1747021819896766">DOI ↗</a>
+          <a href="tseng-2020-semantic-interpretability-influence-masked/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1177/1747021819896766"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -359,8 +361,8 @@
         <p class="paper-summary">Cooper Greve, and Henson (this issue) caution restraint before accepting that a fast mapping (FM) process exists in adults.</p>
         <div class="paper-links">
                     <a class="primary" href="oconnor-2019-would-special-fm-process/">Abstract</a>
-          <a href="oconnor-2019-would-special-fm-process/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1080/17588928.2019.1574260">DOI ↗</a>
+          <a href="oconnor-2019-would-special-fm-process/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1080/17588928.2019.1574260"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="published">
@@ -370,8 +372,8 @@
         <p class="paper-summary">The possibility of fast mapping (FM) promoting rapid lexical integration challenges complementary systems accounts of word learning.</p>
         <div class="paper-links">
                     <a class="primary" href="gaskell-2019-reasons-doubt-generalizability-reliability/">Abstract</a>
-          <a href="gaskell-2019-reasons-doubt-generalizability-reliability/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1080/17588928.2019.1600487">DOI ↗</a>
+          <a href="gaskell-2019-reasons-doubt-generalizability-reliability/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1080/17588928.2019.1600487"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -386,8 +388,8 @@
         <p class="paper-summary">Previous studies investigating effects of language comprehension on spatial processing have used existing words with pre-existing spatial associations.</p>
         <div class="paper-links">
                     <a class="primary" href="lindsay-2018-novel-word-visual-perception/">Abstract</a>
-          <a href="lindsay-2018-novel-word-visual-perception/paper.pdf">PDF</a>
-          <a href="https://escholarship.org/uc/item/0b3118pc">Proceedings ↗</a>
+          <a href="lindsay-2018-novel-word-visual-perception/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://escholarship.org/uc/item/0b3118pc"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M1.9 8h12.2M8 1.75c1.7 1.8 2.6 4 2.6 6.25s-.9 4.45-2.6 6.25M8 1.75c-1.7 1.8-2.6 4-2.6 6.25s.9 4.45 2.6 6.25"/></svg><span>Proceedings ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="published">
@@ -397,8 +399,8 @@
         <p class="paper-summary">Retrieval facilitates the long-term retention of memories, but may also enable stored representations to be updated with new information that is available at the time of retrieval.</p>
         <div class="paper-links">
                     <a class="primary" href="cairney-2018-sleep-preserves-original-distorted/">Abstract</a>
-          <a href="cairney-2018-sleep-preserves-original-distorted/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1016/j.cortex.2017.10.005">DOI ↗</a>
+          <a href="cairney-2018-sleep-preserves-original-distorted/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1016/j.cortex.2017.10.005"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -413,8 +415,8 @@
         <p class="paper-summary">Study Objectives: Memories are strengthened during sleep. The benefits of sleep for memory can be enhanced by re-exposing the sleeping brain to auditory cues; a technique known as targeted memory reactivation (TMR).</p>
         <div class="paper-links">
                     <a class="primary" href="cairney-2017-mechanisms-memory-retrieval-slow/">Abstract</a>
-          <a href="cairney-2017-mechanisms-memory-retrieval-slow/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1093/sleep/zsx114">DOI ↗</a>
+          <a href="cairney-2017-mechanisms-memory-retrieval-slow/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1093/sleep/zsx114"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -429,8 +431,8 @@
         <p class="paper-summary">To investigate how the effects of targeted memory reactivation (TMR) are influenced by memory accuracy prior to sleep and the presence or absence of direct cue-memory associations.</p>
         <div class="paper-links">
                     <a class="primary" href="cairney-2016-benefits-targeted-memory-reactivation/">Abstract</a>
-          <a href="cairney-2016-benefits-targeted-memory-reactivation/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.5665/sleep.5772">DOI ↗</a>
+          <a href="cairney-2016-benefits-targeted-memory-reactivation/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.5665/sleep.5772"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="published">
@@ -440,8 +442,8 @@
         <p class="paper-summary">Motion events in language describe the movement of an entity to another location along a path. In 2 eye-tracking experiments, we found that comprehension of motion events involves the online construction of a spatial mental model that integrates language with the visual world.</p>
         <div class="paper-links">
                     <a class="primary" href="kamide-2016-event-processing-visual-world/">Abstract</a>
-          <a href="kamide-2016-event-processing-visual-world/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1037/xlm0000199">DOI ↗</a>
+          <a href="kamide-2016-event-processing-visual-world/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1037/xlm0000199"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -456,8 +458,8 @@
         <p class="paper-summary">Two experiments investigated effects of sleep on consolidation and integration of novel form-meaning mappings using size congruity and semantic distance paradigms.</p>
         <div class="paper-links">
                     <a class="primary" href="tham-2015-markers-automaticity-sleep-associated/">Abstract</a>
-          <a href="tham-2015-markers-automaticity-sleep-associated/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1016/j.neuropsychologia.2015.03.025">DOI ↗</a>
+          <a href="tham-2015-markers-automaticity-sleep-associated/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1016/j.neuropsychologia.2015.03.025"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="published">
@@ -467,8 +469,8 @@
         <p class="paper-summary">When both members of a phonemic contrast in L2 (second language) are perceptually mapped to a single phoneme in one’s L1 (first language), L2 words containing a member of that contrast can spuriously activate L2 words in spoken-word recognition.</p>
         <div class="paper-links">
                     <a class="primary" href="nakai-2015-prerequisite-l1-homophone-effects/">Abstract</a>
-          <a href="nakai-2015-prerequisite-l1-homophone-effects/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1177/0267658314534661">DOI ↗</a>
+          <a href="nakai-2015-prerequisite-l1-homophone-effects/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1177/0267658314534661"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -483,8 +485,8 @@
         <p class="paper-summary">The constraints that govern acceptable phoneme combinations in speech perception and production have considerable plasticity.</p>
         <div class="paper-links">
                     <a class="primary" href="gaskell-2014-sleep-underpins-plasticity-language/">Abstract</a>
-          <a href="gaskell-2014-sleep-underpins-plasticity-language/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1177/0956797614535937">DOI ↗</a>
+          <a href="gaskell-2014-sleep-underpins-plasticity-language/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1177/0956797614535937"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -499,8 +501,8 @@
         <p class="paper-summary">Several accounts of speech perception propose that the areas involved in producing language are also involved in perceiving it.</p>
         <div class="paper-links">
                     <a class="primary" href="kriegerredwood-2013-selective-role-premotor-cortex/">Abstract</a>
-          <a href="kriegerredwood-2013-selective-role-premotor-cortex/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1162/jocn_a_00463">DOI ↗</a>
+          <a href="kriegerredwood-2013-selective-role-premotor-cortex/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1162/jocn_a_00463"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="published">
@@ -510,8 +512,8 @@
         <p class="paper-summary">In describing motion events verbs of manner provide information about the speed of agents or objects in those events.</p>
         <div class="paper-links">
                     <a class="primary" href="lindsay-2013-dash-dawdle-verb-associated/">Abstract</a>
-          <a href="lindsay-2013-dash-dawdle-verb-associated/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1371/journal.pone.0067187">DOI ↗</a>
+          <a href="lindsay-2013-dash-dawdle-verb-associated/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1371/journal.pone.0067187"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="published">
@@ -521,8 +523,8 @@
         <p class="paper-summary">Learning a new word involves integration with existing lexical knowledge. Previous work has shown that sleep-associated memory consolidation processes are important for the engagement of novel items in lexical competition.</p>
         <div class="paper-links">
                     <a class="primary" href="lindsay-2013-lexical-integration-novel-words/">Abstract</a>
-          <a href="lindsay-2013-lexical-integration-novel-words/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1037/a0029243">DOI ↗</a>
+          <a href="lindsay-2013-lexical-integration-novel-words/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1037/a0029243"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -537,8 +539,8 @@
         <p class="paper-summary">Two experiments addressed how novel verbs come to be represented in the auditory input lexicon, and how the inflected forms of such novel words are acquired and recognised.</p>
         <div class="paper-links">
                     <a class="primary" href="lindsay-2012-novel-words-past-tenses/">Abstract</a>
-          <a href="lindsay-2012-novel-words-past-tenses/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1016/j.jml.2011.07.005">DOI ↗</a>
+          <a href="lindsay-2012-novel-words-past-tenses/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1016/j.jml.2011.07.005"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       <article class="paper-card" data-status="published">
@@ -548,8 +550,8 @@
         <p class="paper-summary">The scientific study of word learning across the lifespan is concerned with how adult language users come to acquire words in their own language, and how these lexical representations develop over time.</p>
         <div class="paper-links">
                     <a class="primary" href="lindsay-2012-word-learning-lifespan/">Abstract</a>
-          <a href="lindsay-2012-word-learning-lifespan/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1007/978-1-4419-1428-6_1018">DOI ↗</a>
+          <a href="lindsay-2012-word-learning-lifespan/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1007/978-1-4419-1428-6_1018"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -564,8 +566,8 @@
         <p class="paper-summary">We review a body of behavioral and neuroimaging research relating to the acquisition and integration of novel words.</p>
         <div class="paper-links">
                     <a class="primary" href="lindsay-2010-complementary-systems-account-word/">Abstract</a>
-          <a href="lindsay-2010-complementary-systems-account-word/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1111/j.1467-9922.2010.00600.x">DOI ↗</a>
+          <a href="lindsay-2010-complementary-systems-account-word/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1111/j.1467-9922.2010.00600.x"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>
@@ -580,7 +582,7 @@
         <p class="paper-summary">Learning a new word involves integration with existing lexical knowledge. Previous work has shown that sleep-dependent memory consolidation processes are important for the engagement of novel items in lexical competition.</p>
         <div class="paper-links">
                     <a class="primary" href="lindsay-2009-spaced-learning-novel-words/">Abstract</a>
-          <a href="lindsay-2009-spaced-learning-novel-words/paper.pdf">PDF</a>
+          <a href="lindsay-2009-spaced-learning-novel-words/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
         </div>
       </article>
       </div>
@@ -595,8 +597,8 @@
         <p class="paper-summary">There is mounting evidence that language comprehension involves the activation of mental imagery of the content of utterances (; ; ; ; ; ; ).</p>
         <div class="paper-links">
                     <a class="primary" href="bergen-2007-spatial-linguistic-aspects-visual/">Abstract</a>
-          <a href="bergen-2007-spatial-linguistic-aspects-visual/paper.pdf">PDF</a>
-          <a href="https://doi.org/10.1080/03640210701530748">DOI ↗</a>
+          <a href="bergen-2007-spatial-linguistic-aspects-visual/paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>PDF</span></a>
+          <a href="https://doi.org/10.1080/03640210701530748"><svg class="link-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.7" stroke="currentColor" stroke-width="1.35"/><path d="M7.65 4.4v6.35M7.65 7.75a1.85 1.85 0 1 0 0 2.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.6" cy="5.35" r="0.8" fill="currentColor"/><path d="M10.6 7.2v3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>DOI ↗</span></a>
         </div>
       </article>
       </div>

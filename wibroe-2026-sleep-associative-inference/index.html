@@ -78,13 +78,16 @@
     .card { border: 1px solid var(--wp-border); border-radius: 8px; background: #ffffff; overflow: hidden; }
     .card-head { font-size: 0.76rem; font-weight: 700; color: var(--wp-ink); background: var(--wp-surface); padding: 0.55rem 0.95rem; border-bottom: 1px solid var(--wp-border); }
     .card-body { padding: 0.85rem 0.95rem; }
-    .btn-primary { display: block; width: 100%; text-align: center; background: var(--wp-btn); color: #ffffff; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 0.56rem 0.85rem; border-radius: 4px; margin-bottom: 0.65rem; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.42rem; width: 100%; text-align: center; background: var(--wp-btn); color: #ffffff; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 0.56rem 0.85rem; border-radius: 4px; margin-bottom: 0.65rem; }
     .btn-primary:hover { background: var(--wp-btn-hover); }
+    .btn-primary .link-ico { width: 14px; height: 14px; flex-shrink: 0; color: rgba(255, 255, 255, 0.88); }
     .link-list { list-style: none; padding: 0; margin: 0; }
-    .link-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; padding: 0.34rem 0; border-top: 1px solid #f1f5f9; font-size: 0.82rem; }
+    .link-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.38rem 0; border-top: 1px solid #f1f5f9; font-size: 0.82rem; }
     .link-list li:first-child { border-top: none; padding-top: 0.1rem; }
-    .link-list a { color: var(--wp-ink); text-decoration: none; font-weight: 500; }
+    .link-list a { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--wp-ink); text-decoration: none; font-weight: 500; }
     .link-list a:hover { color: var(--wp-teal); }
+    .link-list .link-ico { width: 14px; height: 14px; flex-shrink: 0; color: var(--wp-muted); transition: color 0.15s ease; }
+    .link-list a:hover .link-ico { color: var(--wp-teal); }
     .link-meta { font-family: var(--wp-mono); font-size: 0.72rem; color: var(--wp-muted); flex-shrink: 0; }
     .cite-box { font-size: 0.77rem; line-height: 1.5; color: var(--wp-body); background: var(--wp-surface); border: 1px solid var(--wp-border); border-radius: 6px; padding: 0.65rem 0.75rem; margin-bottom: 0.6rem; overflow-wrap: anywhere; word-break: break-word; }
     .cite-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
@@ -133,12 +136,12 @@
       <div class="card">
         <div class="card-head">Paper &amp; Links</div>
         <div class="card-body">
-          <a class="btn-primary" href="paper.pdf">Download PDF</a>
+          <a class="btn-primary" href="paper.pdf"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.2L12.75 5.3v8.95H4z"/><path d="M9.2 1.75V5.3h3.55"/><path d="M6.2 8.9h3.6M6.2 11.4h2.5"/></svg><span>Download PDF</span></a>
           <ul class="link-list">
-                        <li><a href="https://doi.org/10.31234/osf.io/836jh_v1">Preprint DOI</a><span class="link-meta">DOI ↗</span></li>
-            <li><a href="https://github.com/brain-body-cognition/sleep-associative-inference">Code &amp; data</a><span class="link-meta">GitHub ↗</span></li>
-            <li><a href="https://doi.org/10.5281/zenodo.25009472">Archived release</a><span class="link-meta">Zenodo ↗</span></li>
-            <li><a href="paper.bib">BibTeX</a><span class="link-meta">.bib</span></li>
+                        <li><a href="https://www.psyarxiv.org/preprint/836jh/v1"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2v11.6M6.1 13.8h3.8"/><path d="M3.2 4.1c0 3.7 1.85 5.5 4.8 5.5s4.8-1.8 4.8-5.5"/></svg><span>PsyArXiv preprint</span></a><span class="link-meta">PsyArXiv ↗</span></li>
+            <li><a href="https://github.com/brain-body-cognition/sleep-associative-inference"><svg class="link-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.4a6.6 6.6 0 0 0-2.09 12.86c.33.06.45-.14.45-.32v-1.14c-1.84.4-2.23-.89-2.23-.89-.3-.77-.74-.97-.74-.97-.6-.41.05-.4.05-.4.67.05 1.02.68 1.02.68.59 1.02 1.56.72 1.94.55.06-.43.23-.72.42-.89-1.47-.17-3.01-.73-3.01-3.27 0-.72.26-1.31.68-1.77-.07-.17-.3-.84.06-1.75 0 0 .56-.18 1.82.68a6.35 6.35 0 0 1 3.32 0c1.26-.86 1.82-.68 1.82-.68.36.91.13 1.58.06 1.75.43.46.68 1.05.68 1.77 0 2.55-1.55 3.1-3.02 3.26.24.21.45.61.45 1.24v1.83c0 .18.12.38.45.32A6.6 6.6 0 0 0 8 1.4z"/></svg><span>Code &amp; data</span></a><span class="link-meta">GitHub ↗</span></li>
+            <li><a href="https://doi.org/10.5281/zenodo.25009472"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="2.4"/><path d="M5.1 5.2h5.8L5.1 10.8h5.8"/></svg><span>Archived release</span></a><span class="link-meta">Zenodo ↗</span></li>
+            <li><a href="paper.bib"><svg class="link-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 2.8c-1.1 0-1.6.6-1.6 1.7v1.8c0 .9-.4 1.5-1.2 1.7.8.2 1.2.8 1.2 1.7v1.8c0 1.1.5 1.7 1.6 1.7"/><path d="M10.4 2.8c1.1 0 1.6.6 1.6 1.7v1.8c0 .9.4 1.5 1.2 1.7-.8.2-1.2.8-1.2 1.7v1.8c0 1.1-.5 1.7-1.6 1.7"/></svg><span>BibTeX</span></a><span class="link-meta">.bib</span></li>
           </ul>
         </div>
       </div>

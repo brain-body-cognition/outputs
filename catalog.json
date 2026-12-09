@@ -113,7 +113,7 @@
         "bibtex": "https://brain-body-cognition.github.io/papers/lindsay-2026-single-correlation-variance/paper.bib",
         "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2026-single-correlation-variance/paper.pdf",
         "doi": "https://doi.org/10.31234/r5spf",
-        "psyarxiv": "https://www.psyarxiv.org/preprint/r5spf",
+        "psyarxiv": "https://www.psyarxiv.org/preprint/r5spf/v1",
         "code": "https://github.com/shanelindsay/single-correlation-variance"
       }
     },
@@ -133,7 +133,7 @@
         "html": "https://brain-body-cognition.github.io/papers/lucas-2026-novel-words-mouse-tracking/",
         "bibtex": "https://brain-body-cognition.github.io/papers/lucas-2026-novel-words-mouse-tracking/paper.bib",
         "pdf": "https://brain-body-cognition.github.io/papers/lucas-2026-novel-words-mouse-tracking/paper.pdf",
-        "psyarxiv": "https://osf.io/preprints/psyarxiv/t5cuh_v1/",
+        "psyarxiv": "https://www.psyarxiv.org/preprint/t5cuh/v1",
         "osf": "https://osf.io/dbyz9/"
       }
     },
@@ -153,7 +153,7 @@
         "html": "https://brain-body-cognition.github.io/papers/roberts-2026-respiratory-phase-attention/",
         "bibtex": "https://brain-body-cognition.github.io/papers/roberts-2026-respiratory-phase-attention/paper.bib",
         "pdf": "https://brain-body-cognition.github.io/papers/roberts-2026-respiratory-phase-attention/paper.pdf",
-        "psyarxiv": "https://osf.io/n5ha3"
+        "psyarxiv": "https://www.psyarxiv.org/preprint/n5ha3/v2"
       }
     },
     {
@@ -172,7 +172,8 @@
         "html": "https://brain-body-cognition.github.io/papers/terry-2026-fault-in-our-stars/",
         "bibtex": "https://brain-body-cognition.github.io/papers/terry-2026-fault-in-our-stars/paper.bib",
         "pdf": "https://brain-body-cognition.github.io/papers/terry-2026-fault-in-our-stars/paper.pdf",
-        "doi": "https://doi.org/10.31234/osf.io/gzucd_v2"
+        "doi": "https://doi.org/10.31234/osf.io/gzucd_v2",
+        "psyarxiv": "https://www.psyarxiv.org/preprint/gzucd/v2"
       }
     },
     {
@@ -192,7 +193,7 @@
         "bibtex": "https://brain-body-cognition.github.io/papers/wibroe-2026-sleep-associative-inference/paper.bib",
         "pdf": "https://brain-body-cognition.github.io/papers/wibroe-2026-sleep-associative-inference/paper.pdf",
         "doi": "https://doi.org/10.31234/osf.io/836jh_v1",
-        "psyarxiv": "https://osf.io/preprints/psyarxiv/836jh_v1/",
+        "psyarxiv": "https://www.psyarxiv.org/preprint/836jh/v1",
         "code": "https://github.com/brain-body-cognition/sleep-associative-inference",
         "zenodo": "https://doi.org/10.5281/zenodo.25009472"
       }
