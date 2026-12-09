@@ -242,6 +242,7 @@ def render_paper_page(e: dict) -> str:
     has_pdf = (ROOT / e["slug"] / "paper.pdf").exists()
     is_pub = e["status"] == "published"
     badge_text = "Published" if is_pub else "Preprint"
+    badge_cls = "eyebrow-status status-published" if is_pub else "eyebrow-status status-preprint"
     venue_label = e.get("journal") or strip_md(e["venue_md"]).split(",")[0].strip()
     if not venue_label or venue_label.lower().startswith("manuscript"):
         venue_label = "Preprint"
@@ -359,6 +360,8 @@ def render_paper_page(e: dict) -> str:
     .page-grid {{ max-width: 1120px; margin: 0 auto; padding: 2.2rem 1.5rem 4rem; display: grid; grid-template-columns: minmax(0, 740px) minmax(0, 300px); gap: 3rem; align-items: start; }}
     .eyebrow {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem; font-size: 0.82rem; color: var(--wp-muted); margin-bottom: 0.6rem; }}
     .eyebrow-status {{ font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--wp-navy); }}
+    .eyebrow-status.status-published {{ color: var(--wp-teal); }}
+    .eyebrow-status.status-preprint {{ color: #1e40af; }}
     .eyebrow-sep {{ color: #94a3b8; }}
     h1 {{ font-family: var(--wp-serif); font-size: 1.95rem; line-height: 1.22; font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); margin: 0 0 0.75rem 0; }}
     .authors {{ font-size: 0.96rem; font-weight: 600; color: var(--wp-ink); margin: 0 0 0.25rem 0; }}
@@ -413,7 +416,7 @@ def render_paper_page(e: dict) -> str:
   <div class="page-grid">
     <main>
       <div class="eyebrow">
-        <span class="eyebrow-status">{badge_text}</span>
+        <span class="{badge_cls}">{badge_text}</span>
         <span class="eyebrow-sep" aria-hidden="true">&middot;</span>
         <span>{html.escape(eyebrow_venue)}</span>
       </div>
@@ -634,7 +637,7 @@ def main():
                     links.append(f'<a href="{html.escape(it["code_url"])}">Code ↗</a>')
 
             cards.append(f"""      <article class="paper-card" data-status="{it["status"]}">
-        <div class="paper-meta"><span>{html.escape(it["meta_line"])}</span><span class="status-label">{it["status_label"]}</span></div>
+        <div class="paper-meta"><span>{html.escape(it["meta_line"])}</span><span class="status-label status-{it["status"]}">{it["status_label"]}</span></div>
         <h3 class="paper-title"><a href="{it["slug"]}/">{html.escape(it["title"])}</a></h3>
         <p class="paper-authors">{html.escape(it["authors_display"])}</p>
         <p class="paper-summary">{it["summary_html"]}</p>
@@ -711,6 +714,9 @@ def main():
     .paper-card[hidden] {{ display: none; }}
     .paper-meta {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.8rem; color: var(--wp-muted); font-weight: 500; margin-bottom: 0.4rem; }}
     .status-label {{ font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--wp-muted); }}
+    .status-label.status-published {{ color: var(--wp-teal); }}
+    .status-label.status-preprint {{ color: #1e40af; }}
+    .status-label.status-working-paper {{ color: #b45309; }}
     .paper-title {{ font-family: var(--wp-serif); font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); font-size: 1.22rem; line-height: 1.3; margin: 0 0 0.3rem 0; }}
     .paper-title a {{ color: var(--wp-ink); text-decoration: none; }}
     .paper-title a:hover {{ color: var(--wp-teal); }}
