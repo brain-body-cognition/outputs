@@ -358,10 +358,10 @@ def render_paper_page(e: dict) -> str:
     .wp-topbar-links a {{ color: rgba(255, 255, 255, 0.78); text-decoration: none; font-weight: 500; }}
     .wp-topbar-links a:hover {{ color: #ffffff; }}
     .page-grid {{ max-width: 1120px; margin: 0 auto; padding: 2.2rem 1.5rem 4rem; display: grid; grid-template-columns: minmax(0, 740px) minmax(0, 300px); gap: 3rem; align-items: start; }}
-    .eyebrow {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem; font-size: 0.82rem; color: var(--wp-muted); margin-bottom: 0.6rem; }}
-    .eyebrow-status {{ font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--wp-navy); }}
-    .eyebrow-status.status-published {{ color: var(--wp-teal); }}
-    .eyebrow-status.status-preprint {{ color: #1e40af; }}
+    .eyebrow {{ display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; font-size: 0.83rem; color: var(--wp-muted); margin-bottom: 0.65rem; }}
+    .eyebrow-status {{ display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; line-height: 1.25; padding: 0.22rem 0.52rem; border-radius: 2px; background: var(--wp-navy); color: #ffffff; }}
+    .eyebrow-status.status-published {{ background: var(--wp-teal); }}
+    .eyebrow-status.status-preprint {{ background: #1e40af; }}
     h1 {{ font-family: var(--wp-serif); font-size: 1.95rem; line-height: 1.22; font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); margin: 0 0 0.75rem 0; }}
     .authors {{ font-size: 0.96rem; font-weight: 600; color: var(--wp-ink); margin: 0 0 0.25rem 0; }}
     .venue {{ font-size: 0.9rem; color: var(--wp-muted); margin: 0 0 1.6rem 0; }}
@@ -711,10 +711,10 @@ def main():
     .paper-card {{ border: 1px solid var(--wp-border); border-radius: 8px; padding: 1.25rem 1.45rem; background: #ffffff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }}
     .paper-card[hidden] {{ display: none; }}
     .paper-meta {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.8rem; color: var(--wp-muted); font-weight: 500; margin-bottom: 0.4rem; }}
-    .status-label {{ font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--wp-muted); }}
-    .status-label.status-published {{ color: var(--wp-teal); }}
-    .status-label.status-preprint {{ color: #1e40af; }}
-    .status-label.status-working-paper {{ color: #b45309; }}
+    .status-label {{ display: inline-block; font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; line-height: 1.25; padding: 0.2rem 0.5rem; border-radius: 2px; background: var(--wp-navy); color: #ffffff; }}
+    .status-label.status-published {{ background: var(--wp-teal); }}
+    .status-label.status-preprint {{ background: #1e40af; }}
+    .status-label.status-working-paper {{ background: #b45309; }}
     .paper-title {{ font-family: var(--wp-serif); font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); font-size: 1.22rem; line-height: 1.3; margin: 0 0 0.3rem 0; }}
     .paper-title a {{ color: var(--wp-ink); text-decoration: none; }}
     .paper-title a:hover {{ color: var(--wp-teal); }}
