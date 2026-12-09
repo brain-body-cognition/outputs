@@ -131,6 +131,10 @@ PREPRINT_DOIS = {
     "lindsay-2026-sleep-associative-inference": "10.31234/osf.io/836jh_v1",
 }
 
+ZENODO_URLS = {
+    "lindsay-2026-sleep-associative-inference": "https://doi.org/10.5281/zenodo.25009472",
+}
+
 def md_italics_to_html(text: str) -> str:
     esc = html.escape(text)
     return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", esc)
@@ -304,6 +308,8 @@ def render_paper_page(e: dict) -> str:
         rail_links.append(f'<li><a href="{html.escape(e["paper_url"])}">Proceedings page</a><span class="link-meta">Web ↗</span></li>')
     if e.get("code_url"):
         rail_links.append(f'<li><a href="{html.escape(e["code_url"])}">Code &amp; data</a><span class="link-meta">GitHub ↗</span></li>')
+    if e.get("zenodo_url"):
+        rail_links.append(f'<li><a href="{html.escape(e["zenodo_url"])}">Archived release</a><span class="link-meta">Zenodo ↗</span></li>')
     rail_links.append('<li><a href="paper.bib">BibTeX</a><span class="link-meta">.bib</span></li>')
 
     primary_btn = (
@@ -491,6 +497,8 @@ def main():
             e["abstract_source"] = "pdf_or_preprint"
         if e["slug"] in PREPRINT_DOIS and not e.get("doi"):
             e["doi"] = PREPRINT_DOIS[e["slug"]]
+        if e["slug"] in ZENODO_URLS and not e.get("zenodo_url"):
+            e["zenodo_url"] = ZENODO_URLS[e["slug"]]
         assert e["abstract"] and len(e["abstract"]) > 80, f"Missing abstract for {e['slug']}"
 
     # Save clean data registry
@@ -568,6 +576,8 @@ def main():
             urls["osf"] = e["osf"]
         if e.get("code_url"):
             urls["code"] = e["code_url"]
+        if e.get("zenodo_url"):
+            urls["zenodo"] = e["zenodo_url"]
         if e.get("paper_url"):
             urls["proceedings"] = e["paper_url"]
 
@@ -592,6 +602,7 @@ def main():
             "psyarxiv": e.get("psyarxiv"),
             "osf": e.get("osf"),
             "code_url": e.get("code_url"),
+            "zenodo_url": e.get("zenodo_url"),
             "paper_url": e.get("paper_url"),
         })
 
@@ -618,7 +629,7 @@ def main():
             if it["edition"] == "full-web":
                 links.append(f'<a class="primary" href="{it["slug"]}/">Read</a>')
                 links.append(f'<a href="{it["slug"]}/paper.pdf">PDF</a>')
-                links.append('<a href="https://brain-body-cognition.github.io/phrenic/">Phrenic Web Simulator ↗</a>')
+                links.append('<a href="https://brain-body-cognition.github.io/phrenic/">phrenic web ↗</a>')
                 links.append('<a href="https://github.com/brain-body-cognition/phrenic">Code ↗</a>')
             else:
                 links.append(f'<a class="primary" href="{it["slug"]}/">Abstract</a>')
@@ -634,6 +645,8 @@ def main():
                     links.append(f'<a href="{html.escape(it["osf"])}">OSF ↗</a>')
                 if it.get("code_url"):
                     links.append(f'<a href="{html.escape(it["code_url"])}">Code ↗</a>')
+                if it.get("zenodo_url"):
+                    links.append(f'<a href="{html.escape(it["zenodo_url"])}">Zenodo ↗</a>')
 
             cards.append(f"""      <article class="paper-card" data-status="{it["status"]}">
         <div class="paper-meta"><span>{html.escape(it["meta_line"])}</span><span class="status-label status-{it["status"]}">{it["status_label"]}</span></div>

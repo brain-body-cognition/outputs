@@ -140,7 +140,8 @@
         "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2026-sleep-associative-inference/paper.pdf",
         "doi": "https://doi.org/10.31234/osf.io/836jh_v1",
         "psyarxiv": "https://osf.io/preprints/psyarxiv/836jh_v1/",
-        "code": "https://github.com/brain-body-cognition/sleep-associative-inference"
+        "code": "https://github.com/brain-body-cognition/sleep-associative-inference",
+        "zenodo": "https://doi.org/10.5281/zenodo.25009472"
       }
     },
     {
