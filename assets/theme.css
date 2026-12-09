@@ -199,3 +199,66 @@ html[data-theme="dark"] main img:not([src$=".svg"]):not([src*="bbc-logo"]) {
   border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
+
+/* Quarto working-paper right-rail cards (.wp-card, .wp-card-head, .wp-cite-btn, .wp-version-row) */
+html[data-theme="dark"] .wp-card {
+  background: #132236 !important;
+  border-color: rgba(216, 221, 228, 0.16) !important;
+  color: #dde6f0 !important;
+}
+html[data-theme="dark"] .wp-card-head,
+html[data-theme="dark"] .wp-card-title {
+  background: #101d2f !important;
+  color: #f4f7fb !important;
+  border-bottom-color: rgba(216, 221, 228, 0.16) !important;
+}
+html[data-theme="dark"] .wp-card-body {
+  background: #132236 !important;
+  color: #dde6f0 !important;
+}
+html[data-theme="dark"] .wp-link-row,
+html[data-theme="dark"] .wp-list li {
+  border-bottom-color: rgba(216, 221, 228, 0.1) !important;
+}
+html[data-theme="dark"] .wp-link-row a,
+html[data-theme="dark"] .wp-card a:not(.wp-btn-pdf):not(.wp-btn-primary) {
+  color: #2ee0cc !important;
+}
+html[data-theme="dark"] .wp-link-row a:hover,
+html[data-theme="dark"] .wp-card a:not(.wp-btn-pdf):not(.wp-btn-primary):hover {
+  color: #7ef5e7 !important;
+}
+html[data-theme="dark"] .wp-btn-pdf {
+  background: #1e3c5c !important;
+  border-color: #2c527a !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .wp-btn-pdf:hover {
+  background: #284f78 !important;
+}
+html[data-theme="dark"] .wp-version-box,
+html[data-theme="dark"] .wp-version-row {
+  background: #0d1826 !important;
+  border-color: rgba(216, 221, 228, 0.16) !important;
+  border-left-color: #2ee0cc !important;
+  color: #f4f7fb !important;
+}
+html[data-theme="dark"] .wp-cite-btn,
+html[data-theme="dark"] .wp-cite-actions button,
+html[data-theme="dark"] .wp-cite-actions a {
+  background: #0d1826 !important;
+  border-color: rgba(216, 221, 228, 0.22) !important;
+  color: #dde6f0 !important;
+}
+html[data-theme="dark"] .wp-cite-btn:hover,
+html[data-theme="dark"] .wp-cite-actions button:hover,
+html[data-theme="dark"] .wp-cite-actions a:hover {
+  border-color: #2ee0cc !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .wp-licence,
+html[data-theme="dark"] .wp-link-meta,
+html[data-theme="dark"] .wp-version-date,
+html[data-theme="dark"] .wp-cite-label {
+  color: #9fb0c3 !important;
+}
