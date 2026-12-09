@@ -1,0 +1,886 @@
+#!/usr/bin/env python3
+"""Generate abstract-and-PDF archive pages and rebuild the Papers index, catalog.json, and llms.txt."""
+
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path("/Users/sl/projects/papers")
+RAW_JSON = Path("/tmp/paper_port_prototype/backlist_raw.json")
+DATA_JSON = ROOT / "data" / "backlist_papers.json"
+SITE_URL = "https://brain-body-cognition.github.io/papers/"
+
+# Verified verbatim abstracts extracted from the 9 PDFs / OSF / stage2_manuscript.qmd
+EXTRACTED_ABSTRACTS = {
+    "lindsay-2018-novel-word-visual-perception": (
+        "Previous studies investigating effects of language comprehension on spatial processing have used existing words with "
+        "pre-existing spatial associations. Here participants learnt novel words and novel objects with spatial associations. "
+        "Following training, participants had to judge whether a visual object matched a word. Objects could match in identity "
+        "or in spatial location. In Experiment 1, participants learnt just novel words and objects; Experiment 2 compared "
+        "performance with existing objects with pre-existing spatial associations. We found mismatching (but task irrelevant) "
+        "spatial information interfered with judgements of object identity, but only for novel words. In Experiment 3, we "
+        "altered correspondence between visual targets and semantics using a target discrimination task, where the target had "
+        "no relationship to the verbal cue. We found the opposite results to the previous two studies, as responses to spatially "
+        "matching targets were slower than spatially mismatching targets. We discuss implications for embodied and non-embodied "
+        "accounts of these findings."
+    ),
+    "lindsay-2012-novel-words-past-tenses": (
+        "Two experiments addressed how novel verbs come to be represented in the auditory input lexicon, and how the inflected "
+        "forms of such novel words are acquired and recognised. Participants were introduced to new spoken forms as uninflected "
+        "verbs. These varied in whether they contained a final /d/ (e.g., confald or confal). Either immediately after training "
+        "or a week later they performed phonetic categorisation on variants of these forms that ended with an ambiguous phoneme "
+        "on a /d/-/t/ continuum. Lexical influences in categorisation would be demonstrated by a /d/ response bias, consistent "
+        "with either the learnt uninflected form (e.g., confald) or a regular past tense inflection of the learnt form (e.g., "
+        "confalled). In Experiment 1, lexical effects on categorisation were present for both word types, immediately and a week "
+        "after exposure. Experiment 2 replicated and extended these findings using degraded stimuli. While lexical effects on "
+        "response choice were present straight away, lexical facilitation of response speed was stronger after a week. These "
+        "findings provide evidence for an account of verb learning in which rapidly stored word form information can have "
+        "immediate lexical properties in some respects, such as allowing generalisation of existing knowledge of verb morphology "
+        "to new words. However, consolidation over time enhances these representations, enabling swift lexical influences on "
+        "phoneme perception. Implications for theories of the representation of inflectional forms and the time course of "
+        "lexical processing of novel words are discussed."
+    ),
+    "lindsay-2012-word-learning-lifespan": (
+        "The scientific study of word learning across the lifespan is concerned with how adult language users come to acquire "
+        "words in their own language, and how these lexical representations develop over time. This can be distinguished from "
+        "the study of vocabulary acquisition in children and in second language learning, though these fields share common goals "
+        "in seeking to understand the processes involved in the acquisition of novel word forms, meanings, and the linking of "
+        "forms to meaning."
+    ),
+    "lindsay-2009-spaced-learning-novel-words": (
+        "Learning a new word involves integration with existing lexical knowledge. Previous work has shown that sleep-dependent "
+        "memory consolidation processes are important for the engagement of novel items in lexical competition. We used spaced "
+        "learning and testing to investigate memory for novel words and their lexicalization across the course of a single day, "
+        "compared with a day later. We expected that the benefits of spaced learning would enhance knowledge of the novel words, "
+        "and may provide the interleaving of new and old information that allows lexicalization to occur. The degree to which a "
+        "new word engaged in lexical competition with phonological neighbors was employed as a marker for lexicalization. We "
+        "found evidence for enhancements in memory performance following a time period including sleep, but we also found "
+        "lexical competition effects emerging within a single day. This suggests that while sleep-dependent memory consolidation "
+        "may be sufficient for lexicalization, it is not a necessary pre-condition."
+    ),
+    "lucas-2026-novel-words-mouse-tracking": (
+        "This study investigated lexical competition effects in novel word learning using mouse tracking methodology. We "
+        "conducted two experiments examining how and when novel word representations become lexicalised, focusing on their "
+        "ability to engage in competition with existing lexical entries. In Experiment 1, we used mouse tracking to conceptually "
+        "replicate Weighall et al.'s (2017) eye tracking study, examining lexical competition between newly learnt word-referent "
+        "pairs and familiar words both immediately after learning and following overnight consolidation. Mixed-effects analyses "
+        "demonstrated immediate lexical competition effects for novel words. Competition did not differ significantly between "
+        "words learnt on the previous day and those learnt on the day of testing. Experiment 2 demonstrated that displaying the "
+        "referent associated with a newly learnt phonological competitor increased immediate lexical competition, even when "
+        "targets in both conditions had trained phonological neighbours. The temporal dynamics of mouse trajectories revealed "
+        "that familiar words produced earlier and larger peak competition effects compared to newly learnt words. These findings "
+        "support models of word learning that allow for rapid lexical integration, while acknowledging that newly formed lexical "
+        "representations may not immediately exhibit the same processing characteristics as well-established words."
+    ),
+    "roberts-2026-respiratory-phase-attention": (
+        "Recent studies suggest that respiration may influence visuospatial processing. In two experiments, Belli and Fischer "
+        "(2024) reported faster detection of targets on the right at inhalation peaks and targets on the left at exhalation "
+        "troughs. We sought to replicate those findings and to test whether the influence of breathing phase on spatial "
+        "responding would also extend to the vertical dimension. Experiment 1 used a visual probe detection task and Experiment "
+        "2 used an exogenous Posner cueing task. Targets appeared at horizontal and vertical locations, with trials manually "
+        "triggered at visually identified inhalation peaks and exhalation troughs. Across both experiments, the predicted spatial "
+        "pattern did not emerge on either axis. Experiment 1 yielded no reliable phase effect, whereas Experiment 2 showed "
+        "shorter reaction times in the inhalation condition than in the exhalation condition across target locations, consistent "
+        "with a general change in response speed associated with inhalation."
+    ),
+    "terry-2026-fault-in-our-stars": (
+        "Statistics anxiety is widely recognised as a barrier to student learning, and the Statistics Anxiety Rating Scale "
+        "(STARS) is its most widely used self-report measure. However, it remains unclear whether the STARS captures a construct "
+        "distinct from mathematics anxiety or reflects a jangle fallacy. Using a large international sample of undergraduate "
+        "students (N = 6,885) from 83 universities across 33 countries, we examined the empirical distinctiveness of the STARS "
+        "relative to the Revised Mathematics Anxiety Rating Scale (R-MARS). Across four criteria, the evidence indicated "
+        "substantial overlap. First, correlations between the STARS and R-MARS were consistently strong. Second, exploratory "
+        "and confirmatory factor analyses showed that items clustered primarily by type of educational experience (e.g., tests, "
+        "help-seeking, interpretation) rather than by domain, with limited and unstable domain-specific factors. Third, both "
+        "scales demonstrated statistically equivalent associations with 11 theoretically related anxiety and education variables. "
+        "Fourth, the R-MARS explained negligible incremental variance beyond the STARS across these outcomes. Together, the "
+        "findings suggest that the STARS and R-MARS largely measure the same underlying construct. Their continued separate use "
+        "risks redundancy, conceptual fragmentation, and statistical artefacts, underscoring the need for clearer construct "
+        "definition and more precise measurement tools."
+    ),
+    "lindsay-2026-sleep-associative-inference": (
+        "Sleep can help preserve learned associations, but evidence that it also helps people draw new inferences from them is "
+        "mixed. We tested both outcomes in the same task, comparing performance after a 12-hour overnight interval with "
+        "performance after a daytime interval of the same length. In an online experiment, participants learned overlapping "
+        "object pairs (A-B and B-C) and were tested on them immediately and again after the delay. Only at the delayed test were "
+        "they asked to infer the relationship between objects linked through the shared item (A-C). We analysed accuracy and "
+        "response times using Bayesian multilevel models. Memory for the learned pairs declined in both groups, and inference "
+        "accuracy remained close to chance. Inferences were more likely to be correct when participants also recognised both of "
+        "the pairs needed to make them. Overall, the results gave no clear evidence of an overnight benefit for memory or "
+        "inference and were consistent with participants retrieving and combining the learned pairs at test."
+    ),
+    "richards-2026-oral-nasal-visual-search": (
+        "Neural activity can be entrained by nasal respiration, which has motivated claims that breathing route can influence "
+        "attention. Yoshimura et al. (2019) reported slower performance during enforced oral compared with nasal breathing in a "
+        "difficult orientation-based visual search task, with a pattern consistent with an intercept shift rather than reduced "
+        "search efficiency. We conducted a pre-registered replication and extension of their Experiment 2 using a "
+        "within-participant design (N = 71 analysed after pre-registered exclusions). Participants completed an orientation "
+        "visual search task under enforced oral and nasal breathing across a wider range of target-distractor similarity (2° to "
+        "6°). We analysed reaction times alongside set-size slopes and intercepts, and examined accuracy to assess speed-accuracy "
+        "trade-offs. The task produced robust and theoretically expected effects of target presence, set size, and similarity, "
+        "confirming sensitivity to difficulty. In contrast, breathing route did not influence overall reaction time, search "
+        "slopes, intercepts, or error rates. Bayesian model comparisons favoured models that excluded breathing-route effects. "
+        "Under these conditions, enforced oral versus nasal breathing does not appear to measurably modulate visual search "
+        "performance in healthy adults."
+    ),
+}
+
+PREPRINT_DOIS = {
+    "terry-2026-fault-in-our-stars": "10.31234/osf.io/gzucd_v2",
+    "lindsay-2026-sleep-associative-inference": "10.31234/osf.io/836jh_v1",
+}
+
+def md_italics_to_html(text: str) -> str:
+    esc = html.escape(text)
+    return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", esc)
+
+def strip_md(text: str) -> str:
+    return text.replace("*", "")
+
+def format_authors_display(e: dict) -> str:
+    cr = e.get("cr_authors") or []
+    if cr:
+        if len(cr) > 6:
+            return ", ".join(cr[:5]) + ", et al."
+        return ", ".join(cr)
+    return e["authors_apa"]
+
+def short_summary(abstract: str, max_chars: int = 245) -> str:
+    sents = re.split(r"(?<=[.!?])\s+", abstract.strip())
+    out = sents[0] if sents else abstract.strip()
+    if len(out) < 115 and len(sents) > 1:
+        cand = out + " " + sents[1]
+        if len(cand) <= max_chars + 45:
+            out = cand
+    if len(out) > max_chars + 45:
+        out = out[:max_chars].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+    return out
+
+def make_bib_key(slug: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", slug).strip("_")
+
+def make_bibtex(e: dict) -> str:
+    key = make_bib_key(e["slug"])
+    authors = e.get("cr_authors") or [a.strip() for a in re.split(r",\s*&\s*|\s*&\s*", e["authors_apa"]) if a.strip()]
+    author_bib = " and ".join(authors) if e.get("cr_authors") else e["authors_apa"]
+    venue_plain = e.get("journal") or strip_md(e["venue_md"]).split(",")[0].strip()
+    if e["status"] == "preprint":
+        lines = [
+            f"@misc{{{key},",
+            f"  author = {{{author_bib}}},",
+            f"  title = {{{e['title']}}},",
+            f"  year = {{{e['year']}}},",
+            f"  howpublished = {{Preprint / manuscript under review}},",
+        ]
+        if e.get("doi"):
+            lines.append(f"  doi = {{{e['doi']}}},")
+        elif e.get("psyarxiv") or e.get("osf"):
+            lines.append(f"  url = {{{e.get('psyarxiv') or e.get('osf')}}},")
+        lines.append("}")
+        return "\n".join(lines) + "\n"
+    is_inproc = "Proceedings" in venue_plain or "In " in e["venue_md"]
+    entry_type = "inproceedings" if "Proceedings" in venue_plain else ("incollection" if e["venue_md"].startswith("In ") else "article")
+    lines = [
+        f"@{entry_type}{{{key},",
+        f"  author = {{{author_bib}}},",
+        f"  title = {{{e['title']}}},",
+        f"  year = {{{e['year']}}},",
+    ]
+    if entry_type == "article":
+        lines.append(f"  journal = {{{venue_plain}}},")
+    else:
+        lines.append(f"  booktitle = {{{venue_plain}}},")
+    if e.get("volume"):
+        lines.append(f"  volume = {{{e['volume']}}},")
+    if e.get("issue"):
+        lines.append(f"  number = {{{e['issue']}}},")
+    if e.get("pages"):
+        lines.append(f"  pages = {{{e['pages']}}},")
+    if e.get("doi"):
+        lines.append(f"  doi = {{{e['doi']}}},")
+    elif e.get("paper_url"):
+        lines.append(f"  url = {{{e['paper_url']}}},")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+def make_apa_plain(e: dict) -> str:
+    base = strip_md(e["cite_md"]).rstrip(".")
+    if e.get("doi"):
+        return f"{base}. https://doi.org/{e['doi']}"
+    if e.get("psyarxiv"):
+        return f"{base}. {e['psyarxiv']}"
+    if e.get("osf"):
+        return f"{base}. {e['osf']}"
+    if e.get("paper_url"):
+        return f"{base}. {e['paper_url']}"
+    return base + "."
+
+def make_ris(e: dict) -> str:
+    ty = "JOUR" if e["status"] == "published" else "UNPB"
+    lines = [f"TY  - {ty}"]
+    authors = e.get("cr_authors") or [e["authors_apa"]]
+    for a in authors[:25]:
+        lines.append(f"AU  - {a}")
+    lines.append(f"TI  - {e['title']}")
+    venue = e.get("journal") or strip_md(e["venue_md"]).split(",")[0].strip()
+    if venue:
+        lines.append(f"JO  - {venue}")
+    lines.append(f"PY  - {e['year']}")
+    if e.get("volume"):
+        lines.append(f"VL  - {e['volume']}")
+    if e.get("issue"):
+        lines.append(f"IS  - {e['issue']}")
+    if e.get("pages"):
+        lines.append(f"SP  - {e['pages']}")
+    if e.get("doi"):
+        lines.append(f"DO  - {e['doi']}")
+    lines.append("ER  - ")
+    return "\n".join(lines) + "\n"
+
+def render_paper_page(e: dict) -> str:
+    has_pdf = (ROOT / e["slug"] / "paper.pdf").exists()
+    is_pub = e["status"] == "published"
+    badge_text = "Published" if is_pub else "Preprint"
+    badge_cls = "badge badge-published" if is_pub else "badge badge-preprint"
+    venue_label = e.get("journal") or strip_md(e["venue_md"]).split(",")[0].strip()
+    if not venue_label or venue_label.lower().startswith("manuscript"):
+        venue_label = "Preprint"
+    eyebrow_venue = f"{venue_label}, {e['year']}" if is_pub else f"Preprint, {e['year']}"
+    authors_disp = format_authors_display(e)
+    apa_plain = make_apa_plain(e)
+    apa_html = md_italics_to_html(e["cite_md"]).rstrip(".") + (
+        f'. https://doi.org/{html.escape(e["doi"])}' if e.get("doi") else (
+            f'. {html.escape(e["psyarxiv"])}' if e.get("psyarxiv") else (
+                f'. {html.escape(e["osf"])}' if e.get("osf") else (
+                    f'. {html.escape(e["paper_url"])}' if e.get("paper_url") else "."
+                )
+            )
+        )
+    )
+    bibtex = make_bibtex(e)
+    ris = make_ris(e)
+
+    # Scholar meta tags
+    meta_lines = [
+        f'  <meta name="citation_title" content="{html.escape(e["title"])}">',
+    ]
+    for a in (e.get("cr_authors") or [e["authors_apa"]])[:30]:
+        meta_lines.append(f'  <meta name="citation_author" content="{html.escape(a)}">')
+    meta_lines.append(f'  <meta name="citation_publication_date" content="{e["year"]}">')
+    if is_pub and e.get("journal"):
+        meta_lines.append(f'  <meta name="citation_journal_title" content="{html.escape(e["journal"])}">')
+    if e.get("volume"):
+        meta_lines.append(f'  <meta name="citation_volume" content="{html.escape(e["volume"])}">')
+    if e.get("issue"):
+        meta_lines.append(f'  <meta name="citation_issue" content="{html.escape(e["issue"])}">')
+    if e.get("doi"):
+        meta_lines.append(f'  <meta name="citation_doi" content="{html.escape(e["doi"])}">')
+    if has_pdf:
+        meta_lines.append(f'  <meta name="citation_pdf_url" content="{SITE_URL}{e["slug"]}/paper.pdf">')
+
+    # JSON-LD
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "headline": e["title"],
+        "datePublished": str(e["year"]),
+        "author": [{"@type": "Person", "name": a} for a in (e.get("cr_authors") or [e["authors_apa"]])[:25]],
+        "url": f"{SITE_URL}{e['slug']}/",
+    }
+    if e.get("doi"):
+        ld["sameAs"] = f"https://doi.org/{e['doi']}"
+
+    # Links in right rail
+    rail_links = []
+    if e.get("doi"):
+        lbl = "Publisher version" if is_pub else "Preprint DOI"
+        rail_links.append(f'<li><a href="https://doi.org/{html.escape(e["doi"])}">{lbl}</a><span class="link-meta">DOI ↗</span></li>')
+    if e.get("psyarxiv") and (not e.get("doi") or "osf.io" not in e["doi"]):
+        rail_links.append(f'<li><a href="{html.escape(e["psyarxiv"])}">PsyArXiv preprint</a><span class="link-meta">OSF ↗</span></li>')
+    if e.get("osf"):
+        rail_links.append(f'<li><a href="{html.escape(e["osf"])}">OSF materials</a><span class="link-meta">OSF ↗</span></li>')
+    if e.get("paper_url"):
+        rail_links.append(f'<li><a href="{html.escape(e["paper_url"])}">Proceedings page</a><span class="link-meta">Web ↗</span></li>')
+    if e.get("code_url"):
+        rail_links.append(f'<li><a href="{html.escape(e["code_url"])}">Code &amp; data</a><span class="link-meta">GitHub ↗</span></li>')
+    rail_links.append('<li><a href="paper.bib">BibTeX</a><span class="link-meta">.bib</span></li>')
+
+    primary_btn = (
+        '<a class="btn-primary" href="paper.pdf">Download PDF</a>'
+        if has_pdf else (
+            f'<a class="btn-primary" href="{html.escape(e.get("psyarxiv") or e.get("osf") or "#")}">Open Preprint ↗</a>'
+        )
+    )
+
+    note_parts = []
+    if has_pdf:
+        note_parts.append('Read the full text via the <a href="paper.pdf">archived PDF</a>')
+    if e.get("doi"):
+        if note_parts:
+            note_parts.append(f'or the <a href="https://doi.org/{html.escape(e["doi"])}">official record (DOI)</a>')
+        else:
+            note_parts.append(f'Read via the <a href="https://doi.org/{html.escape(e["doi"])}">official record (DOI)</a>')
+    elif e.get("osf"):
+        note_parts.append(f'View materials and manuscript on <a href="{html.escape(e["osf"])}">OSF</a>')
+    note_sentence = "This entry is archived as an abstract and PDF edition. " + (" ".join(note_parts) + "." if note_parts else "")
+
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{html.escape(e["title"])} | Brain, Body &amp; Cognition Papers</title>
+  <meta name="description" content="{html.escape(short_summary(e["abstract"], 180))}">
+{chr(10).join(meta_lines)}
+  <link rel="icon" type="image/png" href="../assets/bbc-logo.png">
+  <link rel="alternate" type="application/x-bibtex" href="paper.bib" title="BibTeX citation">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <script type="application/ld+json">
+{json.dumps(ld, indent=2, ensure_ascii=False)}
+  </script>
+  <style>
+    :root {{
+      --wp-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --wp-serif: "Newsreader", Georgia, serif;
+      --wp-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --wp-navy: #0b1e33;
+      --wp-navy-hover: #163253;
+      --wp-teal: #007a70;
+      --wp-ink: #0b1e33;
+      --wp-body: #1f2937;
+      --wp-muted: #586577;
+      --wp-border: #d8dde4;
+      --wp-surface: #f2f5f8;
+    }}
+    * {{ box-sizing: border-box; }}
+    html, body {{ max-width: 100%; overflow-x: hidden; }}
+    body {{ margin: 0; font-family: var(--wp-sans); font-size: 16px; line-height: 1.7; color: var(--wp-body); background: #ffffff; -webkit-font-smoothing: antialiased; }}
+    .wp-topbar {{ width: 100%; background: var(--wp-navy); border-bottom: 2px solid #01cfba; }}
+    .wp-topbar-inner {{ max-width: 1120px; margin: 0 auto; padding: 0.7rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }}
+    .wp-brand-wrap {{ display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.94rem; }}
+    .wp-brand {{ display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #ffffff; }}
+    .wp-brand img {{ display: block; flex-shrink: 0; }}
+    .wp-brand-name {{ font-weight: 600; color: #ffffff; letter-spacing: -0.01em; }}
+    .wp-brand-sep {{ color: rgba(255, 255, 255, 0.35); }}
+    .wp-brand-series {{ font-weight: 400; color: #d9e0e7; text-decoration: none; }}
+    .wp-brand-series:hover {{ color: #ffffff; }}
+    .wp-topbar-links {{ display: inline-flex; align-items: center; gap: 1.25rem; font-size: 0.82rem; flex-wrap: wrap; }}
+    .wp-topbar-links a {{ color: rgba(255, 255, 255, 0.78); text-decoration: none; font-weight: 500; }}
+    .wp-topbar-links a:hover {{ color: #ffffff; }}
+    .page-grid {{ max-width: 1120px; margin: 0 auto; padding: 2.2rem 1.5rem 4rem; display: grid; grid-template-columns: minmax(0, 740px) minmax(0, 300px); gap: 3rem; align-items: start; }}
+    .eyebrow {{ display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-size: 0.84rem; color: var(--wp-muted); margin-bottom: 0.65rem; }}
+    .badge {{ font-size: 0.72rem; font-weight: 600; padding: 0.16rem 0.56rem; border-radius: 4px; }}
+    .badge-published {{ background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }}
+    .badge-preprint {{ background: var(--wp-surface); color: var(--wp-navy); border: 1px solid var(--wp-border); }}
+    h1 {{ font-family: var(--wp-serif); font-size: 1.95rem; line-height: 1.22; font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); margin: 0 0 0.75rem 0; }}
+    .authors {{ font-size: 0.96rem; font-weight: 600; color: var(--wp-ink); margin: 0 0 0.25rem 0; }}
+    .venue {{ font-size: 0.9rem; color: var(--wp-muted); margin: 0 0 1.6rem 0; }}
+    .abstract-box {{ background: var(--wp-surface); border: 1px solid var(--wp-border); border-radius: 8px; padding: 1.35rem 1.5rem; margin-bottom: 1.6rem; }}
+    .abstract-label {{ font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--wp-muted); margin: 0 0 0.65rem 0; }}
+    .abstract-box p {{ margin: 0; font-size: 0.96rem; line-height: 1.72; color: var(--wp-body); }}
+    .pdf-note {{ font-size: 0.88rem; color: var(--wp-muted); padding-top: 1.1rem; border-top: 1px solid var(--wp-border); }}
+    .pdf-note a {{ color: var(--wp-teal); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 2px; }}
+    .back-row {{ margin-top: 0.8rem; font-size: 0.86rem; }}
+    .back-row a {{ color: var(--wp-teal); text-decoration: none; font-weight: 500; }}
+    .back-row a:hover {{ text-decoration: underline; }}
+    .rail {{ display: flex; flex-direction: column; gap: 1rem; position: sticky; top: 1.25rem; min-width: 0; }}
+    .card {{ border: 1px solid var(--wp-border); border-radius: 8px; background: #ffffff; overflow: hidden; }}
+    .card-head {{ font-size: 0.76rem; font-weight: 700; color: var(--wp-navy); background: var(--wp-surface); padding: 0.55rem 0.95rem; border-bottom: 1px solid var(--wp-border); }}
+    .card-body {{ padding: 0.85rem 0.95rem; }}
+    .btn-primary {{ display: block; width: 100%; text-align: center; background: var(--wp-navy); color: #ffffff; text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 0.56rem 0.85rem; border-radius: 6px; margin-bottom: 0.65rem; }}
+    .btn-primary:hover {{ background: var(--wp-navy-hover); }}
+    .link-list {{ list-style: none; padding: 0; margin: 0; }}
+    .link-list li {{ display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; padding: 0.34rem 0; border-top: 1px solid #f1f5f9; font-size: 0.82rem; }}
+    .link-list li:first-child {{ border-top: none; padding-top: 0.1rem; }}
+    .link-list a {{ color: var(--wp-ink); text-decoration: none; font-weight: 500; }}
+    .link-list a:hover {{ color: var(--wp-teal); }}
+    .link-meta {{ font-family: var(--wp-mono); font-size: 0.72rem; color: var(--wp-muted); flex-shrink: 0; }}
+    .cite-box {{ font-size: 0.77rem; line-height: 1.5; color: var(--wp-body); background: var(--wp-surface); border: 1px solid var(--wp-border); border-radius: 6px; padding: 0.65rem 0.75rem; margin-bottom: 0.6rem; overflow-wrap: anywhere; word-break: break-word; }}
+    .cite-actions {{ display: flex; gap: 0.4rem; flex-wrap: wrap; }}
+    .cite-actions button {{ font-family: var(--wp-sans); font-size: 0.75rem; font-weight: 550; padding: 0.32rem 0.68rem; border-radius: 5px; border: 1px solid #cbd5e1; background: #ffffff; color: var(--wp-ink); cursor: pointer; }}
+    .cite-actions button:hover {{ border-color: var(--wp-navy); }}
+    @media (max-width: 920px) {{
+      .page-grid {{ grid-template-columns: 1fr; gap: 1.5rem; padding: 1.4rem 1rem 3rem; }}
+      h1 {{ font-size: 1.52rem; }}
+      .rail {{ position: static; }}
+      .wp-topbar-inner {{ padding: 0.65rem 1rem; }}
+    }}
+  </style>
+</head>
+<body>
+  <div class="wp-topbar" role="banner">
+    <div class="wp-topbar-inner">
+      <div class="wp-brand-wrap">
+        <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="../assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="32" height="32"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
+        <span class="wp-brand-sep">/</span>
+        <a class="wp-brand-series" href="../">Papers</a>
+      </div>
+      <nav class="wp-topbar-links" aria-label="Group links">
+        <a href="../">Papers</a>
+        <a href="https://brain-body-cognition.github.io/phrenic/">Phrenic</a>
+        <a href="https://brain-body-cognition.github.io/neuroresp/">NeuroResp</a>
+        <a href="https://github.com/brain-body-cognition/harp">HARP</a>
+        <a href="https://github.com/brain-body-cognition">GitHub</a>
+      </nav>
+    </div>
+  </div>
+  <div class="page-grid">
+    <main>
+      <div class="eyebrow">
+        <span class="{badge_cls}">{badge_text}</span>
+        <span>{html.escape(eyebrow_venue)}</span>
+      </div>
+      <h1>{html.escape(e["title"])}</h1>
+      <p class="authors">{html.escape(authors_disp)}</p>
+      <p class="venue">{md_italics_to_html(e["venue_md"])}</p>
+      <section class="abstract-box" aria-label="Abstract">
+        <div class="abstract-label">Abstract</div>
+        <p>{html.escape(e["abstract"])}</p>
+      </section>
+      <p class="pdf-note">{note_sentence}</p>
+      <p class="back-row"><a href="../">&larr; Back to all papers</a></p>
+    </main>
+    <aside class="rail" aria-label="Downloads and citation">
+      <div class="card">
+        <div class="card-head">Paper &amp; Links</div>
+        <div class="card-body">
+          {primary_btn}
+          <ul class="link-list">
+            {chr(10).join("            " + li for li in rail_links)}
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">Citation</div>
+        <div class="card-body">
+          <div id="cite-rendered" class="cite-box">{apa_html}</div>
+          <div class="cite-actions">
+            <button type="button" id="btn-copy-apa">Copy</button>
+            <button type="button" id="btn-copy-bib">BibTeX</button>
+            <button type="button" id="btn-dl-ris">RIS</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {{
+    var apa = {json.dumps(apa_plain, ensure_ascii=False)};
+    var bibtex = {json.dumps(bibtex, ensure_ascii=False)};
+    var ris = {json.dumps(ris, ensure_ascii=False)};
+    function flash(btn, txt) {{
+      var orig = btn.textContent;
+      btn.textContent = txt;
+      setTimeout(function () {{ btn.textContent = orig; }}, 1400);
+    }}
+    var bApa = document.getElementById("btn-copy-apa");
+    if (bApa) bApa.addEventListener("click", function () {{
+      navigator.clipboard && navigator.clipboard.writeText(apa).then(function () {{ flash(bApa, "Copied"); }});
+    }});
+    var bBib = document.getElementById("btn-copy-bib");
+    if (bBib) bBib.addEventListener("click", function () {{
+      navigator.clipboard && navigator.clipboard.writeText(bibtex).then(function () {{ flash(bBib, "Copied"); }});
+    }});
+    var bRis = document.getElementById("btn-dl-ris");
+    if (bRis) bRis.addEventListener("click", function () {{
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([ris], {{ type: "application/x-research-info-systems" }}));
+      a.download = "{e['slug']}.ris";
+      a.click();
+      flash(bRis, "Saved");
+    }});
+  }});
+  </script>
+</body>
+</html>
+"""
+
+def main():
+    entries = json.loads(RAW_JSON.read_text("utf-8"))
+    for e in entries:
+        if e["slug"] in EXTRACTED_ABSTRACTS:
+            e["abstract"] = EXTRACTED_ABSTRACTS[e["slug"]]
+            e["abstract_source"] = "pdf_or_preprint"
+        if e["slug"] in PREPRINT_DOIS and not e.get("doi"):
+            e["doi"] = PREPRINT_DOIS[e["slug"]]
+        assert e["abstract"] and len(e["abstract"]) > 80, f"Missing abstract for {e['slug']}"
+
+    # Save clean data registry
+    DATA_JSON.write_text(json.dumps(entries, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    # Generate each backlist page + BibTeX
+    for e in entries:
+        d = ROOT / e["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "paper.bib").write_text(make_bibtex(e), encoding="utf-8")
+        (d / "index.html").write_text(render_paper_page(e), encoding="utf-8")
+
+    # Full unified list: existing full web edition + 33 backlist entries
+    wp01 = {
+        "id": "phrenic-detection-qc",
+        "slug": "phrenic-detection-qc",
+        "number": "2026-01",
+        "version": "v1",
+        "status": "working-paper",
+        "peer_reviewed": False,
+        "edition": "full-web",
+        "year": 2026,
+        "date": "2026-12-09",
+        "meta_line": "Working Paper 2026-01, 9 December 2026",
+        "status_label": "Working paper",
+        "title": "Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities",
+        "authors_display": "Shane Lindsay, University of Hull",
+        "authors": ["Shane Lindsay"],
+        "summary_html": (
+            "Evaluates breath-landmark detection, per-breath timing uncertainty, and automated quality control in "
+            "<code>phrenic</code> across public capnography, spirometry, thoracic impedance, belt, and sleep datasets, "
+            "showing how tape stiction and AC high-pass filtering shift respiratory timing independently of detector accuracy."
+        ),
+        "summary_plain": (
+            "Benchmarks phrenic across capnography, spirometry-paired dual straps, ICU thoracic impedance, hold belts, and PSG, "
+            "separating waveform precision (Frame A) from transducer stiction and AC high-pass phase advance (Frame B)."
+        ),
+        "doi": None,
+        "urls": {
+            "html": f"{SITE_URL}phrenic-detection-qc/",
+            "pdf": f"{SITE_URL}phrenic-detection-qc/paper.pdf",
+            "markdown": f"{SITE_URL}phrenic-detection-qc/paper.md",
+            "bibtex": f"{SITE_URL}phrenic-detection-qc/references.bib",
+            "benchmark_csv": f"{SITE_URL}phrenic-detection-qc/tables/scorecard_open.csv",
+            "explainer": "https://brain-body-cognition.github.io/phrenic/",
+            "docs": "https://brain-body-cognition.github.io/phrenic/docs/detection-qc/",
+            "code": "https://github.com/brain-body-cognition/phrenic",
+        },
+        "keywords": [
+            "respiration", "breath detection", "signal quality index",
+            "transducer phase lag", "respiratory sinus arrhythmia", "open-source software",
+        ],
+    }
+
+    all_items = []
+    # Sort order: by year descending; within 2026 put Working Paper 2026-01 first, then preprints
+    for e in entries:
+        has_pdf = (ROOT / e["slug"] / "paper.pdf").exists()
+        is_pub = e["status"] == "published"
+        venue_short = e.get("journal") or strip_md(e["venue_md"]).split(",")[0].strip()
+        if not venue_short or venue_short.lower().startswith("manuscript"):
+            venue_short = "Preprint / under review"
+        meta_line = f"{venue_short}, {e['year']}" if is_pub else f"Preprint, {e['year']}"
+        urls = {
+            "html": f"{SITE_URL}{e['slug']}/",
+            "bibtex": f"{SITE_URL}{e['slug']}/paper.bib",
+        }
+        if has_pdf:
+            urls["pdf"] = f"{SITE_URL}{e['slug']}/paper.pdf"
+        if e.get("doi"):
+            urls["doi"] = f"https://doi.org/{e['doi']}"
+        if e.get("psyarxiv"):
+            urls["psyarxiv"] = e["psyarxiv"]
+        if e.get("osf"):
+            urls["osf"] = e["osf"]
+        if e.get("code_url"):
+            urls["code"] = e["code_url"]
+        if e.get("paper_url"):
+            urls["proceedings"] = e["paper_url"]
+
+        all_items.append({
+            "id": e["slug"],
+            "slug": e["slug"],
+            "status": e["status"],
+            "peer_reviewed": is_pub,
+            "edition": "abstract-pdf",
+            "year": e["year"],
+            "date": str(e["year"]),
+            "meta_line": meta_line,
+            "status_label": "Published" if is_pub else "Preprint",
+            "title": e["title"],
+            "authors_display": format_authors_display(e),
+            "authors": e.get("cr_authors") or [e["authors_apa"]],
+            "summary_html": html.escape(short_summary(e["abstract"])),
+            "summary_plain": short_summary(e["abstract"]),
+            "doi": e.get("doi"),
+            "has_pdf": has_pdf,
+            "urls": urls,
+            "psyarxiv": e.get("psyarxiv"),
+            "osf": e.get("osf"),
+            "code_url": e.get("code_url"),
+            "paper_url": e.get("paper_url"),
+        })
+
+    # Insert wp01 at top of 2026 (after 2027 published paper)
+    all_items.append(wp01)
+    status_rank = {"working-paper": 0, "preprint": 1, "published": 2}
+    all_items.sort(key=lambda x: (-x["year"], status_rank.get(x["status"], 9)))
+
+    # Group by year
+    years = []
+    by_year = {}
+    for item in all_items:
+        y = item["year"]
+        if y not in by_year:
+            years.append(y)
+            by_year[y] = []
+        by_year[y].append(item)
+
+    sections_html = []
+    for y in years:
+        cards = []
+        for it in by_year[y]:
+            links = []
+            if it["edition"] == "full-web":
+                links.append(f'<a class="primary" href="{it["slug"]}/">Read</a>')
+                links.append(f'<a href="{it["slug"]}/paper.pdf">PDF</a>')
+                links.append('<a href="https://brain-body-cognition.github.io/phrenic/">Phrenic Web Simulator ↗</a>')
+                links.append('<a href="https://github.com/brain-body-cognition/phrenic">Code ↗</a>')
+            else:
+                links.append(f'<a class="primary" href="{it["slug"]}/">Abstract</a>')
+                if it.get("has_pdf"):
+                    links.append(f'<a href="{it["slug"]}/paper.pdf">PDF</a>')
+                if it.get("doi"):
+                    links.append(f'<a href="https://doi.org/{html.escape(it["doi"])}">DOI ↗</a>')
+                elif it.get("psyarxiv"):
+                    links.append(f'<a href="{html.escape(it["psyarxiv"])}">PsyArXiv ↗</a>')
+                elif it.get("paper_url"):
+                    links.append(f'<a href="{html.escape(it["paper_url"])}">Proceedings ↗</a>')
+                if it.get("osf"):
+                    links.append(f'<a href="{html.escape(it["osf"])}">OSF ↗</a>')
+                if it.get("code_url"):
+                    links.append(f'<a href="{html.escape(it["code_url"])}">Code ↗</a>')
+
+            tag_cls = "status-tag status-published" if it["status"] == "published" else "status-tag"
+            cards.append(f"""      <article class="paper-card" data-status="{it["status"]}">
+        <div class="paper-meta"><span>{html.escape(it["meta_line"])}</span><span class="{tag_cls}">{it["status_label"]}</span></div>
+        <h3 class="paper-title"><a href="{it["slug"]}/">{html.escape(it["title"])}</a></h3>
+        <p class="paper-authors">{html.escape(it["authors_display"])}</p>
+        <p class="paper-summary">{it["summary_html"]}</p>
+        <div class="paper-links">
+          {chr(10).join("          " + a for a in links)}
+        </div>
+      </article>""")
+
+        sections_html.append(f"""    <section class="year-group" data-year="{y}">
+      <h2 class="section-label">{y}</h2>
+      <div class="paper-list">
+{chr(10).join(cards)}
+      </div>
+    </section>""")
+
+    n_all = len(all_items)
+    n_pub = sum(1 for i in all_items if i["status"] == "published")
+    n_pre = sum(1 for i in all_items if i["status"] == "preprint")
+    n_wp = sum(1 for i in all_items if i["status"] == "working-paper")
+
+    index_html = f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Papers | Brain, Body &amp; Cognition Group</title>
+  <meta name="description" content="Working papers, preprints, and published articles from the Brain, Body &amp; Cognition Group at the University of Hull.">
+  <link rel="icon" type="image/png" href="assets/bbc-logo.png">
+  <link rel="alternate" type="application/json" href="catalog.json" title="Papers catalog (JSON)">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Papers index (llms.txt)">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <style>
+    :root {{
+      --wp-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --wp-serif: "Newsreader", Georgia, serif;
+      --wp-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --wp-navy: #0b1e33;
+      --wp-navy-hover: #163253;
+      --wp-teal: #007a70;
+      --wp-ink: #0b1e33;
+      --wp-body: #1f2937;
+      --wp-muted: #586577;
+      --wp-subtle: #586577;
+      --wp-border: #d8dde4;
+      --wp-surface: #f2f5f8;
+    }}
+    * {{ box-sizing: border-box; }}
+    html, body {{ max-width: 100%; overflow-x: hidden; }}
+    body {{ margin: 0; font-family: var(--wp-sans); font-size: 16px; line-height: 1.65; color: var(--wp-body); background: #ffffff; -webkit-font-smoothing: antialiased; }}
+    .wp-topbar {{ width: 100%; background: var(--wp-navy); border-bottom: 2px solid #01cfba; }}
+    .wp-topbar-inner {{ max-width: 1040px; margin: 0 auto; padding: 0.7rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }}
+    .wp-brand {{ display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #ffffff; }}
+    .wp-brand img {{ display: block; flex-shrink: 0; }}
+    .wp-brand-text {{ display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.94rem; }}
+    .wp-brand-name {{ font-weight: 600; color: #ffffff; letter-spacing: -0.01em; }}
+    .wp-brand-sep {{ color: rgba(255, 255, 255, 0.35); }}
+    .wp-brand-series {{ font-weight: 400; color: #d9e0e7; text-decoration: none; }}
+    .wp-topbar-links {{ display: inline-flex; align-items: center; gap: 1.25rem; font-size: 0.82rem; flex-wrap: wrap; }}
+    .wp-topbar-links a {{ color: rgba(255, 255, 255, 0.78); text-decoration: none; font-weight: 500; }}
+    .wp-topbar-links a:hover {{ color: #ffffff; }}
+    .container {{ max-width: 1040px; margin: 0 auto; padding: 2.4rem 1.5rem 3.5rem; }}
+    .hero {{ max-width: 740px; margin-bottom: 1.8rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--wp-border); }}
+    .hero h1 {{ font-family: var(--wp-serif); font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); font-size: 1.95rem; line-height: 1.2; margin: 0 0 0.65rem 0; }}
+    .hero p {{ margin: 0; color: var(--wp-muted); font-size: 0.98rem; }}
+    .hero a {{ color: var(--wp-teal); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 2.5px; }}
+    .filter-bar {{ display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.8rem; }}
+    .filter-btn {{ font-family: var(--wp-sans); font-size: 0.8rem; font-weight: 550; padding: 0.36rem 0.82rem; border-radius: 6px; border: 1px solid #d8dde4; background: #ffffff; color: var(--wp-muted); cursor: pointer; }}
+    .filter-btn.active {{ background: var(--wp-navy); border-color: var(--wp-navy); color: #ffffff; }}
+    .filter-btn:not(.active):hover {{ border-color: var(--wp-navy); color: var(--wp-ink); }}
+    .year-group[hidden] {{ display: none; }}
+    .section-label {{ font-family: var(--wp-serif); font-weight: 600; letter-spacing: 0.02em; color: var(--wp-navy); font-size: 0.95rem; margin: 0 0 0.85rem 0; }}
+    .paper-list {{ display: flex; flex-direction: column; gap: 1.05rem; margin-bottom: 2.2rem; }}
+    .paper-card {{ border: 1px solid var(--wp-border); border-radius: 8px; padding: 1.25rem 1.45rem; background: #ffffff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }}
+    .paper-card[hidden] {{ display: none; }}
+    .paper-meta {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.8rem; color: var(--wp-muted); font-weight: 500; margin-bottom: 0.4rem; }}
+    .status-tag {{ font-size: 0.71rem; font-weight: 600; padding: 0.14rem 0.52rem; border-radius: 4px; background: var(--wp-surface); color: var(--wp-ink); border: 1px solid var(--wp-border); }}
+    .status-tag.status-published {{ background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }}
+    .paper-title {{ font-family: var(--wp-serif); font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); font-size: 1.22rem; line-height: 1.3; margin: 0 0 0.3rem 0; }}
+    .paper-title a {{ color: var(--wp-ink); text-decoration: none; }}
+    .paper-title a:hover {{ color: var(--wp-teal); }}
+    .paper-authors {{ font-size: 0.86rem; color: var(--wp-muted); margin: 0 0 0.65rem 0; }}
+    .paper-summary {{ font-size: 0.91rem; color: var(--wp-body); margin: 0 0 0.95rem 0; max-width: 78ch; }}
+    .paper-summary code {{ font-family: var(--wp-mono); font-size: 0.84em; background: #f2f5f8; padding: 0.08em 0.32em; border-radius: 4px; color: #1e293b; }}
+    .paper-links {{ display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }}
+    .paper-links a {{ display: inline-flex; align-items: center; font-size: 0.8rem; font-weight: 550; padding: 0.34rem 0.76rem; border-radius: 6px; text-decoration: none; border: 1px solid #d8dde4; color: var(--wp-ink); background: #ffffff; }}
+    .paper-links a.primary {{ background: var(--wp-navy); border-color: var(--wp-navy); color: #ffffff; }}
+    .paper-links a.primary:hover {{ background: var(--wp-navy-hover); }}
+    .paper-links a:not(.primary):hover {{ border-color: var(--wp-navy); }}
+    .about {{ border-top: 1px solid var(--wp-border); padding-top: 1.5rem; max-width: 740px; font-size: 0.88rem; color: var(--wp-muted); }}
+    .about p {{ margin: 0 0 0.75rem 0; }}
+    .about a {{ color: var(--wp-teal); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 2px; }}
+    @media (max-width: 720px) {{
+      .wp-topbar-inner {{ padding: 0.65rem 1rem; }}
+      .container {{ padding: 1.6rem 1rem 3rem; }}
+      .hero h1 {{ font-size: 1.55rem; }}
+      .paper-card {{ padding: 1.05rem 1.1rem; }}
+    }}
+  </style>
+</head>
+<body>
+  <div class="wp-topbar" role="banner">
+    <div class="wp-topbar-inner">
+      <div class="wp-brand-text">
+        <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="32" height="32"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
+        <span class="wp-brand-sep">/</span>
+        <a class="wp-brand-series" href="./">Papers</a>
+      </div>
+      <nav class="wp-topbar-links" aria-label="Group links">
+        <a href="./">Papers</a>
+        <a href="https://brain-body-cognition.github.io/phrenic/">Phrenic</a>
+        <a href="https://brain-body-cognition.github.io/neuroresp/">NeuroResp</a>
+        <a href="https://github.com/brain-body-cognition/harp">HARP</a>
+        <a href="https://github.com/brain-body-cognition">GitHub</a>
+      </nav>
+    </div>
+  </div>
+  <main class="container">
+    <section class="hero">
+      <h1>Papers</h1>
+      <p>Working papers, preprints, and published articles from the Brain, Body &amp; Cognition Group at the University of Hull, led by <a href="https://shanelindsay.github.io/">Shane Lindsay</a>.</p>
+    </section>
+    <div id="status-filters" class="filter-bar" role="tablist" aria-label="Filter papers by status">
+      <button type="button" class="filter-btn active" data-filter="all">All ({n_all})</button>
+      <button type="button" class="filter-btn" data-filter="published">Published ({n_pub})</button>
+      <button type="button" class="filter-btn" data-filter="preprint">Preprints ({n_pre})</button>
+      <button type="button" class="filter-btn" data-filter="working-paper">Working papers ({n_wp})</button>
+    </div>
+{chr(10).join(sections_html)}
+    <section class="about">
+      <p>Read more on the <a href="about.html">About</a> page; each entry links directly to its archived PDF, official record, and code or data repository where available.</p>
+    </section>
+  </main>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {{
+    var groups = Array.prototype.slice.call(document.querySelectorAll(".year-group"));
+    var bar = document.getElementById("status-filters");
+    if (!bar) return;
+    bar.querySelectorAll(".filter-btn").forEach(function (btn) {{
+      btn.addEventListener("click", function () {{
+        var f = btn.getAttribute("data-filter");
+        bar.querySelectorAll(".filter-btn").forEach(function (b) {{ b.classList.toggle("active", b === btn); }});
+        groups.forEach(function (g) {{
+          var visible = 0;
+          g.querySelectorAll(".paper-card").forEach(function (c) {{
+            var show = (f === "all" || c.getAttribute("data-status") === f);
+            c.hidden = !show;
+            if (show) visible += 1;
+          }});
+          g.hidden = (visible === 0);
+        }});
+      }});
+    }});
+  }});
+  </script>
+</body>
+</html>
+"""
+    (ROOT / "index.html").write_text(index_html, encoding="utf-8")
+
+    # Rebuild catalog.json (clean, backwards compatible)
+    catalog_papers = []
+    for it in all_items:
+        rec = {
+            "id": it["id"],
+            "status": it["status"],
+            "peer_reviewed": it["peer_reviewed"],
+            "edition": it["edition"],
+            "year": it["year"],
+            "date": it["date"],
+            "title": it["title"],
+            "authors": it["authors"],
+            "doi": it.get("doi"),
+            "urls": it["urls"],
+        }
+        if it.get("number"):
+            rec["number"] = it["number"]
+            rec["version"] = it["version"]
+            rec["license_text"] = "CC-BY-4.0"
+            rec["license_code"] = "MIT"
+            rec["keywords"] = it["keywords"]
+        catalog_papers.append(rec)
+
+    catalog = {
+        "series": "Brain, Body & Cognition Papers",
+        "institution": "University of Hull",
+        "lead": "Shane Lindsay",
+        "site_url": SITE_URL,
+        "repository": "https://github.com/brain-body-cognition/papers",
+        "updated": "2026-12-09",
+        "papers": catalog_papers,
+    }
+    (ROOT / "catalog.json").write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # Rebuild llms.txt
+    llms_lines = [
+        "# Brain, Body & Cognition Papers",
+        "",
+        "> Working papers, preprints, and published articles from the Brain, Body & Cognition Group (University of Hull, led by Shane Lindsay). New working papers and preprints ship as unified HTML, archival PDF, plain Markdown, and BibTeX bundles; earlier published articles are archived as abstract and PDF editions.",
+        "",
+        f"- Papers index: {SITE_URL}",
+        f"- About: {SITE_URL}about.html",
+        f"- Structured catalog (JSON): {SITE_URL}catalog.json",
+        "- Repository: https://github.com/brain-body-cognition/papers",
+        "",
+        "## Papers",
+        "",
+    ]
+    for it in all_items:
+        target = it["urls"].get("markdown") or it["urls"]["html"]
+        extra = [f"HTML: {it['urls']['html']}"]
+        if it["urls"].get("pdf"):
+            extra.append(f"PDF: {it['urls']['pdf']}")
+        if it.get("doi"):
+            extra.append(f"DOI: https://doi.org/{it['doi']}")
+        llms_lines.append(f"- [{it['meta_line']}: {it['title']}]({target}): {it['summary_plain']} {' | '.join(extra)}")
+    (ROOT / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
+
+    # Update one sentence in about.html to document abstract + PDF archive editions clearly
+    about_p = ROOT / "about.html"
+    about_txt = about_p.read_text("utf-8")
+    old_sent = "Each entry pairs a web reading view with an archival PDF, plain Markdown, a BibTeX file, summary tables, open code, and links to interactive tools or explainers where they help."
+    new_sent = (
+        "New working papers and Quarto manuscripts pair a full web reading edition with an archival PDF, plain Markdown, "
+        "a BibTeX file, summary tables, open code, and links to interactive tools or explainers where they help. Earlier "
+        "published articles and preprints are archived in the same layout as abstract and PDF editions with copyable citations and DOI links."
+    )
+    if old_sent in about_txt:
+        about_p.write_text(about_txt.replace(old_sent, new_sent, 1), encoding="utf-8")
+
+    print(f"BUILT {len(entries)} backlist pages + rebuilt index.html ({n_all} total: {n_pub} published, {n_pre} preprints, {n_wp} working papers), catalog.json, llms.txt")
+
+if __name__ == "__main__":
+    main()

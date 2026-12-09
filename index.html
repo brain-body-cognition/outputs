@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Papers | Brain, Body &amp; Cognition Group</title>
-  <meta name="description" content="Working papers, preprints, and open web editions of published articles from the Brain, Body &amp; Cognition Group at the University of Hull.">
+  <meta name="description" content="Working papers, preprints, and published articles from the Brain, Body &amp; Cognition Group at the University of Hull.">
   <link rel="icon" type="image/png" href="assets/bbc-logo.png">
   <link rel="alternate" type="application/json" href="catalog.json" title="Papers catalog (JSON)">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Papers index (llms.txt)">
@@ -12,74 +12,81 @@
   <style>
     :root {
       --wp-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --wp-serif: "Newsreader", Georgia, serif;
       --wp-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --wp-navy: #0b1e33;
       --wp-navy-hover: #163253;
       --wp-teal: #007a70;
       --wp-ink: #0b1e33;
-      --wp-body: #0b1e33;
+      --wp-body: #1f2937;
       --wp-muted: #586577;
       --wp-subtle: #586577;
       --wp-border: #d8dde4;
       --wp-surface: #f2f5f8;
     }
     * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body { margin: 0; font-family: var(--wp-sans); font-size: 16px; line-height: 1.65; color: var(--wp-body); background: #ffffff; -webkit-font-smoothing: antialiased; }
     .wp-topbar { width: 100%; background: var(--wp-navy); border-bottom: 2px solid #01cfba; }
-    .wp-topbar-inner { max-width: 1040px; margin: 0 auto; padding: 0.7rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .wp-topbar-inner { max-width: 1040px; margin: 0 auto; padding: 0.7rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
     .wp-brand { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #ffffff; }
     .wp-brand img { display: block; flex-shrink: 0; }
-    .wp-brand-text { display: inline-flex; align-items: baseline; gap: 0.45rem; font-size: 0.94rem; }
+    .wp-brand-text { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.94rem; }
     .wp-brand-name { font-weight: 600; color: #ffffff; letter-spacing: -0.01em; }
     .wp-brand-sep { color: rgba(255, 255, 255, 0.35); }
-    .wp-brand-series { font-weight: 400; color: rgba(255, 255, 255, 0.78); }
-    .wp-topbar-links { display: inline-flex; align-items: center; gap: 1.25rem; font-size: 0.82rem; }
+    .wp-brand-series { font-weight: 400; color: #d9e0e7; text-decoration: none; }
+    .wp-topbar-links { display: inline-flex; align-items: center; gap: 1.25rem; font-size: 0.82rem; flex-wrap: wrap; }
     .wp-topbar-links a { color: rgba(255, 255, 255, 0.78); text-decoration: none; font-weight: 500; }
     .wp-topbar-links a:hover { color: #ffffff; }
     .container { max-width: 1040px; margin: 0 auto; padding: 2.4rem 1.5rem 3.5rem; }
-    .hero { max-width: 740px; margin-bottom: 2.2rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--wp-border); }
-    .hero h1 { font-family: "Newsreader", Georgia, serif; font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); font-size: 1.95rem; line-height: 1.2; margin: 0 0 0.65rem 0; }
+    .hero { max-width: 740px; margin-bottom: 1.8rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--wp-border); }
+    .hero h1 { font-family: var(--wp-serif); font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); font-size: 1.95rem; line-height: 1.2; margin: 0 0 0.65rem 0; }
     .hero p { margin: 0; color: var(--wp-muted); font-size: 0.98rem; }
     .hero a { color: var(--wp-teal); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 2.5px; }
-    .filter-bar { display: none; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
-    .filter-bar.visible { display: flex; }
-    .filter-btn { font-family: var(--wp-sans); font-size: 0.8rem; font-weight: 550; padding: 0.34rem 0.78rem; border-radius: 6px; border: 1px solid #d8dde4; background: #ffffff; color: var(--wp-muted); cursor: pointer; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.8rem; }
+    .filter-btn { font-family: var(--wp-sans); font-size: 0.8rem; font-weight: 550; padding: 0.36rem 0.82rem; border-radius: 6px; border: 1px solid #d8dde4; background: #ffffff; color: var(--wp-muted); cursor: pointer; }
     .filter-btn.active { background: var(--wp-navy); border-color: var(--wp-navy); color: #ffffff; }
     .filter-btn:not(.active):hover { border-color: var(--wp-navy); color: var(--wp-ink); }
-    .section-label { font-family: "Newsreader", Georgia, serif; font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); font-size: 0.72rem; text-transform: uppercase; margin: 0 0 1rem 0; }
-    .paper-list { display: flex; flex-direction: column; gap: 1.15rem; margin-bottom: 2.6rem; }
-    .paper-card { border: 1px solid var(--wp-border); border-radius: 8px; padding: 1.35rem 1.5rem; background: #ffffff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }
+    .year-group[hidden] { display: none; }
+    .section-label { font-family: var(--wp-serif); font-weight: 600; letter-spacing: 0.02em; color: var(--wp-navy); font-size: 0.95rem; margin: 0 0 0.85rem 0; }
+    .paper-list { display: flex; flex-direction: column; gap: 1.05rem; margin-bottom: 2.2rem; }
+    .paper-card { border: 1px solid var(--wp-border); border-radius: 8px; padding: 1.25rem 1.45rem; background: #ffffff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }
     .paper-card[hidden] { display: none; }
-    .paper-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.8rem; color: var(--wp-muted); font-weight: 500; margin-bottom: 0.45rem; }
+    .paper-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.8rem; color: var(--wp-muted); font-weight: 500; margin-bottom: 0.4rem; }
     .status-tag { font-size: 0.71rem; font-weight: 600; padding: 0.14rem 0.52rem; border-radius: 4px; background: var(--wp-surface); color: var(--wp-ink); border: 1px solid var(--wp-border); }
-    .paper-title { font-family: "Newsreader", Georgia, serif; font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); font-size: 1.24rem; line-height: 1.3; margin: 0 0 0.35rem 0; }
+    .status-tag.status-published { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .paper-title { font-family: var(--wp-serif); font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); font-size: 1.22rem; line-height: 1.3; margin: 0 0 0.3rem 0; }
     .paper-title a { color: var(--wp-ink); text-decoration: none; }
     .paper-title a:hover { color: var(--wp-teal); }
-    .paper-authors { font-size: 0.88rem; color: var(--wp-muted); margin: 0 0 0.75rem 0; }
-    .paper-summary { font-size: 0.92rem; color: var(--wp-body); margin: 0 0 1rem 0; max-width: 78ch; }
+    .paper-authors { font-size: 0.86rem; color: var(--wp-muted); margin: 0 0 0.65rem 0; }
+    .paper-summary { font-size: 0.91rem; color: var(--wp-body); margin: 0 0 0.95rem 0; max-width: 78ch; }
     .paper-summary code { font-family: var(--wp-mono); font-size: 0.84em; background: #f2f5f8; padding: 0.08em 0.32em; border-radius: 4px; color: #1e293b; }
-    .paper-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
-    .paper-links a { display: inline-flex; align-items: center; font-size: 0.8rem; font-weight: 550; padding: 0.36rem 0.78rem; border-radius: 6px; text-decoration: none; border: 1px solid #d8dde4; color: var(--wp-ink); background: #ffffff; }
+    .paper-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .paper-links a { display: inline-flex; align-items: center; font-size: 0.8rem; font-weight: 550; padding: 0.34rem 0.76rem; border-radius: 6px; text-decoration: none; border: 1px solid #d8dde4; color: var(--wp-ink); background: #ffffff; }
     .paper-links a.primary { background: var(--wp-navy); border-color: var(--wp-navy); color: #ffffff; }
     .paper-links a.primary:hover { background: var(--wp-navy-hover); }
     .paper-links a:not(.primary):hover { border-color: var(--wp-navy); }
-    .about { border-top: 1px solid var(--wp-border); padding-top: 1.6rem; max-width: 740px; font-size: 0.88rem; color: var(--wp-muted); }
-    .about h2 { font-family: "Newsreader", Georgia, serif; font-weight: 600; letter-spacing: -0.015em; color: var(--wp-navy); font-size: 0.95rem; margin: 0 0 0.45rem 0; }
+    .about { border-top: 1px solid var(--wp-border); padding-top: 1.5rem; max-width: 740px; font-size: 0.88rem; color: var(--wp-muted); }
     .about p { margin: 0 0 0.75rem 0; }
     .about a { color: var(--wp-teal); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 2px; }
-    @media (max-width: 720px) { .wp-topbar-links { display: none; } .hero h1 { font-size: 1.55rem; } .paper-card { padding: 1.1rem 1.15rem; } }
+    @media (max-width: 720px) {
+      .wp-topbar-inner { padding: 0.65rem 1rem; }
+      .container { padding: 1.6rem 1rem 3rem; }
+      .hero h1 { font-size: 1.55rem; }
+      .paper-card { padding: 1.05rem 1.1rem; }
+    }
   </style>
 </head>
 <body>
   <div class="wp-topbar" role="banner">
     <div class="wp-topbar-inner">
-      <div class="wp-brand-text" style="align-items:center">
+      <div class="wp-brand-text">
         <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="assets/bbc-logo.png" alt="Brain, Body &amp; Cognition Group" width="32" height="32"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
         <span class="wp-brand-sep">/</span>
-        <a class="wp-brand-series" style="color:#d9e0e7;text-decoration:none" href="https://brain-body-cognition.github.io/papers/">Papers</a>
+        <a class="wp-brand-series" href="./">Papers</a>
       </div>
       <nav class="wp-topbar-links" aria-label="Group links">
-        <a href="https://brain-body-cognition.github.io/papers/">Papers</a>
+        <a href="./">Papers</a>
         <a href="https://brain-body-cognition.github.io/phrenic/">Phrenic</a>
         <a href="https://brain-body-cognition.github.io/neuroresp/">NeuroResp</a>
         <a href="https://github.com/brain-body-cognition/harp">HARP</a>
@@ -90,48 +97,503 @@
   <main class="container">
     <section class="hero">
       <h1>Papers</h1>
-      <p>Working papers, preprints, and open web editions of published articles from the Brain, Body &amp; Cognition Group at the University of Hull, led by <a href="https://shanelindsay.github.io/">Shane Lindsay</a>.</p>
+      <p>Working papers, preprints, and published articles from the Brain, Body &amp; Cognition Group at the University of Hull, led by <a href="https://shanelindsay.github.io/">Shane Lindsay</a>.</p>
     </section>
     <div id="status-filters" class="filter-bar" role="tablist" aria-label="Filter papers by status">
-      <button type="button" class="filter-btn active" data-filter="all">All</button>
-      <button type="button" class="filter-btn" data-filter="published">Published</button>
-      <button type="button" class="filter-btn" data-filter="preprint">Preprints</button>
-      <button type="button" class="filter-btn" data-filter="working-paper">Working papers</button>
+      <button type="button" class="filter-btn active" data-filter="all">All (34)</button>
+      <button type="button" class="filter-btn" data-filter="published">Published (28)</button>
+      <button type="button" class="filter-btn" data-filter="preprint">Preprints (5)</button>
+      <button type="button" class="filter-btn" data-filter="working-paper">Working papers (1)</button>
     </div>
-    <h2 class="section-label">2026</h2>
-    <div class="paper-list">
-      <article class="paper-card" data-status="working-paper" data-topics="methods-software">
+    <section class="year-group" data-year="2027">
+      <h2 class="section-label">2027</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Journal of Memory and Language, 2027</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="lindsay-2027-fast-mapping-accelerate-lexical/">Does fast mapping accelerate lexical integration? Evidence from spoken and written novel words</a></h3>
+        <p class="paper-authors">Shane Lindsay, Andrew Lucas, Richard J. O&#x27;Connor, Kevin Riggs, M. Gareth Gaskell</p>
+        <p class="paper-summary">Fast mapping (FM) is an encoding paradigm in which a novel label is learned incidentally by inference.</p>
+        <div class="paper-links">
+                    <a class="primary" href="lindsay-2027-fast-mapping-accelerate-lexical/">Abstract</a>
+          <a href="lindsay-2027-fast-mapping-accelerate-lexical/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1016/j.jml.2026.104815">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2026">
+      <h2 class="section-label">2026</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="working-paper">
         <div class="paper-meta"><span>Working Paper 2026-01, 9 December 2026</span><span class="status-tag">Working paper</span></div>
         <h3 class="paper-title"><a href="phrenic-detection-qc/">Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities</a></h3>
         <p class="paper-authors">Shane Lindsay, University of Hull</p>
         <p class="paper-summary">Evaluates breath-landmark detection, per-breath timing uncertainty, and automated quality control in <code>phrenic</code> across public capnography, spirometry, thoracic impedance, belt, and sleep datasets, showing how tape stiction and AC high-pass filtering shift respiratory timing independently of detector accuracy.</p>
         <div class="paper-links">
-          <a class="primary" href="phrenic-detection-qc/">Read</a>
+                    <a class="primary" href="phrenic-detection-qc/">Read</a>
           <a href="phrenic-detection-qc/paper.pdf">PDF</a>
           <a href="https://brain-body-cognition.github.io/phrenic/">Phrenic Web Simulator ↗</a>
           <a href="https://github.com/brain-body-cognition/phrenic">Code ↗</a>
         </div>
       </article>
-    </div>
+      <article class="paper-card" data-status="preprint">
+        <div class="paper-meta"><span>Preprint, 2026</span><span class="status-tag">Preprint</span></div>
+        <h3 class="paper-title"><a href="lucas-2026-novel-words-mouse-tracking/">Tracking the integration of novel words into the mental lexicon: Evidence from mouse movement trajectories</a></h3>
+        <p class="paper-authors">Lucas, A. P., O&#x27;Connor, R. J., Riggs, K. J., &amp; Lindsay, S.</p>
+        <p class="paper-summary">This study investigated lexical competition effects in novel word learning using mouse tracking methodology. We conducted two experiments examining how and when novel word representations become lexicalised, focusing on their ability to engage in competition with existing lexical entries.</p>
+        <div class="paper-links">
+                    <a class="primary" href="lucas-2026-novel-words-mouse-tracking/">Abstract</a>
+          <a href="lucas-2026-novel-words-mouse-tracking/paper.pdf">PDF</a>
+          <a href="https://osf.io/preprints/psyarxiv/t5cuh_v1/">PsyArXiv ↗</a>
+          <a href="https://osf.io/dbyz9/">OSF ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="preprint">
+        <div class="paper-meta"><span>Preprint, 2026</span><span class="status-tag">Preprint</span></div>
+        <h3 class="paper-title"><a href="roberts-2026-respiratory-phase-attention/">Respiratory phase and visuospatial attention: A replication and extension</a></h3>
+        <p class="paper-authors">Roberts, T. E., Richards, B., Skarratt, P. A., Fischer, M. H., &amp; Lindsay, S.</p>
+        <p class="paper-summary">Recent studies suggest that respiration may influence visuospatial processing. In two experiments, Belli and Fischer (2024) reported faster detection of targets on the right at inhalation peaks and targets on the left at exhalation troughs.</p>
+        <div class="paper-links">
+                    <a class="primary" href="roberts-2026-respiratory-phase-attention/">Abstract</a>
+          <a href="roberts-2026-respiratory-phase-attention/paper.pdf">PDF</a>
+          <a href="https://osf.io/n5ha3">PsyArXiv ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="preprint">
+        <div class="paper-meta"><span>Preprint, 2026</span><span class="status-tag">Preprint</span></div>
+        <h3 class="paper-title"><a href="terry-2026-fault-in-our-stars/">The fault in our STARS: International evidence that the Statistics Anxiety Rating Scale and the Revised Mathematics Anxiety Rating Scale overlap</a></h3>
+        <p class="paper-authors">Terry, J., et al.</p>
+        <p class="paper-summary">Statistics anxiety is widely recognised as a barrier to student learning, and the Statistics Anxiety Rating Scale (STARS) is its most widely used self-report measure.</p>
+        <div class="paper-links">
+                    <a class="primary" href="terry-2026-fault-in-our-stars/">Abstract</a>
+          <a href="terry-2026-fault-in-our-stars/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.31234/osf.io/gzucd_v2">DOI ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="preprint">
+        <div class="paper-meta"><span>Preprint, 2026</span><span class="status-tag">Preprint</span></div>
+        <h3 class="paper-title"><a href="lindsay-2026-sleep-associative-inference/">No evidence that overnight sleep improves associative inference</a></h3>
+        <p class="paper-authors">Lindsay, S., &amp; Wibroe, J.</p>
+        <p class="paper-summary">Sleep can help preserve learned associations, but evidence that it also helps people draw new inferences from them is mixed.</p>
+        <div class="paper-links">
+                    <a class="primary" href="lindsay-2026-sleep-associative-inference/">Abstract</a>
+          <a href="lindsay-2026-sleep-associative-inference/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.31234/osf.io/836jh_v1">DOI ↗</a>
+          <a href="https://github.com/brain-body-cognition/sleep-associative-inference">Code ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="preprint">
+        <div class="paper-meta"><span>Preprint, 2026</span><span class="status-tag">Preprint</span></div>
+        <h3 class="paper-title"><a href="richards-2026-oral-nasal-visual-search/">The impact of oral and nasal breathing on visual search performance: A pre-registered replication and extension</a></h3>
+        <p class="paper-authors">Richards, B., Skarratt, P., Holle, H., &amp; Lindsay, S.</p>
+        <p class="paper-summary">Neural activity can be entrained by nasal respiration, which has motivated claims that breathing route can influence attention.</p>
+        <div class="paper-links">
+                    <a class="primary" href="richards-2026-oral-nasal-visual-search/">Abstract</a>
+          <a href="https://osf.io/awu5q/">OSF ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2025">
+      <h2 class="section-label">2025</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Journal of Clinical and Experimental Neuropsychology, 2025</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="lyu-2025-verbal-fluency-difficulties-chinese/">Verbal fluency difficulties in Chinese insomnia patients: Insights from semantic and phonemic tasks</a></h3>
+        <p class="paper-authors">Yumeng Lyu, Shane Lindsay, Shufang Wang, Yongliang Zheng</p>
+        <p class="paper-summary">Insomnia is a prevalent sleep disorder associated with cognitive difficulties, including reduced performance in executive control and semantic memory.</p>
+        <div class="paper-links">
+                    <a class="primary" href="lyu-2025-verbal-fluency-difficulties-chinese/">Abstract</a>
+          <a href="lyu-2025-verbal-fluency-difficulties-chinese/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1080/13803395.2025.2572088">DOI ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Infant and Child Development, 2025</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="mather-2025-well-children-remember-fast/">How well do children remember fast-mapped words? A pre-registered meta-analysis of retention following the mutual exclusivity response</a></h3>
+        <p class="paper-authors">Emily Mather, Shane Lindsay</p>
+        <p class="paper-summary">There is widespread evidence that children display a mutual exclusivity response upon encountering new words. Children displaying this behaviour will select a novel, name‐unknown object in response to a novel label, rather than a familiar, name‐known object.</p>
+        <div class="paper-links">
+                    <a class="primary" href="mather-2025-well-children-remember-fast/">Abstract</a>
+          <a href="mather-2025-well-children-remember-fast/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1002/icd.70019">DOI ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Quarterly Journal of Experimental Psychology, 2025</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="richards-2025-oral-breathing-disrupt-memory/">Does oral breathing disrupt memory consolidation during waking rest? A registered report</a></h3>
+        <p class="paper-authors">Bethanie Richards, Henning Holle, Shane Lindsay</p>
+        <p class="paper-summary">Studies of waking rest, whereby passive rest is compared with an active task, have shown a benefit for declarative memory during short waking rest periods, which has been argued to result from the active task disrupting slow oscillations that occur during rest.</p>
+        <div class="paper-links">
+                    <a class="primary" href="richards-2025-oral-breathing-disrupt-memory/">Abstract</a>
+          <a href="richards-2025-oral-breathing-disrupt-memory/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1177/17470218251328994">DOI ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>BMC Biology, 2025</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="gould-2025-same-data-different-analysts/">Same data, different analysts: Variation in effect sizes due to analytical decisions in ecology and evolutionary biology</a></h3>
+        <p class="paper-authors">Elliot Gould, Hannah S. Fraser, Timothy H. Parker, Shinichi Nakagawa, Simon C. Griffith, et al.</p>
+        <p class="paper-summary">Although variation in effect sizes and predicted values among studies of similar phenomena is inevitable, such variation far exceeds what might be produced by sampling error alone.</p>
+        <div class="paper-links">
+                    <a class="primary" href="gould-2025-same-data-different-analysts/">Abstract</a>
+          <a href="gould-2025-same-data-different-analysts/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1186/s12915-024-02101-x">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2024">
+      <h2 class="section-label">2024</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Journal of Autism and Developmental Disorders, 2024</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="macinska-2024-visual-attention-dynamic-emotional/">Visual attention to dynamic emotional faces in adults on the autism spectrum</a></h3>
+        <p class="paper-authors">Sylwia Macinska, Shane Lindsay, Tjeerd Jellema</p>
+        <p class="paper-summary">Using eye-tracking, we studied allocation of attention to faces where the emotional expression and eye-gaze dynamically changed in an ecologically-valid manner.</p>
+        <div class="paper-links">
+                    <a class="primary" href="macinska-2024-visual-attention-dynamic-emotional/">Abstract</a>
+          <a href="macinska-2024-visual-attention-dynamic-emotional/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1007/s10803-023-05979-8">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2023">
+      <h2 class="section-label">2023</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Journal of Open Psychology Data, 2023</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="terry-2023-data-international-multi-centre/">Data from an international multi-centre study of statistics and mathematics anxieties and related variables in university students (the SMARVUS dataset)</a></h3>
+        <p class="paper-authors">Jenny Terry, Robert M. Ross, Tamás Nagy, Mauricio Salgado, Patricia Garrido-Vásquez, et al.</p>
+        <p class="paper-summary">This large, international dataset contains survey responses from N = 12,570 students from 100 universities in 35 countries, collected in 21 languages.</p>
+        <div class="paper-links">
+                    <a class="primary" href="terry-2023-data-international-multi-centre/">Abstract</a>
+          <a href="terry-2023-data-international-multi-centre/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.5334/jopd.80">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2022">
+      <h2 class="section-label">2022</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Language, Cognition and Neuroscience, 2022</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="lindsay-2022-plasticity-categories-speech-perception/">Plasticity of categories in speech perception and production</a></h3>
+        <p class="paper-authors">Shane Lindsay, Meghan Clayards, Silvia Gennari, M. Gareth Gaskell</p>
+        <p class="paper-summary">While perceptual categories exhibit plasticity following recently heard speech, evidence of effects on production has been mixed.</p>
+        <div class="paper-links">
+                    <a class="primary" href="lindsay-2022-plasticity-categories-speech-perception/">Abstract</a>
+          <a href="lindsay-2022-plasticity-categories-speech-perception/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1080/23273798.2021.2018471">DOI ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Infant and Child Development, 2022</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="lindsay-2022-developmental-psychologists-should-care/">Developmental psychologists should care about measurement precision</a></h3>
+        <p class="paper-authors">Shane Lindsay, Emily Mather</p>
+        <p class="paper-summary">In a wide ranging article in this journal, Byers‐Heinlein et al. (2022) make a persuasive case for paying close attention to reliability in developmental research.</p>
+        <div class="paper-links">
+                    <a class="primary" href="lindsay-2022-developmental-psychologists-should-care/">Abstract</a>
+          <a href="lindsay-2022-developmental-psychologists-should-care/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1002/icd.2321">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2020">
+      <h2 class="section-label">2020</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Quarterly Journal of Experimental Psychology, 2020</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="tseng-2020-semantic-interpretability-influence-masked/">Semantic interpretability does not influence masked priming effects</a></h3>
+        <p class="paper-authors">Hayley Tseng, Shane Lindsay, Colin J Davis</p>
+        <p class="paper-summary">Much of the recent masked nonword priming literature demonstrates no difference in priming between affixed and non-affixed nonword primes (e.g., maskity-MASK vs.</p>
+        <div class="paper-links">
+                    <a class="primary" href="tseng-2020-semantic-interpretability-influence-masked/">Abstract</a>
+          <a href="tseng-2020-semantic-interpretability-influence-masked/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1177/1747021819896766">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2019">
+      <h2 class="section-label">2019</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Cognitive Neuroscience, 2019</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="oconnor-2019-would-special-fm-process/">Why would a special FM process exist in adults, when it does not appear to exist in children?</a></h3>
+        <p class="paper-authors">Richard J. O’Connor, Shane Lindsay, Emily Mather, Kevin J. Riggs</p>
+        <p class="paper-summary">Cooper Greve, and Henson (this issue) caution restraint before accepting that a fast mapping (FM) process exists in adults.</p>
+        <div class="paper-links">
+                    <a class="primary" href="oconnor-2019-would-special-fm-process/">Abstract</a>
+          <a href="oconnor-2019-would-special-fm-process/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1080/17588928.2019.1574260">DOI ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Cognitive Neuroscience, 2019</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="gaskell-2019-reasons-doubt-generalizability-reliability/">Reasons to doubt the generalizability, reliability, and diagnosticity of fast mapping (FM) for rapid lexical integration</a></h3>
+        <p class="paper-authors">M. Gareth Gaskell, Shane Lindsay</p>
+        <p class="paper-summary">The possibility of fast mapping (FM) promoting rapid lexical integration challenges complementary systems accounts of word learning.</p>
+        <div class="paper-links">
+                    <a class="primary" href="gaskell-2019-reasons-doubt-generalizability-reliability/">Abstract</a>
+          <a href="gaskell-2019-reasons-doubt-generalizability-reliability/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1080/17588928.2019.1600487">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2018">
+      <h2 class="section-label">2018</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Proceedings of the Annual Meeting of the Cognitive Science Society, 2018</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="lindsay-2018-novel-word-visual-perception/">Interference effects of novel word-object learning on visual perception</a></h3>
+        <p class="paper-authors">Lindsay, S., &amp; Nightingale, R.</p>
+        <p class="paper-summary">Previous studies investigating effects of language comprehension on spatial processing have used existing words with pre-existing spatial associations.</p>
+        <div class="paper-links">
+                    <a class="primary" href="lindsay-2018-novel-word-visual-perception/">Abstract</a>
+          <a href="lindsay-2018-novel-word-visual-perception/paper.pdf">PDF</a>
+          <a href="https://escholarship.org/uc/item/0b3118pc">Proceedings ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Cortex, 2018</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="cairney-2018-sleep-preserves-original-distorted/">Sleep preserves original and distorted memory traces</a></h3>
+        <p class="paper-authors">Scott A. Cairney, Shane Lindsay, Ken A. Paller, M. Gareth Gaskell</p>
+        <p class="paper-summary">Retrieval facilitates the long-term retention of memories, but may also enable stored representations to be updated with new information that is available at the time of retrieval.</p>
+        <div class="paper-links">
+                    <a class="primary" href="cairney-2018-sleep-preserves-original-distorted/">Abstract</a>
+          <a href="cairney-2018-sleep-preserves-original-distorted/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1016/j.cortex.2017.10.005">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2017">
+      <h2 class="section-label">2017</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Sleep, 2017</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="cairney-2017-mechanisms-memory-retrieval-slow/">Mechanisms of memory retrieval in slow-wave sleep</a></h3>
+        <p class="paper-authors">Scott A Cairney, Justyna M Sobczak, Shane Lindsay, M Gareth Gaskell</p>
+        <p class="paper-summary">Study Objectives: Memories are strengthened during sleep. The benefits of sleep for memory can be enhanced by re-exposing the sleeping brain to auditory cues; a technique known as targeted memory reactivation (TMR).</p>
+        <div class="paper-links">
+                    <a class="primary" href="cairney-2017-mechanisms-memory-retrieval-slow/">Abstract</a>
+          <a href="cairney-2017-mechanisms-memory-retrieval-slow/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1093/sleep/zsx114">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2016">
+      <h2 class="section-label">2016</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Sleep, 2016</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="cairney-2016-benefits-targeted-memory-reactivation/">The benefits of targeted memory reactivation for consolidation in sleep are contingent on memory accuracy and direct cue-memory associations</a></h3>
+        <p class="paper-authors">Scott A. Cairney, Shane Lindsay, Justyna M. Sobczak, Ken A. Paller, M. Gareth Gaskell</p>
+        <p class="paper-summary">To investigate how the effects of targeted memory reactivation (TMR) are influenced by memory accuracy prior to sleep and the presence or absence of direct cue-memory associations.</p>
+        <div class="paper-links">
+                    <a class="primary" href="cairney-2016-benefits-targeted-memory-reactivation/">Abstract</a>
+          <a href="cairney-2016-benefits-targeted-memory-reactivation/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.5665/sleep.5772">DOI ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Journal of Experimental Psychology: Learning, Memory, and Cognition, 2016</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="kamide-2016-event-processing-visual-world/">Event processing in the visual world: Projected motion paths during spoken sentence comprehension</a></h3>
+        <p class="paper-authors">Yuki Kamide, Shane Lindsay, Christoph Scheepers, Anuenue Kukona</p>
+        <p class="paper-summary">Motion events in language describe the movement of an entity to another location along a path. In 2 eye-tracking experiments, we found that comprehension of motion events involves the online construction of a spatial mental model that integrates language with the visual world.</p>
+        <div class="paper-links">
+                    <a class="primary" href="kamide-2016-event-processing-visual-world/">Abstract</a>
+          <a href="kamide-2016-event-processing-visual-world/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1037/xlm0000199">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2015">
+      <h2 class="section-label">2015</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Neuropsychologia, 2015</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="tham-2015-markers-automaticity-sleep-associated/">Markers of automaticity in sleep-associated consolidation of novel words</a></h3>
+        <p class="paper-authors">Elaine K.H. Tham, Shane Lindsay, M. Gareth Gaskell</p>
+        <p class="paper-summary">Two experiments investigated effects of sleep on consolidation and integration of novel form-meaning mappings using size congruity and semantic distance paradigms.</p>
+        <div class="paper-links">
+                    <a class="primary" href="tham-2015-markers-automaticity-sleep-associated/">Abstract</a>
+          <a href="tham-2015-markers-automaticity-sleep-associated/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1016/j.neuropsychologia.2015.03.025">DOI ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Second Language Research, 2015</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="nakai-2015-prerequisite-l1-homophone-effects/">A prerequisite to L1 homophone effects in L2 spoken-word recognition</a></h3>
+        <p class="paper-authors">Satsuki Nakai, Shane Lindsay, Mitsuhiko Ota</p>
+        <p class="paper-summary">When both members of a phonemic contrast in L2 (second language) are perceptually mapped to a single phoneme in one’s L1 (first language), L2 words containing a member of that contrast can spuriously activate L2 words in spoken-word recognition.</p>
+        <div class="paper-links">
+                    <a class="primary" href="nakai-2015-prerequisite-l1-homophone-effects/">Abstract</a>
+          <a href="nakai-2015-prerequisite-l1-homophone-effects/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1177/0267658314534661">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2014">
+      <h2 class="section-label">2014</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Psychological Science, 2014</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="gaskell-2014-sleep-underpins-plasticity-language/">Sleep underpins the plasticity of language production</a></h3>
+        <p class="paper-authors">M. Gareth Gaskell, Jill Warker, Shane Lindsay, Rebecca Frost, James Guest, et al.</p>
+        <p class="paper-summary">The constraints that govern acceptable phoneme combinations in speech perception and production have considerable plasticity.</p>
+        <div class="paper-links">
+                    <a class="primary" href="gaskell-2014-sleep-underpins-plasticity-language/">Abstract</a>
+          <a href="gaskell-2014-sleep-underpins-plasticity-language/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1177/0956797614535937">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2013">
+      <h2 class="section-label">2013</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Journal of Cognitive Neuroscience, 2013</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="kriegerredwood-2013-selective-role-premotor-cortex/">The selective role of premotor cortex in speech perception: A contribution to phoneme judgements but not speech comprehension</a></h3>
+        <p class="paper-authors">Katya Krieger-Redwood, M. Gareth Gaskell, Shane Lindsay, Elizabeth Jefferies</p>
+        <p class="paper-summary">Several accounts of speech perception propose that the areas involved in producing language are also involved in perceiving it.</p>
+        <div class="paper-links">
+                    <a class="primary" href="kriegerredwood-2013-selective-role-premotor-cortex/">Abstract</a>
+          <a href="kriegerredwood-2013-selective-role-premotor-cortex/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1162/jocn_a_00463">DOI ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>PLoS ONE, 2013</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="lindsay-2013-dash-dawdle-verb-associated/">To dash or to dawdle: Verb-associated speed of motion influences eye movements during spoken sentence comprehension</a></h3>
+        <p class="paper-authors">Shane Lindsay, Christoph Scheepers, Yuki Kamide</p>
+        <p class="paper-summary">In describing motion events verbs of manner provide information about the speed of agents or objects in those events.</p>
+        <div class="paper-links">
+                    <a class="primary" href="lindsay-2013-dash-dawdle-verb-associated/">Abstract</a>
+          <a href="lindsay-2013-dash-dawdle-verb-associated/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1371/journal.pone.0067187">DOI ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Journal of Experimental Psychology: Learning, Memory, and Cognition, 2013</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="lindsay-2013-lexical-integration-novel-words/">Lexical integration of novel words without sleep</a></h3>
+        <p class="paper-authors">Shane Lindsay, M. Gareth Gaskell</p>
+        <p class="paper-summary">Learning a new word involves integration with existing lexical knowledge. Previous work has shown that sleep-associated memory consolidation processes are important for the engagement of novel items in lexical competition.</p>
+        <div class="paper-links">
+                    <a class="primary" href="lindsay-2013-lexical-integration-novel-words/">Abstract</a>
+          <a href="lindsay-2013-lexical-integration-novel-words/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1037/a0029243">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2012">
+      <h2 class="section-label">2012</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Journal of Memory and Language, 2012</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="lindsay-2012-novel-words-past-tenses/">Acquiring novel words and their past tenses: Evidence from lexical effects on phonetic categorisation</a></h3>
+        <p class="paper-authors">Shane Lindsay, Leanne M. Sedin, M. Gareth Gaskell</p>
+        <p class="paper-summary">Two experiments addressed how novel verbs come to be represented in the auditory input lexicon, and how the inflected forms of such novel words are acquired and recognised.</p>
+        <div class="paper-links">
+                    <a class="primary" href="lindsay-2012-novel-words-past-tenses/">Abstract</a>
+          <a href="lindsay-2012-novel-words-past-tenses/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1016/j.jml.2011.07.005">DOI ↗</a>
+        </div>
+      </article>
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Encyclopedia of the Sciences of Learning, 2012</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="lindsay-2012-word-learning-lifespan/">Word learning and lexical development across the lifespan</a></h3>
+        <p class="paper-authors">Shane Lindsay, M. Gareth Gaskell</p>
+        <p class="paper-summary">The scientific study of word learning across the lifespan is concerned with how adult language users come to acquire words in their own language, and how these lexical representations develop over time.</p>
+        <div class="paper-links">
+                    <a class="primary" href="lindsay-2012-word-learning-lifespan/">Abstract</a>
+          <a href="lindsay-2012-word-learning-lifespan/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1007/978-1-4419-1428-6_1018">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2010">
+      <h2 class="section-label">2010</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Language Learning, 2010</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="lindsay-2010-complementary-systems-account-word/">A complementary systems account of word learning in L1 and L2</a></h3>
+        <p class="paper-authors">Shane Lindsay, M. Gareth Gaskell</p>
+        <p class="paper-summary">We review a body of behavioral and neuroimaging research relating to the acquisition and integration of novel words.</p>
+        <div class="paper-links">
+                    <a class="primary" href="lindsay-2010-complementary-systems-account-word/">Abstract</a>
+          <a href="lindsay-2010-complementary-systems-account-word/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1111/j.1467-9922.2010.00600.x">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2009">
+      <h2 class="section-label">2009</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>In N. A. Taatgen &amp; H. van Rijn (Eds.), 2009</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="lindsay-2009-spaced-learning-novel-words/">Spaced learning and the lexical integration of novel words</a></h3>
+        <p class="paper-authors">Lindsay, S., &amp; Gaskell, M. G.</p>
+        <p class="paper-summary">Learning a new word involves integration with existing lexical knowledge. Previous work has shown that sleep-dependent memory consolidation processes are important for the engagement of novel items in lexical competition.</p>
+        <div class="paper-links">
+                    <a class="primary" href="lindsay-2009-spaced-learning-novel-words/">Abstract</a>
+          <a href="lindsay-2009-spaced-learning-novel-words/paper.pdf">PDF</a>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="year-group" data-year="2007">
+      <h2 class="section-label">2007</h2>
+      <div class="paper-list">
+      <article class="paper-card" data-status="published">
+        <div class="paper-meta"><span>Cognitive Science, 2007</span><span class="status-tag status-published">Published</span></div>
+        <h3 class="paper-title"><a href="bergen-2007-spatial-linguistic-aspects-visual/">Spatial and linguistic aspects of visual imagery in sentence comprehension</a></h3>
+        <p class="paper-authors">Benjamin K. Bergen, Shane Lindsay, Teenie Matlock, Srini Narayanan</p>
+        <p class="paper-summary">There is mounting evidence that language comprehension involves the activation of mental imagery of the content of utterances (; ; ; ; ; ; ).</p>
+        <div class="paper-links">
+                    <a class="primary" href="bergen-2007-spatial-linguistic-aspects-visual/">Abstract</a>
+          <a href="bergen-2007-spatial-linguistic-aspects-visual/paper.pdf">PDF</a>
+          <a href="https://doi.org/10.1080/03640210701530748">DOI ↗</a>
+        </div>
+      </article>
+      </div>
+    </section>
     <section class="about">
-      <p>Read more on the <a href="about.html">About</a> page; each entry links directly to its own code and data repository.</p>
+      <p>Read more on the <a href="about.html">About</a> page; each entry links directly to its archived PDF, official record, and code or data repository where available.</p>
     </section>
   </main>
   <script>
   document.addEventListener("DOMContentLoaded", function () {
-    var cards = Array.prototype.slice.call(document.querySelectorAll(".paper-card"));
-    var statuses = new Set(cards.map(function (c) { return c.getAttribute("data-status"); }));
+    var groups = Array.prototype.slice.call(document.querySelectorAll(".year-group"));
     var bar = document.getElementById("status-filters");
-    if (bar && statuses.size > 1) {
-      bar.classList.add("visible");
-      bar.querySelectorAll(".filter-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var f = btn.getAttribute("data-filter");
-          bar.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
-          cards.forEach(function (c) { c.hidden = (f !== "all" && c.getAttribute("data-status") !== f); });
+    if (!bar) return;
+    bar.querySelectorAll(".filter-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var f = btn.getAttribute("data-filter");
+        bar.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        groups.forEach(function (g) {
+          var visible = 0;
+          g.querySelectorAll(".paper-card").forEach(function (c) {
+            var show = (f === "all" || c.getAttribute("data-status") === f);
+            c.hidden = !show;
+            if (show) visible += 1;
+          });
+          g.hidden = (visible === 0);
         });
       });
-    }
+    });
   });
   </script>
 </body>
