@@ -4,6 +4,8 @@
 import html
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path("/Users/sl/projects/papers")
@@ -968,6 +970,11 @@ def main():
         about_p.write_text(about_txt.replace(old_sent, new_sent, 1), encoding="utf-8")
 
     print(f"BUILT {len(entries)} backlist pages + rebuilt index.html ({n_all} total: {n_pub} published, {n_pre} preprints, {n_wp} working papers), catalog.json, llms.txt")
+    if "--sync-personal" in sys.argv:
+        subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "sync_personal_publications.py"), "--push"],
+            check=True,
+        )
 
 if __name__ == "__main__":
     main()
