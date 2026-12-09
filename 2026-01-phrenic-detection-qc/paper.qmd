@@ -87,7 +87,6 @@ format:
     <div class="wp-card-body">
       <div class="wp-ver-row">
         <div class="wp-ver-top"><span>Version v1</span><span class="wp-ver-date">9 Dec 2026</span></div>
-        <div class="wp-ver-doi">Zenodo DOI pending release</div>
       </div>
       <p class="wp-meta-note"><strong>Licence:</strong> CC BY 4.0 (text &amp; figures); MIT (code).</p>
     </div>
