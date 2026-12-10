@@ -7,10 +7,10 @@
     "authors": [
       "Shane Lindsay"
     ],
-    "description": "This dataset contains 344 sample covariance matrices derived from open participant-level data for fully within-participant 2 × 2 designs in 97 published cognitive studies. Comparisons span reaction time, accuracy, choice and response probability, physiological and oculomotor measures, model-derived outcomes and ratings. Each row represents one selected factorial comparison, outcome and participant sample, with sample sizes ranging from 9 to 1,510. It records the four condition means and standard deviations, all six pairwise Pearson correlations, factor-level labels, outcome units, study identifiers and whether the interaction was focal. Together, these statistics reconstruct the full 4 × 4 covariance matrix and allow main effects, interactions and other linear contrasts to be estimated with their sampling variances. The collection provides empirical distributions of covariance structure and design sensitivity for effect-size standardisation, power analysis, simulation and meta-analysis.",
+    "description": "This dataset contains 344 sample covariance matrices derived from open participant-level data for fully within-participant 2 × 2 designs in 97 published cognitive studies. Comparisons span reaction time, accuracy, choice and response probability, physiological and oculomotor measures, model-derived outcomes and ratings. Each row represents one selected factorial comparison, outcome and participant sample, with sample sizes ranging from 9 to 1,510. It records the four condition means and standard deviations, all six pairwise Pearson correlations, factor-level labels, outcome units, study identifiers and whether the interaction was focal. Each matrix has a curated experimental task family, alongside the original OpenCogData catalogue tags where supplied. Together, these statistics reconstruct the full 4 × 4 covariance matrix and allow main effects, interactions and other linear contrasts to be estimated with their sampling variances. The collection provides empirical distributions of covariance structure and design sensitivity for effect-size standardisation, power analysis, simulation and meta-analysis.",
     "summary": "A collection of 344 covariance matrices from 97 cognitive studies, covering reaction time, accuracy, choice and other outcomes in fully within-participant 2 × 2 designs.",
     "record_state": "published",
-    "source_commit": "7d3ad8e83033980650e38d91d7e41d3714de16e9",
+    "source_commit": "ea9bc36de69dff8f38081e59730775abb85595ee",
     "license": "CC-BY-4.0",
     "doi": null,
     "keywords": [
@@ -19,7 +19,9 @@
       "factorial contrasts",
       "effect sizes",
       "meta-analysis",
-      "power"
+      "power",
+      "experimental task families",
+      "OpenCogData"
     ],
     "files": [
       {
@@ -33,6 +35,12 @@
         "format": "Markdown",
         "path": "DATA_DICTIONARY.md",
         "role": "documentation"
+      },
+      {
+        "label": "Task classifications and sources",
+        "format": "CSV",
+        "path": "data/task_metadata.csv",
+        "role": "metadata"
       },
       {
         "label": "Supplement and source bibliography",

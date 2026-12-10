@@ -248,13 +248,13 @@
       "doi": null,
       "urls": {
         "html": "https://brain-body-cognition.github.io/outputs/covariance-matrices-2x2/",
-        "source": "https://github.com/shanelindsay/single-correlation-variance/tree/7d3ad8e83033980650e38d91d7e41d3714de16e9",
-        "data": "https://github.com/shanelindsay/single-correlation-variance/blob/7d3ad8e83033980650e38d91d7e41d3714de16e9/data/matrices.csv",
-        "download": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/7d3ad8e83033980650e38d91d7e41d3714de16e9/data/matrices.csv"
+        "source": "https://github.com/shanelindsay/single-correlation-variance/tree/ea9bc36de69dff8f38081e59730775abb85595ee",
+        "data": "https://github.com/shanelindsay/single-correlation-variance/blob/ea9bc36de69dff8f38081e59730775abb85595ee/data/matrices.csv",
+        "download": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/ea9bc36de69dff8f38081e59730775abb85595ee/data/matrices.csv"
       },
-      "description": "This dataset contains 344 sample covariance matrices derived from open participant-level data for fully within-participant 2 × 2 designs in 97 published cognitive studies. Comparisons span reaction time, accuracy, choice and response probability, physiological and oculomotor measures, model-derived outcomes and ratings. Each row represents one selected factorial comparison, outcome and participant sample, with sample sizes ranging from 9 to 1,510. It records the four condition means and standard deviations, all six pairwise Pearson correlations, factor-level labels, outcome units, study identifiers and whether the interaction was focal. Together, these statistics reconstruct the full 4 × 4 covariance matrix and allow main effects, interactions and other linear contrasts to be estimated with their sampling variances. The collection provides empirical distributions of covariance structure and design sensitivity for effect-size standardisation, power analysis, simulation and meta-analysis.",
+      "description": "This dataset contains 344 sample covariance matrices derived from open participant-level data for fully within-participant 2 × 2 designs in 97 published cognitive studies. Comparisons span reaction time, accuracy, choice and response probability, physiological and oculomotor measures, model-derived outcomes and ratings. Each row represents one selected factorial comparison, outcome and participant sample, with sample sizes ranging from 9 to 1,510. It records the four condition means and standard deviations, all six pairwise Pearson correlations, factor-level labels, outcome units, study identifiers and whether the interaction was focal. Each matrix has a curated experimental task family, alongside the original OpenCogData catalogue tags where supplied. Together, these statistics reconstruct the full 4 × 4 covariance matrix and allow main effects, interactions and other linear contrasts to be estimated with their sampling variances. The collection provides empirical distributions of covariance structure and design sensitivity for effect-size standardisation, power analysis, simulation and meta-analysis.",
       "record_state": "published",
-      "source_commit": "7d3ad8e83033980650e38d91d7e41d3714de16e9",
+      "source_commit": "ea9bc36de69dff8f38081e59730775abb85595ee",
       "license": "CC-BY-4.0",
       "keywords": [
         "covariance matrices",
@@ -262,7 +262,9 @@
         "factorial contrasts",
         "effect sizes",
         "meta-analysis",
-        "power"
+        "power",
+        "experimental task families",
+        "OpenCogData"
       ],
       "files": [
         {
@@ -270,32 +272,40 @@
           "format": "CSV",
           "path": "data/matrices.csv",
           "role": "data",
-          "url": "https://github.com/shanelindsay/single-correlation-variance/blob/7d3ad8e83033980650e38d91d7e41d3714de16e9/data/matrices.csv",
-          "download_url": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/7d3ad8e83033980650e38d91d7e41d3714de16e9/data/matrices.csv"
+          "url": "https://github.com/shanelindsay/single-correlation-variance/blob/ea9bc36de69dff8f38081e59730775abb85595ee/data/matrices.csv",
+          "download_url": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/ea9bc36de69dff8f38081e59730775abb85595ee/data/matrices.csv"
         },
         {
           "label": "Data dictionary",
           "format": "Markdown",
           "path": "DATA_DICTIONARY.md",
           "role": "documentation",
-          "url": "https://github.com/shanelindsay/single-correlation-variance/blob/7d3ad8e83033980650e38d91d7e41d3714de16e9/DATA_DICTIONARY.md",
-          "download_url": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/7d3ad8e83033980650e38d91d7e41d3714de16e9/DATA_DICTIONARY.md"
+          "url": "https://github.com/shanelindsay/single-correlation-variance/blob/ea9bc36de69dff8f38081e59730775abb85595ee/DATA_DICTIONARY.md",
+          "download_url": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/ea9bc36de69dff8f38081e59730775abb85595ee/DATA_DICTIONARY.md"
+        },
+        {
+          "label": "Task classifications and sources",
+          "format": "CSV",
+          "path": "data/task_metadata.csv",
+          "role": "metadata",
+          "url": "https://github.com/shanelindsay/single-correlation-variance/blob/ea9bc36de69dff8f38081e59730775abb85595ee/data/task_metadata.csv",
+          "download_url": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/ea9bc36de69dff8f38081e59730775abb85595ee/data/task_metadata.csv"
         },
         {
           "label": "Supplement and source bibliography",
           "format": "PDF",
           "path": "supplement.pdf",
           "role": "bibliography",
-          "url": "https://github.com/shanelindsay/single-correlation-variance/blob/7d3ad8e83033980650e38d91d7e41d3714de16e9/supplement.pdf",
-          "download_url": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/7d3ad8e83033980650e38d91d7e41d3714de16e9/supplement.pdf"
+          "url": "https://github.com/shanelindsay/single-correlation-variance/blob/ea9bc36de69dff8f38081e59730775abb85595ee/supplement.pdf",
+          "download_url": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/ea9bc36de69dff8f38081e59730775abb85595ee/supplement.pdf"
         },
         {
           "label": "CC BY 4.0 licence",
           "format": "Text",
           "path": "LICENSE-CC-BY-4.0",
           "role": "license",
-          "url": "https://github.com/shanelindsay/single-correlation-variance/blob/7d3ad8e83033980650e38d91d7e41d3714de16e9/LICENSE-CC-BY-4.0",
-          "download_url": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/7d3ad8e83033980650e38d91d7e41d3714de16e9/LICENSE-CC-BY-4.0"
+          "url": "https://github.com/shanelindsay/single-correlation-variance/blob/ea9bc36de69dff8f38081e59730775abb85595ee/LICENSE-CC-BY-4.0",
+          "download_url": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/ea9bc36de69dff8f38081e59730775abb85595ee/LICENSE-CC-BY-4.0"
         }
       ],
       "sources": [

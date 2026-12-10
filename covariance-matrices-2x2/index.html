@@ -15,7 +15,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Covariance matrices from 2 × 2 within-participant experiments",
-  "description": "This dataset contains 344 sample covariance matrices derived from open participant-level data for fully within-participant 2 × 2 designs in 97 published cognitive studies. Comparisons span reaction time, accuracy, choice and response probability, physiological and oculomotor measures, model-derived outcomes and ratings. Each row represents one selected factorial comparison, outcome and participant sample, with sample sizes ranging from 9 to 1,510. It records the four condition means and standard deviations, all six pairwise Pearson correlations, factor-level labels, outcome units, study identifiers and whether the interaction was focal. Together, these statistics reconstruct the full 4 × 4 covariance matrix and allow main effects, interactions and other linear contrasts to be estimated with their sampling variances. The collection provides empirical distributions of covariance structure and design sensitivity for effect-size standardisation, power analysis, simulation and meta-analysis.",
+  "description": "This dataset contains 344 sample covariance matrices derived from open participant-level data for fully within-participant 2 × 2 designs in 97 published cognitive studies. Comparisons span reaction time, accuracy, choice and response probability, physiological and oculomotor measures, model-derived outcomes and ratings. Each row represents one selected factorial comparison, outcome and participant sample, with sample sizes ranging from 9 to 1,510. It records the four condition means and standard deviations, all six pairwise Pearson correlations, factor-level labels, outcome units, study identifiers and whether the interaction was focal. Each matrix has a curated experimental task family, alongside the original OpenCogData catalogue tags where supplied. Together, these statistics reconstruct the full 4 × 4 covariance matrix and allow main effects, interactions and other linear contrasts to be estimated with their sampling variances. The collection provides empirical distributions of covariance structure and design sensitivity for effect-size standardisation, power analysis, simulation and meta-analysis.",
   "creator": [
     {
       "@type": "Person",
@@ -25,12 +25,12 @@
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "url": "https://brain-body-cognition.github.io/outputs/covariance-matrices-2x2/",
   "datePublished": "2026-12-10",
-  "version": "7d3ad8e83033980650e38d91d7e41d3714de16e9",
+  "version": "ea9bc36de69dff8f38081e59730775abb85595ee",
   "distribution": [
     {
       "@type": "DataDownload",
       "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/7d3ad8e83033980650e38d91d7e41d3714de16e9/data/matrices.csv"
+      "contentUrl": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/ea9bc36de69dff8f38081e59730775abb85595ee/data/matrices.csv"
     }
   ],
   "keywords": [
@@ -39,7 +39,9 @@
     "factorial contrasts",
     "effect sizes",
     "meta-analysis",
-    "power"
+    "power",
+    "experimental task families",
+    "OpenCogData"
   ],
   "isBasedOn": [
     "https://github.com/nimh-dsst/OpenCogData",
@@ -68,7 +70,7 @@
       <h1>Covariance matrices from 2 × 2 within-participant experiments</h1>
       <p class="authors">Shane Lindsay</p>
       <p class="venue">University of Hull</p>
-      <section aria-label="Abstract"><h2>Abstract</h2><p>This dataset contains 344 sample covariance matrices derived from open participant-level data for fully within-participant 2 × 2 designs in 97 published cognitive studies. Comparisons span reaction time, accuracy, choice and response probability, physiological and oculomotor measures, model-derived outcomes and ratings. Each row represents one selected factorial comparison, outcome and participant sample, with sample sizes ranging from 9 to 1,510. It records the four condition means and standard deviations, all six pairwise Pearson correlations, factor-level labels, outcome units, study identifiers and whether the interaction was focal. Together, these statistics reconstruct the full 4 × 4 covariance matrix and allow main effects, interactions and other linear contrasts to be estimated with their sampling variances. The collection provides empirical distributions of covariance structure and design sensitivity for effect-size standardisation, power analysis, simulation and meta-analysis.</p></section>
+      <section aria-label="Abstract"><h2>Abstract</h2><p>This dataset contains 344 sample covariance matrices derived from open participant-level data for fully within-participant 2 × 2 designs in 97 published cognitive studies. Comparisons span reaction time, accuracy, choice and response probability, physiological and oculomotor measures, model-derived outcomes and ratings. Each row represents one selected factorial comparison, outcome and participant sample, with sample sizes ranging from 9 to 1,510. It records the four condition means and standard deviations, all six pairwise Pearson correlations, factor-level labels, outcome units, study identifiers and whether the interaction was focal. Each matrix has a curated experimental task family, alongside the original OpenCogData catalogue tags where supplied. Together, these statistics reconstruct the full 4 × 4 covariance matrix and allow main effects, interactions and other linear contrasts to be estimated with their sampling variances. The collection provides empirical distributions of covariance structure and design sensitivity for effect-size standardisation, power analysis, simulation and meta-analysis.</p></section>
       <h2>Sources</h2>
       <p>OpenCogData contributes 291 matrices from 91 publications; six additional open releases supply 53 matrices from six publications.</p>
       <ul class="record-links"><li><a href="https://github.com/nimh-dsst/OpenCogData">OpenCogData (NIMH Data Science and Sharing Team)</a> <span class="source-count">(291 matrices)</span></li>
@@ -85,12 +87,13 @@
       <p class="back-row"><a href="../">&larr; Back to all outputs</a></p>
     </main>
     <aside class="rail" aria-label="Files and metadata">
-      <section class="record-section"><h2>Data and documentation</h2><a class="btn-primary" href="https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/7d3ad8e83033980650e38d91d7e41d3714de16e9/data/matrices.csv">Download matrices.csv</a><ul class="link-list"><li><a href="https://github.com/shanelindsay/single-correlation-variance/blob/7d3ad8e83033980650e38d91d7e41d3714de16e9/data/matrices.csv">Covariance matrices</a><span>CSV</span></li>
-<li><a href="https://github.com/shanelindsay/single-correlation-variance/blob/7d3ad8e83033980650e38d91d7e41d3714de16e9/DATA_DICTIONARY.md">Data dictionary</a><span>Markdown</span></li>
-<li><a href="https://github.com/shanelindsay/single-correlation-variance/blob/7d3ad8e83033980650e38d91d7e41d3714de16e9/supplement.pdf">Supplement and source bibliography</a><span>PDF</span></li>
-<li><a href="https://github.com/shanelindsay/single-correlation-variance/blob/7d3ad8e83033980650e38d91d7e41d3714de16e9/LICENSE-CC-BY-4.0">CC BY 4.0 licence</a><span>Text</span></li></ul></section>
-      <section class="record-section"><h2>Citation</h2><p class="record-citation">Lindsay, S. (2026). <em>Covariance matrices from 2 × 2 within-participant experiments</em> [Data set]. <a href="https://github.com/shanelindsay/single-correlation-variance/tree/7d3ad8e83033980650e38d91d7e41d3714de16e9">GitHub.</a></p></section>
-      <section class="record-section"><h2>Licence</h2><p><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><h2>Keywords</h2><p>covariance matrices, within-participant designs, factorial contrasts, effect sizes, meta-analysis, power</p></section>
+      <section class="record-section"><h2>Data and documentation</h2><a class="btn-primary" href="https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/ea9bc36de69dff8f38081e59730775abb85595ee/data/matrices.csv">Download matrices.csv</a><ul class="link-list"><li><a href="https://github.com/shanelindsay/single-correlation-variance/blob/ea9bc36de69dff8f38081e59730775abb85595ee/data/matrices.csv">Covariance matrices</a><span>CSV</span></li>
+<li><a href="https://github.com/shanelindsay/single-correlation-variance/blob/ea9bc36de69dff8f38081e59730775abb85595ee/DATA_DICTIONARY.md">Data dictionary</a><span>Markdown</span></li>
+<li><a href="https://github.com/shanelindsay/single-correlation-variance/blob/ea9bc36de69dff8f38081e59730775abb85595ee/data/task_metadata.csv">Task classifications and sources</a><span>CSV</span></li>
+<li><a href="https://github.com/shanelindsay/single-correlation-variance/blob/ea9bc36de69dff8f38081e59730775abb85595ee/supplement.pdf">Supplement and source bibliography</a><span>PDF</span></li>
+<li><a href="https://github.com/shanelindsay/single-correlation-variance/blob/ea9bc36de69dff8f38081e59730775abb85595ee/LICENSE-CC-BY-4.0">CC BY 4.0 licence</a><span>Text</span></li></ul></section>
+      <section class="record-section"><h2>Citation</h2><p class="record-citation">Lindsay, S. (2026). <em>Covariance matrices from 2 × 2 within-participant experiments</em> [Data set]. <a href="https://github.com/shanelindsay/single-correlation-variance/tree/ea9bc36de69dff8f38081e59730775abb85595ee">GitHub.</a></p></section>
+      <section class="record-section"><h2>Licence</h2><p><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><h2>Keywords</h2><p>covariance matrices, within-participant designs, factorial contrasts, effect sizes, meta-analysis, power, experimental task families, OpenCogData</p></section>
     </aside>
   </div>
 </body>
