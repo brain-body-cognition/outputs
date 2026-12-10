@@ -195,7 +195,7 @@ def render_software(item):
   </header>
   <div class="page-grid">
     <main>
-      <div class="eyebrow"><span>Software · v{esc(item['version'])} · 2026</span></div>
+      <div class="eyebrow software-eyebrow"><img class="software-icon-light" src="https://brain-body-cognition.github.io/assets/logos/genma-icon-light.svg" alt=""><img class="software-icon-dark" src="https://brain-body-cognition.github.io/assets/logos/genma-icon-dark.svg" alt=""><span>Software · v{esc(item['version'])} · 2026</span></div>
       <h1>{title}</h1>
       <p class="authors">{esc(item['authors_display'])}</p>
       <p class="venue">University of Hull</p>

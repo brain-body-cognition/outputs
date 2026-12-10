@@ -99,3 +99,10 @@ main section[aria-label="Abstract"] p { font-size: 1rem; line-height: 1.7; }
 .record-section .link-list li { border-top-color: var(--wp-border); gap: 0.6rem; }
 html[data-theme="dark"] .record-section p { color: #dde6f0; }
 .record-section a:not(.btn-primary) { color: var(--wp-teal); text-underline-offset: 0.16em; }
+
+/* Software record mark, matching the shared theme. */
+.software-eyebrow { display: flex; align-items: center; gap: 0.55rem; }
+.software-eyebrow img { width: 32px; height: 24px; }
+.software-icon-dark { display: none; }
+html[data-theme="dark"] .software-icon-light { display: none; }
+html[data-theme="dark"] .software-icon-dark { display: inline-block; }
