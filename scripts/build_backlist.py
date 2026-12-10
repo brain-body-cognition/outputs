@@ -788,6 +788,7 @@ def main():
             "authors": e.get("cr_authors") or [e["authors_apa"]],
             "summary_html": html.escape(short_summary(e["abstract"])),
             "summary_plain": short_summary(e["abstract"]),
+            "abstract": e["abstract"],
             "doi": e.get("doi"),
             "has_pdf": has_pdf,
             "urls": urls,
@@ -799,6 +800,12 @@ def main():
         })
 
     # Insert full-web working papers at top of 2026 (newest working paper first)
+    # Read the actual Quarto-rendered abstract, not the catalogue summary.
+    for item in (wp02, wp01):
+        source = (ROOT / item["slug"] / "index.html").read_text("utf-8")
+        match = re.search(r'<div class="abstract">\s*<div class="block-title">Abstract</div>\s*(.*?)\s*</div>', source, re.S)
+        if match:
+            item["abstract"] = html.unescape(re.sub(r"<[^>]+>", "", match.group(1))).strip()
     all_items.extend([wp02, wp01])
     for item in all_items:
         item["resource_type"] = "publication"
@@ -827,19 +834,19 @@ def main():
         for it in by_year[y]:
             links = []
             if it["edition"] == "resource-record":
-                links.append(f'<a class="primary" href="{it["slug"]}/">View dataset</a>')
+                links.append(f'<a class="primary" href="{it["urls"]["html"]}">View dataset</a>')
                 links.append(f'<a href="{html.escape(it["urls"]["download"])}"><span>CSV</span></a>')
                 links.append(f'<a href="{html.escape(it["urls"]["source"])}">{icon_svg("github")}<span>Source ↗</span></a>')
             elif it["edition"] == "full-web":
-                links.append(f'<a class="primary" href="{it["slug"]}/">Read</a>')
-                links.append(f'<a href="{it["slug"]}/paper.pdf">{icon_svg("pdf")}<span>PDF</span></a>')
+                links.append(f'<a class="primary" href="{it["urls"]["html"]}">Read</a>')
+                links.append(f'<a href="{it["urls"]["pdf"]}">{icon_svg("pdf")}<span>PDF</span></a>')
                 for lbl, href in it.get("extra_links", []):
                     ico = icon_svg(icon_for_extra(lbl, href))
                     links.append(f'<a href="{html.escape(href)}">{ico}<span>{html.escape(lbl)}</span></a>')
             else:
-                links.append(f'<a class="primary" href="{it["slug"]}/">Abstract</a>')
+
                 if it.get("has_pdf"):
-                    links.append(f'<a href="{it["slug"]}/paper.pdf">{icon_svg("pdf")}<span>PDF</span></a>')
+                    links.append(f'<a href="{it["urls"]["pdf"]}">{icon_svg("pdf")}<span>PDF</span></a>')
                 if it["status"] == "preprint" and it.get("psyarxiv"):
                     links.append(f'<a href="{html.escape(it["psyarxiv"])}">{icon_svg("psyarxiv")}<span>PsyArXiv ↗</span></a>')
                 elif it["status"] == "preprint" and it.get("biorxiv"):
@@ -862,11 +869,13 @@ def main():
                 if it["resource_type"] == "publication"
                 else f'<span class="status-label type-{it["resource_type"]}">{html.escape(it["type_label"])}</span>'
             )
+            abstract = it.get("abstract") or (it.get("description") if it["resource_type"] == "dataset" else None)
+            disclosure = (f'<details class="paper-abstract"><summary>Abstract</summary><p>{html.escape(abstract)}</p></details>' if abstract else "")
             cards.append(f"""      <article class="paper-card" data-type="{it["resource_type"]}" data-status="{it["status"] or ""}">
         <div class="paper-meta"><span>{html.escape(it["meta_line"])}</span>{badge}</div>
-        <h3 class="paper-title"><a href="{it["slug"]}/">{html.escape(it["title"])}</a></h3>
+        <h3 class="paper-title"><a href="{it["urls"]["html"]}">{html.escape(it["title"])}</a></h3>
         <p class="paper-authors">{html.escape(it["authors_display"])}</p>
-        <p class="paper-summary">{it["summary_html"]}</p>
+        {disclosure}
         <div class="paper-links">
           {chr(10).join("          " + a for a in links)}
         </div>
@@ -964,8 +973,11 @@ def main():
     .paper-title a {{ color: var(--wp-ink); text-decoration: none; }}
     .paper-title a:hover {{ color: var(--wp-teal); }}
     .paper-authors {{ font-size: 0.86rem; color: var(--wp-muted); margin: 0 0 0.65rem 0; }}
-    .paper-summary {{ font-size: 0.91rem; color: var(--wp-body); margin: 0 0 0.95rem 0; max-width: 78ch; }}
-    .paper-summary code {{ font-family: var(--wp-mono); font-size: 0.84em; background: #f2f5f8; padding: 0.08em 0.32em; border-radius: 4px; color: #1e293b; }}
+    .paper-abstract {{ font-size: 0.86rem; color: var(--wp-body); margin: 0 0 0.75rem 0; max-width: 78ch; }}
+    .paper-abstract summary {{ width: fit-content; cursor: pointer; color: var(--wp-teal); font-weight: 550; }}
+    .paper-abstract summary:hover {{ text-decoration: underline; }}
+    .paper-abstract summary:focus-visible {{ outline: 2px solid var(--wp-teal); outline-offset: 3px; }}
+    .paper-abstract p {{ margin: 0.5rem 0 0; line-height: 1.65; }}
     .paper-links {{ display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }}
     .paper-links a {{ display: inline-flex; align-items: center; gap: 0.38rem; font-size: 0.8rem; font-weight: 550; padding: 0.34rem 0.72rem; border-radius: 4px; text-decoration: none; border: 1px solid #d8dde4; color: var(--wp-ink); background: #ffffff; transition: border-color 0.15s ease, color 0.15s ease; }}
     .paper-links a .link-ico {{ width: 14px; height: 14px; flex-shrink: 0; color: var(--wp-muted); transition: color 0.15s ease; }}
