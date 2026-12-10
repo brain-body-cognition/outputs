@@ -122,5 +122,72 @@
       }
     ],
     "date": "2026-12-10"
+  },
+  {
+    "id": "genma",
+    "resource_type": "software",
+    "year": 2026,
+    "date": "2026-12-10",
+    "title": "GenMA: A Python Package for Generative Meta-Analysis",
+    "authors": [
+      "Shane Lindsay"
+    ],
+    "description": "GenMA models how scientific evidence is generated, from measurement and experimental design through statistical analysis, reporting and publication selection. The Python package synthesises one-degree-of-freedom experimental effects across independent-groups, repeated-measures and factorial designs using study-level test statistics and information about experimental sensitivity. It provides fast random-effects estimation, Bayesian model averaging across effect, heterogeneity and publication-bias models, participant-level simulation, power, sample-size planning and replication prediction. The release includes worked examples and numerical validation.",
+    "summary": "Generative meta-analysis of experimental contrasts, with Bayesian model averaging, simulation, power and replication prediction.",
+    "record_state": "published",
+    "source_commit": "8cc677a2115bbb81c8282fef01c8215119f3befb",
+    "source_repository": "https://github.com/brain-body-cognition/GenMA",
+    "license": "MIT",
+    "license_data": "CC-BY-4.0 (see DATA-ATTRIBUTION.md)",
+    "doi": "10.5281/zenodo.25061366",
+    "concept_doi": "10.5281/zenodo.25061365",
+    "version": "0.1.1",
+    "keywords": [
+      "meta-analysis",
+      "Bayesian model averaging",
+      "experimental design",
+      "publication bias",
+      "statistical power",
+      "Python"
+    ],
+    "urls": {
+      "html": "https://brain-body-cognition.github.io/outputs/genma/",
+      "source": "https://github.com/brain-body-cognition/GenMA",
+      "release": "https://github.com/brain-body-cognition/GenMA/releases/tag/v0.1.1",
+      "zenodo": "https://zenodo.org/records/25061366",
+      "doi": "https://doi.org/10.5281/zenodo.25061366",
+      "concept_doi": "https://doi.org/10.5281/zenodo.25061365",
+      "lab": "https://brain-body-cognition.github.io/genma-lab/",
+      "download": "https://zenodo.org/records/25061366/files/GenMA-v0.1.1-public-source.zip?download=1",
+      "docs": "https://github.com/brain-body-cognition/GenMA/tree/v0.1.1/docs"
+    },
+    "files": [
+      {
+        "label": "Audited source archive",
+        "format": "ZIP",
+        "path": "GenMA-v0.1.1-public-source.zip",
+        "role": "source",
+        "url": "https://zenodo.org/records/25061366/files/GenMA-v0.1.1-public-source.zip?download=1",
+        "download_url": "https://zenodo.org/records/25061366/files/GenMA-v0.1.1-public-source.zip?download=1"
+      },
+      {
+        "label": "Python wheel",
+        "format": "WHL",
+        "path": "genma-0.1.1-py3-none-any.whl",
+        "role": "software",
+        "url": "https://zenodo.org/records/25061366/files/genma-0.1.1-py3-none-any.whl?download=1",
+        "download_url": "https://zenodo.org/records/25061366/files/genma-0.1.1-py3-none-any.whl?download=1"
+      },
+      {
+        "label": "Python source distribution",
+        "format": "TAR.GZ",
+        "path": "genma-0.1.1.tar.gz",
+        "role": "software",
+        "url": "https://zenodo.org/records/25061366/files/genma-0.1.1.tar.gz?download=1",
+        "download_url": "https://zenodo.org/records/25061366/files/genma-0.1.1.tar.gz?download=1"
+      }
+    ],
+    "sources": [],
+    "related": []
   }
 ]

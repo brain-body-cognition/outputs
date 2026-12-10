@@ -833,7 +833,12 @@ def main():
         cards = []
         for it in by_year[y]:
             links = []
-            if it["edition"] == "resource-record":
+            if it["resource_type"] == "software":
+                links.append(f'<a class="primary" href="{it["urls"]["html"]}">View software</a>')
+                links.append(f'<a href="{html.escape(it["urls"]["source"])}">{icon_svg("github")}<span>GitHub ↗</span></a>')
+                links.append(f'<a href="{html.escape(it["urls"]["lab"])}">{icon_svg("web")}<span>GenMA Lab ↗</span></a>')
+                links.append(f'<a href="{html.escape(it["urls"]["doi"])}">{icon_svg("doi")}<span>DOI ↗</span></a>')
+            elif it["edition"] == "resource-record":
                 links.append(f'<a class="primary" href="{it["urls"]["html"]}">View dataset</a>')
                 links.append(f'<a href="{html.escape(it["urls"]["download"])}"><span>CSV</span></a>')
                 links.append(f'<a href="{html.escape(it["urls"]["source"])}">{icon_svg("github")}<span>Source ↗</span></a>')
@@ -869,7 +874,7 @@ def main():
                 if it["resource_type"] == "publication"
                 else f'<span class="status-label type-{it["resource_type"]}">{html.escape(it["type_label"])}</span>'
             )
-            abstract = it.get("abstract") or (it.get("description") if it["resource_type"] == "dataset" else None)
+            abstract = it.get("abstract") or (it.get("description") if it["resource_type"] != "publication" else None)
             disclosure = (f'<details class="paper-abstract"><summary>Abstract</summary><p>{html.escape(abstract)}</p></details>' if abstract else "")
             cards.append(f"""      <article class="paper-card" data-type="{it["resource_type"]}" data-status="{it["status"] or ""}">
         <div class="paper-meta"><span>{html.escape(it["meta_line"])}</span>{badge}</div>
@@ -1143,6 +1148,9 @@ def main():
         if it["resource_type"] != "publication":
             for key in ("description", "record_state", "source_commit", "license", "keywords", "files", "sources", "related", "source_repository"):
                 rec[key] = it[key]
+        if it["resource_type"] == "software":
+            for key in ("version", "concept_doi", "license_data"):
+                rec[key] = it[key]
         catalog_papers.append(rec)
 
     catalog = {
@@ -1181,6 +1189,8 @@ def main():
             extra.append(f"DOI: https://doi.org/{it['doi']}")
         if it["resource_type"] == "dataset":
             extra.extend([f"CSV: {it['urls']['download']}", f"Source: {it['urls']['source']}"])
+        if it["resource_type"] == "software":
+            extra.extend([f"GitHub: {it['urls']['source']}", f"Lab: {it['urls']['lab']}", f"All versions DOI: {it['urls']['concept_doi']}"])
         llms_lines.append(f"- [{it['meta_line']}: {it['title']}]({target}): {it['summary_plain']} {' | '.join(extra)}")
     (ROOT / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
 
