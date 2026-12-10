@@ -13,7 +13,7 @@ from output_records import RESOURCE_TYPES, TYPE_NAMES, build_output_items
 ROOT = Path(__file__).resolve().parent.parent
 RAW_JSON = Path("/tmp/paper_port_prototype/backlist_raw.json")
 DATA_JSON = ROOT / "data" / "backlist_papers.json"
-SITE_URL = "https://brain-body-cognition.github.io/papers/"
+SITE_URL = "https://brain-body-cognition.github.io/outputs/"
 
 # Verified verbatim abstracts extracted from the 9 PDFs / OSF / stage2_manuscript.qmd
 EXTRACTED_ABSTRACTS = {
@@ -1119,7 +1119,7 @@ def main():
         "institution": "University of Hull",
         "lead": "Shane Lindsay",
         "site_url": SITE_URL,
-        "repository": "https://github.com/brain-body-cognition/papers",
+        "repository": "https://github.com/brain-body-cognition/outputs",
         "updated": "2026-12-10",
         "resource_types": RESOURCE_TYPES,
         "outputs": catalog_papers,
@@ -1136,7 +1136,7 @@ def main():
         f"- Outputs index: {SITE_URL}",
         f"- About: {SITE_URL}about.html",
         f"- Structured catalog (JSON): {SITE_URL}catalog.json",
-        "- Repository: https://github.com/brain-body-cognition/papers",
+        "- Repository: https://github.com/brain-body-cognition/outputs",
         "",
         "## Outputs",
         "",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate shanelindsay.github.io/publications.md from the single-source-of-truth Papers archive."""
+"""Generate shanelindsay.github.io/publications.md from the single-source-of-truth Outputs catalogue."""
 
 import argparse
 import base64
@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_JSON = ROOT / "data" / "backlist_papers.json"
 CATALOG_JSON = ROOT / "catalog.json"
-SITE_URL = "https://brain-body-cognition.github.io/papers/"
+SITE_URL = "https://brain-body-cognition.github.io/outputs/"
 PERSONAL_REPO = "shanelindsay/shanelindsay.github.io"
 PERSONAL_PATH = "publications.md"
 PERSONAL_BRANCH = "master"
@@ -86,9 +86,9 @@ def build_publications_md() -> str:
         "permalink: /publications/",
         "published: true",
         "---",
-        "<!-- Generated from brain-body-cognition/papers via scripts/sync_personal_publications.py -->",
+        "<!-- Generated from brain-body-cognition/outputs via scripts/sync_personal_publications.py -->",
         "",
-        "[Google Scholar]({{ site.google_scholar_url }}), [Worktribe]({{ site.worktribe_url }}), [Full Papers Archive](https://brain-body-cognition.github.io/papers/)",
+        "[Google Scholar]({{ site.google_scholar_url }}), [Worktribe]({{ site.worktribe_url }}), [Research Outputs](https://brain-body-cognition.github.io/outputs/)",
         "",
     ]
 
@@ -150,7 +150,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", type=Path, help="Write generated publications.md to a local path")
     parser.add_argument("--push", action="store_true", help="Push updated publications.md to shanelindsay/shanelindsay.github.io via gh api")
-    parser.add_argument("--message", default="Sync publications.md from brain-body-cognition/papers", help="Git commit message when using --push")
+    parser.add_argument("--message", default="Sync publications.md from brain-body-cognition/outputs", help="Git commit message when using --push")
     args = parser.parse_args()
 
     md = build_publications_md()
