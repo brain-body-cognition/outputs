@@ -1,13 +1,22 @@
 {
-  "series": "Brain, Body & Cognition Papers",
+  "series": "Brain, Body & Cognition Outputs",
   "institution": "University of Hull",
   "lead": "Shane Lindsay",
   "site_url": "https://brain-body-cognition.github.io/papers/",
   "repository": "https://github.com/brain-body-cognition/papers",
-  "updated": "2026-12-09",
-  "papers": [
+  "updated": "2026-12-10",
+  "resource_types": {
+    "publication": "Publications",
+    "dataset": "Datasets",
+    "software": "Software",
+    "presentation": "Presentations",
+    "interactive": "Interactive resources",
+    "other": "Other"
+  },
+  "outputs": [
     {
       "id": "lindsay-2027-fast-mapping-accelerate-lexical",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -31,6 +40,7 @@
     },
     {
       "id": "recent-remote-cue-generalisation",
+      "resource_type": "publication",
       "status": "working-paper",
       "peer_reviewed": false,
       "edition": "full-web",
@@ -63,6 +73,7 @@
     },
     {
       "id": "phrenic-detection-qc",
+      "resource_type": "publication",
       "status": "working-paper",
       "peer_reviewed": false,
       "edition": "full-web",
@@ -98,6 +109,7 @@
     },
     {
       "id": "lindsay-2026-single-correlation-variance",
+      "resource_type": "publication",
       "status": "preprint",
       "peer_reviewed": false,
       "edition": "abstract-pdf",
@@ -119,6 +131,7 @@
     },
     {
       "id": "lucas-2026-novel-words-mouse-tracking",
+      "resource_type": "publication",
       "status": "preprint",
       "peer_reviewed": false,
       "edition": "abstract-pdf",
@@ -139,6 +152,7 @@
     },
     {
       "id": "roberts-2026-respiratory-phase-attention",
+      "resource_type": "publication",
       "status": "preprint",
       "peer_reviewed": false,
       "edition": "abstract-pdf",
@@ -158,6 +172,7 @@
     },
     {
       "id": "terry-2026-fault-in-our-stars",
+      "resource_type": "publication",
       "status": "preprint",
       "peer_reviewed": false,
       "edition": "abstract-pdf",
@@ -178,6 +193,7 @@
     },
     {
       "id": "wibroe-2026-sleep-associative-inference",
+      "resource_type": "publication",
       "status": "preprint",
       "peer_reviewed": false,
       "edition": "abstract-pdf",
@@ -200,6 +216,7 @@
     },
     {
       "id": "richards-2026-oral-nasal-visual-search",
+      "resource_type": "publication",
       "status": "preprint",
       "peer_reviewed": false,
       "edition": "abstract-pdf",
@@ -217,7 +234,140 @@
       }
     },
     {
+      "id": "covariance-matrices-2x2",
+      "resource_type": "dataset",
+      "status": null,
+      "peer_reviewed": null,
+      "edition": "resource-record",
+      "year": 2026,
+      "date": "2026-12-10",
+      "title": "Covariance matrices from 2 × 2 within-participant experiments",
+      "authors": [
+        "Shane Lindsay"
+      ],
+      "doi": null,
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/covariance-matrices-2x2/",
+        "source": "https://github.com/shanelindsay/single-correlation-variance/tree/7d3ad8e83033980650e38d91d7e41d3714de16e9",
+        "data": "https://github.com/shanelindsay/single-correlation-variance/blob/7d3ad8e83033980650e38d91d7e41d3714de16e9/data/matrices.csv",
+        "download": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/7d3ad8e83033980650e38d91d7e41d3714de16e9/data/matrices.csv"
+      },
+      "description": "This dataset contains 344 sample covariance matrices derived from open participant-level data for fully within-participant 2 × 2 designs in 97 published cognitive studies. Comparisons span reaction time, accuracy, choice and response probability, physiological and oculomotor measures, model-derived outcomes and ratings. Each row represents one selected factorial comparison, outcome and participant sample, with sample sizes ranging from 9 to 1,510. It records the four condition means and standard deviations, all six pairwise Pearson correlations, factor-level labels, outcome units, study identifiers and whether the interaction was focal. Together, these statistics reconstruct the full 4 × 4 covariance matrix and allow main effects, interactions and other linear contrasts to be estimated with their sampling variances. The collection provides empirical distributions of covariance structure and design sensitivity for effect-size standardisation, power analysis, simulation and meta-analysis.",
+      "record_state": "published",
+      "source_commit": "7d3ad8e83033980650e38d91d7e41d3714de16e9",
+      "license": "CC-BY-4.0",
+      "keywords": [
+        "covariance matrices",
+        "within-participant designs",
+        "factorial contrasts",
+        "effect sizes",
+        "meta-analysis",
+        "power"
+      ],
+      "files": [
+        {
+          "label": "Covariance matrices",
+          "format": "CSV",
+          "path": "data/matrices.csv",
+          "role": "data",
+          "url": "https://github.com/shanelindsay/single-correlation-variance/blob/7d3ad8e83033980650e38d91d7e41d3714de16e9/data/matrices.csv",
+          "download_url": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/7d3ad8e83033980650e38d91d7e41d3714de16e9/data/matrices.csv"
+        },
+        {
+          "label": "Data dictionary",
+          "format": "Markdown",
+          "path": "DATA_DICTIONARY.md",
+          "role": "documentation",
+          "url": "https://github.com/shanelindsay/single-correlation-variance/blob/7d3ad8e83033980650e38d91d7e41d3714de16e9/DATA_DICTIONARY.md",
+          "download_url": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/7d3ad8e83033980650e38d91d7e41d3714de16e9/DATA_DICTIONARY.md"
+        },
+        {
+          "label": "Supplement and source bibliography",
+          "format": "PDF",
+          "path": "supplement.pdf",
+          "role": "bibliography",
+          "url": "https://github.com/shanelindsay/single-correlation-variance/blob/7d3ad8e83033980650e38d91d7e41d3714de16e9/supplement.pdf",
+          "download_url": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/7d3ad8e83033980650e38d91d7e41d3714de16e9/supplement.pdf"
+        },
+        {
+          "label": "CC BY 4.0 licence",
+          "format": "Text",
+          "path": "LICENSE-CC-BY-4.0",
+          "role": "license",
+          "url": "https://github.com/shanelindsay/single-correlation-variance/blob/7d3ad8e83033980650e38d91d7e41d3714de16e9/LICENSE-CC-BY-4.0",
+          "download_url": "https://raw.githubusercontent.com/shanelindsay/single-correlation-variance/7d3ad8e83033980650e38d91d7e41d3714de16e9/LICENSE-CC-BY-4.0"
+        }
+      ],
+      "sources": [
+        {
+          "label": "OpenCogData (NIMH Data Science and Sharing Team)",
+          "url": "https://github.com/nimh-dsst/OpenCogData",
+          "matrices": 291,
+          "publications": 91
+        },
+        {
+          "label": "Action-sentence compatibility effect (ACE), Morey, Kaschak and colleagues (2022)",
+          "url": "https://osf.io/4dru9/",
+          "matrices": 18,
+          "publications": 1
+        },
+        {
+          "label": "Participant nonnaïveté and reproducibility, Zwaan et al. (2018)",
+          "url": "https://osf.io/b27fd/",
+          "matrices": 18,
+          "publications": 1
+        },
+        {
+          "label": "Self-Regulation Ontology, Eisenberg et al. (2019)",
+          "url": "https://github.com/IanEisenberg/Self_Regulation_Ontology",
+          "matrices": 5,
+          "publications": 1
+        },
+        {
+          "label": "Self-regulation dataset, Bissett et al. (2024)",
+          "url": "https://openneuro.org/datasets/ds004636/",
+          "additional_links": [
+            {
+              "label": "OSF",
+              "url": "https://osf.io/sjvnw/"
+            }
+          ],
+          "matrices": 5,
+          "publications": 1
+        },
+        {
+          "label": "Reliability paradox, Hedge et al. (2018)",
+          "url": "https://osf.io/cwzds/",
+          "matrices": 4,
+          "publications": 1
+        },
+        {
+          "label": "Dual Mechanisms of Cognitive Control (DMCC), Etzel et al. (2022)",
+          "url": "https://openneuro.org/datasets/ds003465/",
+          "matrices": 3,
+          "publications": 1
+        }
+      ],
+      "related": [
+        {
+          "label": "Why a Single Correlation Misstates Effect Variance in Within-Participant Designs",
+          "type": "publication",
+          "stage": "preprint",
+          "url": "https://brain-body-cognition.github.io/papers/lindsay-2026-single-correlation-variance/",
+          "doi": "10.31234/r5spf"
+        },
+        {
+          "label": "Manuscript in preparation (generative meta-analysis of experimental contrasts)",
+          "type": "publication",
+          "stage": "in-preparation",
+          "url": null
+        }
+      ],
+      "source_repository": "https://github.com/shanelindsay/single-correlation-variance"
+    },
+    {
       "id": "lyu-2025-verbal-fluency-difficulties-chinese",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -240,6 +390,7 @@
     },
     {
       "id": "mather-2025-well-children-remember-fast",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -260,6 +411,7 @@
     },
     {
       "id": "richards-2025-oral-breathing-disrupt-memory",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -281,6 +433,7 @@
     },
     {
       "id": "gould-2025-same-data-different-analysts",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -609,6 +762,7 @@
     },
     {
       "id": "macinska-2024-visual-attention-dynamic-emotional",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -630,6 +784,7 @@
     },
     {
       "id": "terry-2023-data-international-multi-centre",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -803,6 +958,7 @@
     },
     {
       "id": "lindsay-2022-plasticity-categories-speech-perception",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -825,6 +981,7 @@
     },
     {
       "id": "lindsay-2022-developmental-psychologists-should-care",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -845,6 +1002,7 @@
     },
     {
       "id": "tseng-2020-semantic-interpretability-influence-masked",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -866,6 +1024,7 @@
     },
     {
       "id": "oconnor-2019-would-special-fm-process",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -888,6 +1047,7 @@
     },
     {
       "id": "gaskell-2019-reasons-doubt-generalizability-reliability",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -908,6 +1068,7 @@
     },
     {
       "id": "lindsay-2018-novel-word-visual-perception",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -927,6 +1088,7 @@
     },
     {
       "id": "cairney-2018-sleep-preserves-original-distorted",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -949,6 +1111,7 @@
     },
     {
       "id": "cairney-2017-mechanisms-memory-retrieval-slow",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -971,6 +1134,7 @@
     },
     {
       "id": "cairney-2016-benefits-targeted-memory-reactivation",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -994,6 +1158,7 @@
     },
     {
       "id": "kamide-2016-event-processing-visual-world",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -1016,6 +1181,7 @@
     },
     {
       "id": "tham-2015-markers-automaticity-sleep-associated",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -1037,6 +1203,7 @@
     },
     {
       "id": "nakai-2015-prerequisite-l1-homophone-effects",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -1058,6 +1225,7 @@
     },
     {
       "id": "gaskell-2014-sleep-underpins-plasticity-language",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -1083,6 +1251,7 @@
     },
     {
       "id": "kriegerredwood-2013-selective-role-premotor-cortex",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -1105,6 +1274,7 @@
     },
     {
       "id": "lindsay-2013-dash-dawdle-verb-associated",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -1126,6 +1296,7 @@
     },
     {
       "id": "lindsay-2013-lexical-integration-novel-words",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -1146,6 +1317,7 @@
     },
     {
       "id": "lindsay-2012-novel-words-past-tenses",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -1167,6 +1339,7 @@
     },
     {
       "id": "lindsay-2012-word-learning-lifespan",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -1187,6 +1360,7 @@
     },
     {
       "id": "lindsay-2010-complementary-systems-account-word",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -1207,6 +1381,7 @@
     },
     {
       "id": "lindsay-2009-spaced-learning-novel-words",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",
@@ -1225,6 +1400,1284 @@
     },
     {
       "id": "bergen-2007-spatial-linguistic-aspects-visual",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2007,
+      "date": "2007",
+      "title": "Spatial and linguistic aspects of visual imagery in sentence comprehension",
+      "authors": [
+        "Benjamin K. Bergen",
+        "Shane Lindsay",
+        "Teenie Matlock",
+        "Srini Narayanan"
+      ],
+      "doi": "10.1080/03640210701530748",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/bergen-2007-spatial-linguistic-aspects-visual/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/bergen-2007-spatial-linguistic-aspects-visual/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/bergen-2007-spatial-linguistic-aspects-visual/paper.pdf",
+        "doi": "https://doi.org/10.1080/03640210701530748"
+      }
+    }
+  ],
+  "papers": [
+    {
+      "id": "lindsay-2027-fast-mapping-accelerate-lexical",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2027,
+      "date": "2027",
+      "title": "Does fast mapping accelerate lexical integration? Evidence from spoken and written novel words",
+      "authors": [
+        "Shane Lindsay",
+        "Andrew Lucas",
+        "Richard J. O'Connor",
+        "Kevin Riggs",
+        "M. Gareth Gaskell"
+      ],
+      "doi": "10.1016/j.jml.2026.104815",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/lindsay-2027-fast-mapping-accelerate-lexical/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/lindsay-2027-fast-mapping-accelerate-lexical/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2027-fast-mapping-accelerate-lexical/paper.pdf",
+        "doi": "https://doi.org/10.1016/j.jml.2026.104815"
+      }
+    },
+    {
+      "id": "recent-remote-cue-generalisation",
+      "resource_type": "publication",
+      "status": "working-paper",
+      "peer_reviewed": false,
+      "edition": "full-web",
+      "year": 2026,
+      "date": "2026-12-09",
+      "title": "Distinguishing recent from remote memory through cue generalisation",
+      "authors": [
+        "Shane Lindsay"
+      ],
+      "doi": null,
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/",
+        "pdf": "https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/paper.pdf",
+        "markdown": "https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/paper.md",
+        "bibtex": "https://brain-body-cognition.github.io/papers/recent-remote-cue-generalisation/references.bib",
+        "target_article": "https://doi.org/10.1017/s0140525x26107523"
+      },
+      "number": "2026-02",
+      "version": "v1",
+      "license_text": "CC-BY-4.0",
+      "keywords": [
+        "memory consolidation",
+        "complementary learning systems",
+        "word learning",
+        "fast mapping",
+        "lexical competition",
+        "proactive interference",
+        "cue generalisation"
+      ]
+    },
+    {
+      "id": "phrenic-detection-qc",
+      "resource_type": "publication",
+      "status": "working-paper",
+      "peer_reviewed": false,
+      "edition": "full-web",
+      "year": 2026,
+      "date": "2026-12-09",
+      "title": "Sensor-Aware Respiratory Landmark Detection, Timing Uncertainty, and Automated Quality Control Across Modalities",
+      "authors": [
+        "Shane Lindsay"
+      ],
+      "doi": null,
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/phrenic-detection-qc/",
+        "pdf": "https://brain-body-cognition.github.io/papers/phrenic-detection-qc/paper.pdf",
+        "markdown": "https://brain-body-cognition.github.io/papers/phrenic-detection-qc/paper.md",
+        "bibtex": "https://brain-body-cognition.github.io/papers/phrenic-detection-qc/references.bib",
+        "benchmark_csv": "https://brain-body-cognition.github.io/papers/phrenic-detection-qc/tables/scorecard_open.csv",
+        "explainer": "https://brain-body-cognition.github.io/phrenic/",
+        "docs": "https://brain-body-cognition.github.io/phrenic/docs/detection-qc/",
+        "code": "https://github.com/brain-body-cognition/phrenic"
+      },
+      "number": "2026-01",
+      "version": "v1",
+      "license_text": "CC-BY-4.0",
+      "license_code": "MIT",
+      "keywords": [
+        "respiration",
+        "breath detection",
+        "signal quality index",
+        "transducer phase lag",
+        "respiratory sinus arrhythmia",
+        "open-source software"
+      ]
+    },
+    {
+      "id": "lindsay-2026-single-correlation-variance",
+      "resource_type": "publication",
+      "status": "preprint",
+      "peer_reviewed": false,
+      "edition": "abstract-pdf",
+      "year": 2026,
+      "date": "2026",
+      "title": "Why a Single Correlation Misstates Effect Variance in Within-Participant Designs",
+      "authors": [
+        "Shane Lindsay"
+      ],
+      "doi": "10.31234/r5spf",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/lindsay-2026-single-correlation-variance/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/lindsay-2026-single-correlation-variance/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2026-single-correlation-variance/paper.pdf",
+        "doi": "https://doi.org/10.31234/r5spf",
+        "psyarxiv": "https://www.psyarxiv.org/preprint/r5spf/v1",
+        "code": "https://github.com/shanelindsay/single-correlation-variance"
+      }
+    },
+    {
+      "id": "lucas-2026-novel-words-mouse-tracking",
+      "resource_type": "publication",
+      "status": "preprint",
+      "peer_reviewed": false,
+      "edition": "abstract-pdf",
+      "year": 2026,
+      "date": "2026",
+      "title": "Tracking the integration of novel words into the mental lexicon: Evidence from mouse movement trajectories",
+      "authors": [
+        "Lucas, A. P., O'Connor, R. J., Riggs, K. J., & Lindsay, S."
+      ],
+      "doi": null,
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/lucas-2026-novel-words-mouse-tracking/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/lucas-2026-novel-words-mouse-tracking/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/lucas-2026-novel-words-mouse-tracking/paper.pdf",
+        "psyarxiv": "https://www.psyarxiv.org/preprint/t5cuh/v1",
+        "osf": "https://osf.io/dbyz9/"
+      }
+    },
+    {
+      "id": "roberts-2026-respiratory-phase-attention",
+      "resource_type": "publication",
+      "status": "preprint",
+      "peer_reviewed": false,
+      "edition": "abstract-pdf",
+      "year": 2026,
+      "date": "2026",
+      "title": "Respiratory phase and visuospatial attention: A replication and extension",
+      "authors": [
+        "Roberts, T. E., Richards, B., Skarratt, P. A., Fischer, M. H., & Lindsay, S."
+      ],
+      "doi": null,
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/roberts-2026-respiratory-phase-attention/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/roberts-2026-respiratory-phase-attention/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/roberts-2026-respiratory-phase-attention/paper.pdf",
+        "psyarxiv": "https://www.psyarxiv.org/preprint/n5ha3/v2"
+      }
+    },
+    {
+      "id": "terry-2026-fault-in-our-stars",
+      "resource_type": "publication",
+      "status": "preprint",
+      "peer_reviewed": false,
+      "edition": "abstract-pdf",
+      "year": 2026,
+      "date": "2026",
+      "title": "The fault in our STARS: International evidence that the Statistics Anxiety Rating Scale and the Revised Mathematics Anxiety Rating Scale overlap",
+      "authors": [
+        "Terry, J., et al."
+      ],
+      "doi": "10.31234/osf.io/gzucd_v2",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/terry-2026-fault-in-our-stars/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/terry-2026-fault-in-our-stars/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/terry-2026-fault-in-our-stars/paper.pdf",
+        "doi": "https://doi.org/10.31234/osf.io/gzucd_v2",
+        "psyarxiv": "https://www.psyarxiv.org/preprint/gzucd/v2"
+      }
+    },
+    {
+      "id": "wibroe-2026-sleep-associative-inference",
+      "resource_type": "publication",
+      "status": "preprint",
+      "peer_reviewed": false,
+      "edition": "abstract-pdf",
+      "year": 2026,
+      "date": "2026",
+      "title": "No evidence that overnight sleep improves associative inference",
+      "authors": [
+        "Wibroe, J., & Lindsay, S."
+      ],
+      "doi": "10.31234/osf.io/836jh_v1",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/wibroe-2026-sleep-associative-inference/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/wibroe-2026-sleep-associative-inference/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/wibroe-2026-sleep-associative-inference/paper.pdf",
+        "doi": "https://doi.org/10.31234/osf.io/836jh_v1",
+        "psyarxiv": "https://www.psyarxiv.org/preprint/836jh/v1",
+        "code": "https://github.com/brain-body-cognition/sleep-associative-inference",
+        "zenodo": "https://doi.org/10.5281/zenodo.25009472"
+      }
+    },
+    {
+      "id": "richards-2026-oral-nasal-visual-search",
+      "resource_type": "publication",
+      "status": "preprint",
+      "peer_reviewed": false,
+      "edition": "abstract-pdf",
+      "year": 2026,
+      "date": "2026",
+      "title": "The impact of oral and nasal breathing on visual search performance: A pre-registered replication and extension",
+      "authors": [
+        "Richards, B., Skarratt, P., Holle, H., & Lindsay, S."
+      ],
+      "doi": null,
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/richards-2026-oral-nasal-visual-search/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/richards-2026-oral-nasal-visual-search/paper.bib",
+        "osf": "https://osf.io/awu5q/"
+      }
+    },
+    {
+      "id": "lyu-2025-verbal-fluency-difficulties-chinese",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2025,
+      "date": "2025",
+      "title": "Verbal fluency difficulties in Chinese insomnia patients: Insights from semantic and phonemic tasks",
+      "authors": [
+        "Yumeng Lyu",
+        "Shane Lindsay",
+        "Shufang Wang",
+        "Yongliang Zheng"
+      ],
+      "doi": "10.1080/13803395.2025.2572088",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/lyu-2025-verbal-fluency-difficulties-chinese/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/lyu-2025-verbal-fluency-difficulties-chinese/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/lyu-2025-verbal-fluency-difficulties-chinese/paper.pdf",
+        "doi": "https://doi.org/10.1080/13803395.2025.2572088"
+      }
+    },
+    {
+      "id": "mather-2025-well-children-remember-fast",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2025,
+      "date": "2025",
+      "title": "How well do children remember fast-mapped words? A pre-registered meta-analysis of retention following the mutual exclusivity response",
+      "authors": [
+        "Emily Mather",
+        "Shane Lindsay"
+      ],
+      "doi": "10.1002/icd.70019",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/mather-2025-well-children-remember-fast/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/mather-2025-well-children-remember-fast/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/mather-2025-well-children-remember-fast/paper.pdf",
+        "doi": "https://doi.org/10.1002/icd.70019"
+      }
+    },
+    {
+      "id": "richards-2025-oral-breathing-disrupt-memory",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2025,
+      "date": "2025",
+      "title": "Does oral breathing disrupt memory consolidation during waking rest? A registered report",
+      "authors": [
+        "Bethanie Richards",
+        "Henning Holle",
+        "Shane Lindsay"
+      ],
+      "doi": "10.1177/17470218251328994",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/richards-2025-oral-breathing-disrupt-memory/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/richards-2025-oral-breathing-disrupt-memory/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/richards-2025-oral-breathing-disrupt-memory/paper.pdf",
+        "doi": "https://doi.org/10.1177/17470218251328994"
+      }
+    },
+    {
+      "id": "gould-2025-same-data-different-analysts",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2025,
+      "date": "2025",
+      "title": "Same data, different analysts: Variation in effect sizes due to analytical decisions in ecology and evolutionary biology",
+      "authors": [
+        "Elliot Gould",
+        "Hannah S. Fraser",
+        "Timothy H. Parker",
+        "Shinichi Nakagawa",
+        "Simon C. Griffith",
+        "Peter A. Vesk",
+        "Fiona Fidler",
+        "Daniel G. Hamilton",
+        "Robin N. Abbey-Lee",
+        "Jessica K. Abbott",
+        "Luis A. Aguirre",
+        "Carles Alcaraz",
+        "Irith Aloni",
+        "Drew Altschul",
+        "Kunal Arekar",
+        "Jeff W. Atkins",
+        "Joe Atkinson",
+        "Christopher M. Baker",
+        "Meghan Barrett",
+        "Kristian Bell",
+        "Suleiman Kehinde Bello",
+        "Iván Beltrán",
+        "Bernd J. Berauer",
+        "Michael Grant Bertram",
+        "Peter D. Billman",
+        "Charlie K. Blake",
+        "Shannon Blake",
+        "Louis Bliard",
+        "Andrea Bonisoli-Alquati",
+        "Timothée Bonnet",
+        "Camille Nina Marion Bordes",
+        "Aneesh P. H. Bose",
+        "Thomas Botterill-James",
+        "Melissa Anna Boyd",
+        "Sarah A. Boyle",
+        "Tom Bradfer-Lawrence",
+        "Jennifer Bradham",
+        "Jack A. Brand",
+        "Martin I. Brengdahl",
+        "Martin Bulla",
+        "Luc Bussière",
+        "Ettore Camerlenghi",
+        "Sara E. Campbell",
+        "Leonardo L. F. Campos",
+        "Anthony Caravaggi",
+        "Pedro Cardoso",
+        "Charles J. W. Carroll",
+        "Therese A. Catanach",
+        "Xuan Chen",
+        "Heung Ying Janet Chik",
+        "Emily Sarah Choy",
+        "Alec Philip Christie",
+        "Angela Chuang",
+        "Amanda J. Chunco",
+        "Bethany L. Clark",
+        "Andrea Contina",
+        "Garth A. Covernton",
+        "Murray P. Cox",
+        "Kimberly A. Cressman",
+        "Marco Crotti",
+        "Connor Davidson Crouch",
+        "Pietro B. D’Amelio",
+        "Alexandra Allison de Sousa",
+        "Timm Fabian Döbert",
+        "Ralph Dobler",
+        "Adam J. Dobson",
+        "Tim S. Doherty",
+        "Szymon Marian Drobniak",
+        "Alexandra Grace Duffy",
+        "Alison B. Duncan",
+        "Robert P. Dunn",
+        "Jamie Dunning",
+        "Trishna Dutta",
+        "Luke Eberhart-Hertel",
+        "Jared Alan Elmore",
+        "Mahmoud Medhat Elsherif",
+        "Holly M. English",
+        "David C. Ensminger",
+        "Ulrich Rainer Ernst",
+        "Stephen M. Ferguson",
+        "Esteban Fernandez-Juricic",
+        "Thalita Ferreira-Arruda",
+        "John Fieberg",
+        "Elizabeth A. Finch",
+        "Evan A. Fiorenza",
+        "David N. Fisher",
+        "Amélie Fontaine",
+        "Wolfgang Forstmeier",
+        "Yoan Fourcade",
+        "Graham S. Frank",
+        "Cathryn A. Freund",
+        "Eduardo Fuentes-Lillo",
+        "Sara L. Gandy",
+        "Dustin G. Gannon",
+        "Ana I. García-Cervigón",
+        "Alexis C. Garretson",
+        "Xuezhen Ge",
+        "William L. Geary",
+        "Charly Géron",
+        "Marc Gilles",
+        "Antje Girndt",
+        "Daniel Gliksman",
+        "Harrison B. Goldspiel",
+        "Dylan G. E. Gomes",
+        "Megan Kate Good",
+        "Sarah C. Goslee",
+        "J. Stephen Gosnell",
+        "Eliza M. Grames",
+        "Paolo Gratton",
+        "Nicholas M. Grebe",
+        "Skye M. Greenler",
+        "Maaike Griffioen",
+        "Daniel M. Griffith",
+        "Frances J. Griffith",
+        "Jake J. Grossman",
+        "Ali Güncan",
+        "Stef Haesen",
+        "James G. Hagan",
+        "Heather A. Hager",
+        "Jonathan Philo Harris",
+        "Natasha Dean Harrison",
+        "Sarah Syedia Hasnain",
+        "Justin Chase Havird",
+        "Andrew J. Heaton",
+        "María Laura Herrera-Chaustre",
+        "Tanner J. Howard",
+        "Bin-Yan Hsu",
+        "Fabiola Iannarilli",
+        "Esperanza C. Iranzo",
+        "Erik N. K. Iverson",
+        "Saheed Olaide Jimoh",
+        "Douglas H. Johnson",
+        "Martin Johnsson",
+        "Jesse Jorna",
+        "Tommaso Jucker",
+        "Martin Jung",
+        "Ineta Kačergytė",
+        "Oliver Kaltz",
+        "Alison Ke",
+        "Clint D. Kelly",
+        "Katharine Keogan",
+        "Friedrich Wolfgang Keppeler",
+        "Alexander K. Killion",
+        "Dongmin Kim",
+        "David P. Kochan",
+        "Peter Korsten",
+        "Shan Kothari",
+        "Jonas Kuppler",
+        "Jillian M. Kusch",
+        "Malgorzata Lagisz",
+        "Kristen Marianne Lalla",
+        "Daniel J. Larkin",
+        "Courtney L. Larson",
+        "Katherine S. Lauck",
+        "M. Elise Lauterbur",
+        "Alan Law",
+        "Don-Jean Léandri-Breton",
+        "Jonas J. Lembrechts",
+        "Kiara L’Herpiniere",
+        "Eva J. P. Lievens",
+        "Daniela Oliveira de Lima",
+        "Shane Lindsay",
+        "Martin Luquet",
+        "Ross MacLeod",
+        "Kirsty H. Macphie",
+        "Kit Magellan",
+        "Magdalena M. Mair",
+        "Lisa E. Malm",
+        "Stefano Mammola",
+        "Caitlin P. Mandeville",
+        "Michael Manhart",
+        "Laura Milena Manrique-Garzon",
+        "Elina Mäntylä",
+        "Philippe Marchand",
+        "Benjamin Michael Marshall",
+        "Charles A. Martin",
+        "Dominic Andreas Martin",
+        "Jake Mitchell Martin",
+        "April Robin Martinig",
+        "Erin S. McCallum",
+        "Mark McCauley",
+        "Sabrina M. McNew",
+        "Scott J. Meiners",
+        "Thomas Merkling",
+        "Marcus Michelangeli",
+        "Maria Moiron",
+        "Bruno Moreira",
+        "Jennifer Mortensen",
+        "Benjamin Mos",
+        "Taofeek Olatunbosun Muraina",
+        "Penelope Wrenn Murphy",
+        "Luca Nelli",
+        "Petri Niemelä",
+        "Josh Nightingale",
+        "Gustav Nilsonne",
+        "Sergio Nolazco",
+        "Sabine S. Nooten",
+        "Jessie Lanterman Novotny",
+        "Agnes Birgitta Olin",
+        "Chris L. Organ",
+        "Kate L. Ostevik",
+        "Facundo Xavier Palacio",
+        "Matthieu Paquet",
+        "Darren James Parker",
+        "David J. Pascall",
+        "Valerie J. Pasquarella",
+        "John Harold Paterson",
+        "Ana Payo-Payo",
+        "Karen Marie Pedersen",
+        "Grégoire Perez",
+        "Kayla I. Perry",
+        "Patrice Pottier",
+        "Michael J. Proulx",
+        "Raphaël Proulx",
+        "Jessica L Pruett",
+        "Veronarindra Ramananjato",
+        "Finaritra Tolotra Randimbiarison",
+        "Onja H. Razafindratsima",
+        "Diana J. Rennison",
+        "Federico Riva",
+        "Sepand Riyahi",
+        "Michael James Roast",
+        "Felipe Pereira Rocha",
+        "Dominique G. Roche",
+        "Cristian Román-Palacios",
+        "Michael S. Rosenberg",
+        "Jessica Ross",
+        "Freya E. Rowland",
+        "Deusdedith Rugemalila",
+        "Avery L. Russell",
+        "Suvi Ruuskanen",
+        "Patrick Saccone",
+        "Asaf Sadeh",
+        "Stephen M. Salazar",
+        "Kris Sales",
+        "Pablo Salmón",
+        "Alfredo Sánchez-Tójar",
+        "Leticia Pereira Santos",
+        "Francesca Santostefano",
+        "Hayden T. Schilling",
+        "Marcus Schmidt",
+        "Tim Schmoll",
+        "Adam C. Schneider",
+        "Allie E. Schrock",
+        "Julia Schroeder",
+        "Nicolas Schtickzelle",
+        "Nick L. Schultz",
+        "Drew A. Scott",
+        "Michael Peter Scroggie",
+        "Julie Teresa Shapiro",
+        "Nitika Sharma",
+        "Caroline L. Shearer",
+        "Diego Simón",
+        "Michael I. Sitvarin",
+        "Fabrício Luiz Skupien",
+        "Heather Lea Slinn",
+        "Grania Polly Smith",
+        "Jeremy A. Smith",
+        "Rahel Sollmann",
+        "Kaitlin Stack Whitney",
+        "Shannon Michael Still",
+        "Erica F. Stuber",
+        "Guy F. Sutton",
+        "Ben Swallow",
+        "Conor Claverie Taff",
+        "Elina Takola",
+        "Andrew J. Tanentzap",
+        "Rocío Tarjuelo",
+        "Richard J. Telford",
+        "Christopher J. Thawley",
+        "Hugo Thierry",
+        "Jacqueline Thomson",
+        "Svenja Tidau",
+        "Emily M. Tompkins",
+        "Claire Marie Tortorelli",
+        "Andrew Trlica",
+        "Biz R. Turnell",
+        "Lara Urban",
+        "Stijn Van de Vondel",
+        "Jessica Eva Megan van der Wal",
+        "Jens Van Eeckhoven",
+        "Francis van Oordt",
+        "K. Michelle Vanderwel",
+        "Mark C. Vanderwel",
+        "Karen J. Vanderwolf",
+        "Juliana Vélez",
+        "Diana Carolina Vergara-Florez",
+        "Brian C. Verrelli",
+        "Marcus Vinícius Vieira",
+        "Nora Villamil",
+        "Valerio Vitali",
+        "Julien Vollering",
+        "Jeffrey Walker",
+        "Xanthe J. Walker",
+        "Jonathan A. Walter",
+        "Pawel Waryszak",
+        "Ryan J. Weaver",
+        "Ronja E. M. Wedegärtner",
+        "Daniel L. Weller",
+        "Shannon Whelan",
+        "Rachel Louise White",
+        "David William Wolfson",
+        "Andrew Wood",
+        "Scott W. Yanco",
+        "Jian D. L. Yen",
+        "Casey Youngflesh",
+        "Giacomo Zilio",
+        "Cédric Zimmer",
+        "Gregory Mark Zimmerman",
+        "Rachel A. Zitomer"
+      ],
+      "doi": "10.1186/s12915-024-02101-x",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/gould-2025-same-data-different-analysts/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/gould-2025-same-data-different-analysts/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/gould-2025-same-data-different-analysts/paper.pdf",
+        "doi": "https://doi.org/10.1186/s12915-024-02101-x"
+      }
+    },
+    {
+      "id": "macinska-2024-visual-attention-dynamic-emotional",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2024,
+      "date": "2024",
+      "title": "Visual attention to dynamic emotional faces in adults on the autism spectrum",
+      "authors": [
+        "Sylwia Macinska",
+        "Shane Lindsay",
+        "Tjeerd Jellema"
+      ],
+      "doi": "10.1007/s10803-023-05979-8",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/macinska-2024-visual-attention-dynamic-emotional/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/macinska-2024-visual-attention-dynamic-emotional/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/macinska-2024-visual-attention-dynamic-emotional/paper.pdf",
+        "doi": "https://doi.org/10.1007/s10803-023-05979-8"
+      }
+    },
+    {
+      "id": "terry-2023-data-international-multi-centre",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2023,
+      "date": "2023",
+      "title": "Data from an international multi-centre study of statistics and mathematics anxieties and related variables in university students (the SMARVUS dataset)",
+      "authors": [
+        "Jenny Terry",
+        "Robert M. Ross",
+        "Tamás Nagy",
+        "Mauricio Salgado",
+        "Patricia Garrido-Vásquez",
+        "Jacob O. Sarfo",
+        "Susan Cooper",
+        "Anke C. Buttner",
+        "Tiago J. S. Lima",
+        "İbrahim Öztürk",
+        "Nazlı Akay",
+        "Flavia H. Santos",
+        "Christina Artemenko",
+        "Lee T. Copping",
+        "Mahmoud M. Elsherif",
+        "Ilija Milovanović",
+        "Robert A. Cribbie",
+        "Marina G. Drushlyak",
+        "Katherine Swainston",
+        "Yiyun Shou",
+        "Juan David Leongómez",
+        "Nicola Palena",
+        "Fitri A. Abidin",
+        "Maria F. Reyes-Rodríguez",
+        "Yunfeng He",
+        "Juneman Abraham",
+        "Argiro Vatakis",
+        "Kristin Jankowsky",
+        "Stephanie N. L. Schmidt",
+        "Elise Grimm",
+        "Desirée González",
+        "Philipp Schmid",
+        "Roberto A. Ferreira",
+        "Dmitri Rozgonjuk",
+        "Neslihan Özhan",
+        "Patrick A. O’Connor",
+        "Andras N. Zsido",
+        "Gregor Stiglic",
+        "Darren Rhodes",
+        "Cristina Rodríguez",
+        "Ivan Ropovik",
+        "Violeta Enea",
+        "Ratri Nurwanti",
+        "Alejandro J. Estudillo",
+        "Nataly Beribisky",
+        "Karel K. Himawan",
+        "Linda M. Geven",
+        "Anne H. Van Hoogmoed",
+        "Amélie Bret",
+        "Jodie E. Chapman",
+        "Udi Alter",
+        "Zoe M. Flack",
+        "Donncha Hanna",
+        "Mojtaba Soltanlou",
+        "Gabriel Banik",
+        "Matúš Adamkovič",
+        "Sanne H. G. Van der Ven",
+        "Jochen A. Mosbacher",
+        "Hilal H. Şen",
+        "Joel R. Anderson",
+        "Michael Batashvili",
+        "Kristel De Groot",
+        "Matthew O. Parker",
+        "Mai Helmy",
+        "Mariia M. Ostroha",
+        "Katie A. Gilligan-Lee",
+        "Felix O. Egara",
+        "Martin J. Barwood",
+        "Karuna Thomas",
+        "Grace McMahon",
+        "Siobhán M. Griffin",
+        "Hans-Christoph Nuerk",
+        "Alyssa Counsell",
+        "Oliver Lindemann",
+        "Dirk Van Rooy",
+        "Theresa E. Wege",
+        "Joanna E. Lewis",
+        "Balazs Aczel",
+        "Conal Monaghan",
+        "Ali H. Al-Hoorie",
+        "Julia F. Huber",
+        "Saadet Yapan",
+        "Mauricio E. Garrido Vásquez",
+        "Antonino Callea",
+        "Tolga Ergiyen",
+        "James M. Clay",
+        "Gaetan Mertens",
+        "Feyza Topçu",
+        "Merve G. Tutlu",
+        "Karin Täht",
+        "Kristel Mikkor",
+        "Letizia Caso",
+        "Alexander Karner",
+        "Maxine M. C. Storm",
+        "Gabriella Daroczy",
+        "Rizqy A. Zein",
+        "Andrea Greco",
+        "Erin M. Buchanan",
+        "Katharina Schmid",
+        "Thomas E. Hunt",
+        "Jonas De keersmaecker",
+        "Peter E. Branney",
+        "Jordan Randell",
+        "Oliver J. Clark",
+        "Crystal N. Steltenpohl",
+        "Bhasker Malu",
+        "Burcu Tekeş",
+        "TamilSelvan Ramis",
+        "Stefan Agrigoroaei",
+        "Nicholas A. Badcock",
+        "Kareena McAloney-Kocaman",
+        "Olena V. Semenikhina",
+        "Erich W. Graf",
+        "Charlie Lea",
+        "Kalu T. U. Ogba",
+        "Fergus M. Guppy",
+        "Amy C. Warhurst",
+        "Shane Lindsay",
+        "Ahmed Al Khateeb",
+        "Frank Scharnowski",
+        "Leontien De Kwaadsteniet",
+        "Kathryn B. Francis",
+        "Mariah Lecompte",
+        "Lisa A. D. Webster",
+        "Kinga Morsanyi",
+        "Suzanna E. Forwood",
+        "Elizabeth R. Walters",
+        "Linda K. Tip",
+        "Jordan R. Wagge",
+        "Ho Yan Lai",
+        "Deborah S. Crossland",
+        "Kohinoor M. Darda",
+        "Tessa R. Flack",
+        "Zoe Leviston",
+        "Matthew Brolly",
+        "Samuel P. Hills",
+        "Elizabeth Collins",
+        "Andrew J. Roberts",
+        "Wing-Yee Cheung",
+        "Sophie Leonard",
+        "Bruno Verschuere",
+        "Samantha K. Stanley",
+        "Iro Xenidou-Dervou",
+        "Omid Ghasemi",
+        "Timothy Liew",
+        "Daniel Ansari",
+        "Johnrev Guilaran",
+        "Samuel G. Penny",
+        "Julia Bahnmueller",
+        "Christopher J. Hand",
+        "Unita W. Rahajeng",
+        "Dar Peterburg",
+        "Zsofia K. Takacs",
+        "Michael J. Platow",
+        "Andy P. Field"
+      ],
+      "doi": "10.5334/jopd.80",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/terry-2023-data-international-multi-centre/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/terry-2023-data-international-multi-centre/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/terry-2023-data-international-multi-centre/paper.pdf",
+        "doi": "https://doi.org/10.5334/jopd.80"
+      }
+    },
+    {
+      "id": "lindsay-2022-plasticity-categories-speech-perception",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2022,
+      "date": "2022",
+      "title": "Plasticity of categories in speech perception and production",
+      "authors": [
+        "Shane Lindsay",
+        "Meghan Clayards",
+        "Silvia Gennari",
+        "M. Gareth Gaskell"
+      ],
+      "doi": "10.1080/23273798.2021.2018471",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/lindsay-2022-plasticity-categories-speech-perception/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/lindsay-2022-plasticity-categories-speech-perception/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2022-plasticity-categories-speech-perception/paper.pdf",
+        "doi": "https://doi.org/10.1080/23273798.2021.2018471"
+      }
+    },
+    {
+      "id": "lindsay-2022-developmental-psychologists-should-care",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2022,
+      "date": "2022",
+      "title": "Developmental psychologists should care about measurement precision",
+      "authors": [
+        "Shane Lindsay",
+        "Emily Mather"
+      ],
+      "doi": "10.1002/icd.2321",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/lindsay-2022-developmental-psychologists-should-care/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/lindsay-2022-developmental-psychologists-should-care/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2022-developmental-psychologists-should-care/paper.pdf",
+        "doi": "https://doi.org/10.1002/icd.2321"
+      }
+    },
+    {
+      "id": "tseng-2020-semantic-interpretability-influence-masked",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2020,
+      "date": "2020",
+      "title": "Semantic interpretability does not influence masked priming effects",
+      "authors": [
+        "Hayley Tseng",
+        "Shane Lindsay",
+        "Colin J Davis"
+      ],
+      "doi": "10.1177/1747021819896766",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/tseng-2020-semantic-interpretability-influence-masked/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/tseng-2020-semantic-interpretability-influence-masked/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/tseng-2020-semantic-interpretability-influence-masked/paper.pdf",
+        "doi": "https://doi.org/10.1177/1747021819896766"
+      }
+    },
+    {
+      "id": "oconnor-2019-would-special-fm-process",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2019,
+      "date": "2019",
+      "title": "Why would a special FM process exist in adults, when it does not appear to exist in children?",
+      "authors": [
+        "Richard J. O’Connor",
+        "Shane Lindsay",
+        "Emily Mather",
+        "Kevin J. Riggs"
+      ],
+      "doi": "10.1080/17588928.2019.1574260",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/oconnor-2019-would-special-fm-process/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/oconnor-2019-would-special-fm-process/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/oconnor-2019-would-special-fm-process/paper.pdf",
+        "doi": "https://doi.org/10.1080/17588928.2019.1574260"
+      }
+    },
+    {
+      "id": "gaskell-2019-reasons-doubt-generalizability-reliability",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2019,
+      "date": "2019",
+      "title": "Reasons to doubt the generalizability, reliability, and diagnosticity of fast mapping (FM) for rapid lexical integration",
+      "authors": [
+        "M. Gareth Gaskell",
+        "Shane Lindsay"
+      ],
+      "doi": "10.1080/17588928.2019.1600487",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/gaskell-2019-reasons-doubt-generalizability-reliability/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/gaskell-2019-reasons-doubt-generalizability-reliability/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/gaskell-2019-reasons-doubt-generalizability-reliability/paper.pdf",
+        "doi": "https://doi.org/10.1080/17588928.2019.1600487"
+      }
+    },
+    {
+      "id": "lindsay-2018-novel-word-visual-perception",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2018,
+      "date": "2018",
+      "title": "Interference effects of novel word-object learning on visual perception",
+      "authors": [
+        "Lindsay, S., & Nightingale, R."
+      ],
+      "doi": null,
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/lindsay-2018-novel-word-visual-perception/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/lindsay-2018-novel-word-visual-perception/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2018-novel-word-visual-perception/paper.pdf",
+        "proceedings": "https://escholarship.org/uc/item/0b3118pc"
+      }
+    },
+    {
+      "id": "cairney-2018-sleep-preserves-original-distorted",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2018,
+      "date": "2018",
+      "title": "Sleep preserves original and distorted memory traces",
+      "authors": [
+        "Scott A. Cairney",
+        "Shane Lindsay",
+        "Ken A. Paller",
+        "M. Gareth Gaskell"
+      ],
+      "doi": "10.1016/j.cortex.2017.10.005",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/cairney-2018-sleep-preserves-original-distorted/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/cairney-2018-sleep-preserves-original-distorted/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/cairney-2018-sleep-preserves-original-distorted/paper.pdf",
+        "doi": "https://doi.org/10.1016/j.cortex.2017.10.005"
+      }
+    },
+    {
+      "id": "cairney-2017-mechanisms-memory-retrieval-slow",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2017,
+      "date": "2017",
+      "title": "Mechanisms of memory retrieval in slow-wave sleep",
+      "authors": [
+        "Scott A Cairney",
+        "Justyna M Sobczak",
+        "Shane Lindsay",
+        "M Gareth Gaskell"
+      ],
+      "doi": "10.1093/sleep/zsx114",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/cairney-2017-mechanisms-memory-retrieval-slow/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/cairney-2017-mechanisms-memory-retrieval-slow/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/cairney-2017-mechanisms-memory-retrieval-slow/paper.pdf",
+        "doi": "https://doi.org/10.1093/sleep/zsx114"
+      }
+    },
+    {
+      "id": "cairney-2016-benefits-targeted-memory-reactivation",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2016,
+      "date": "2016",
+      "title": "The benefits of targeted memory reactivation for consolidation in sleep are contingent on memory accuracy and direct cue-memory associations",
+      "authors": [
+        "Scott A. Cairney",
+        "Shane Lindsay",
+        "Justyna M. Sobczak",
+        "Ken A. Paller",
+        "M. Gareth Gaskell"
+      ],
+      "doi": "10.5665/sleep.5772",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/cairney-2016-benefits-targeted-memory-reactivation/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/cairney-2016-benefits-targeted-memory-reactivation/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/cairney-2016-benefits-targeted-memory-reactivation/paper.pdf",
+        "doi": "https://doi.org/10.5665/sleep.5772"
+      }
+    },
+    {
+      "id": "kamide-2016-event-processing-visual-world",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2016,
+      "date": "2016",
+      "title": "Event processing in the visual world: Projected motion paths during spoken sentence comprehension",
+      "authors": [
+        "Yuki Kamide",
+        "Shane Lindsay",
+        "Christoph Scheepers",
+        "Anuenue Kukona"
+      ],
+      "doi": "10.1037/xlm0000199",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/kamide-2016-event-processing-visual-world/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/kamide-2016-event-processing-visual-world/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/kamide-2016-event-processing-visual-world/paper.pdf",
+        "doi": "https://doi.org/10.1037/xlm0000199"
+      }
+    },
+    {
+      "id": "tham-2015-markers-automaticity-sleep-associated",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2015,
+      "date": "2015",
+      "title": "Markers of automaticity in sleep-associated consolidation of novel words",
+      "authors": [
+        "Elaine K.H. Tham",
+        "Shane Lindsay",
+        "M. Gareth Gaskell"
+      ],
+      "doi": "10.1016/j.neuropsychologia.2015.03.025",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/tham-2015-markers-automaticity-sleep-associated/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/tham-2015-markers-automaticity-sleep-associated/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/tham-2015-markers-automaticity-sleep-associated/paper.pdf",
+        "doi": "https://doi.org/10.1016/j.neuropsychologia.2015.03.025"
+      }
+    },
+    {
+      "id": "nakai-2015-prerequisite-l1-homophone-effects",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2015,
+      "date": "2015",
+      "title": "A prerequisite to L1 homophone effects in L2 spoken-word recognition",
+      "authors": [
+        "Satsuki Nakai",
+        "Shane Lindsay",
+        "Mitsuhiko Ota"
+      ],
+      "doi": "10.1177/0267658314534661",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/nakai-2015-prerequisite-l1-homophone-effects/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/nakai-2015-prerequisite-l1-homophone-effects/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/nakai-2015-prerequisite-l1-homophone-effects/paper.pdf",
+        "doi": "https://doi.org/10.1177/0267658314534661"
+      }
+    },
+    {
+      "id": "gaskell-2014-sleep-underpins-plasticity-language",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2014,
+      "date": "2014",
+      "title": "Sleep underpins the plasticity of language production",
+      "authors": [
+        "M. Gareth Gaskell",
+        "Jill Warker",
+        "Shane Lindsay",
+        "Rebecca Frost",
+        "James Guest",
+        "Reza Snowdon",
+        "Abigail Stackhouse"
+      ],
+      "doi": "10.1177/0956797614535937",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/gaskell-2014-sleep-underpins-plasticity-language/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/gaskell-2014-sleep-underpins-plasticity-language/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/gaskell-2014-sleep-underpins-plasticity-language/paper.pdf",
+        "doi": "https://doi.org/10.1177/0956797614535937"
+      }
+    },
+    {
+      "id": "kriegerredwood-2013-selective-role-premotor-cortex",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2013,
+      "date": "2013",
+      "title": "The selective role of premotor cortex in speech perception: A contribution to phoneme judgements but not speech comprehension",
+      "authors": [
+        "Katya Krieger-Redwood",
+        "M. Gareth Gaskell",
+        "Shane Lindsay",
+        "Elizabeth Jefferies"
+      ],
+      "doi": "10.1162/jocn_a_00463",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/kriegerredwood-2013-selective-role-premotor-cortex/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/kriegerredwood-2013-selective-role-premotor-cortex/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/kriegerredwood-2013-selective-role-premotor-cortex/paper.pdf",
+        "doi": "https://doi.org/10.1162/jocn_a_00463"
+      }
+    },
+    {
+      "id": "lindsay-2013-dash-dawdle-verb-associated",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2013,
+      "date": "2013",
+      "title": "To dash or to dawdle: Verb-associated speed of motion influences eye movements during spoken sentence comprehension",
+      "authors": [
+        "Shane Lindsay",
+        "Christoph Scheepers",
+        "Yuki Kamide"
+      ],
+      "doi": "10.1371/journal.pone.0067187",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/lindsay-2013-dash-dawdle-verb-associated/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/lindsay-2013-dash-dawdle-verb-associated/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2013-dash-dawdle-verb-associated/paper.pdf",
+        "doi": "https://doi.org/10.1371/journal.pone.0067187"
+      }
+    },
+    {
+      "id": "lindsay-2013-lexical-integration-novel-words",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2013,
+      "date": "2013",
+      "title": "Lexical integration of novel words without sleep",
+      "authors": [
+        "Shane Lindsay",
+        "M. Gareth Gaskell"
+      ],
+      "doi": "10.1037/a0029243",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/lindsay-2013-lexical-integration-novel-words/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/lindsay-2013-lexical-integration-novel-words/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2013-lexical-integration-novel-words/paper.pdf",
+        "doi": "https://doi.org/10.1037/a0029243"
+      }
+    },
+    {
+      "id": "lindsay-2012-novel-words-past-tenses",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2012,
+      "date": "2012",
+      "title": "Acquiring novel words and their past tenses: Evidence from lexical effects on phonetic categorisation",
+      "authors": [
+        "Shane Lindsay",
+        "Leanne M. Sedin",
+        "M. Gareth Gaskell"
+      ],
+      "doi": "10.1016/j.jml.2011.07.005",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/lindsay-2012-novel-words-past-tenses/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/lindsay-2012-novel-words-past-tenses/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2012-novel-words-past-tenses/paper.pdf",
+        "doi": "https://doi.org/10.1016/j.jml.2011.07.005"
+      }
+    },
+    {
+      "id": "lindsay-2012-word-learning-lifespan",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2012,
+      "date": "2012",
+      "title": "Word learning and lexical development across the lifespan",
+      "authors": [
+        "Shane Lindsay",
+        "M. Gareth Gaskell"
+      ],
+      "doi": "10.1007/978-1-4419-1428-6_1018",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/lindsay-2012-word-learning-lifespan/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/lindsay-2012-word-learning-lifespan/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2012-word-learning-lifespan/paper.pdf",
+        "doi": "https://doi.org/10.1007/978-1-4419-1428-6_1018"
+      }
+    },
+    {
+      "id": "lindsay-2010-complementary-systems-account-word",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2010,
+      "date": "2010",
+      "title": "A complementary systems account of word learning in L1 and L2",
+      "authors": [
+        "Shane Lindsay",
+        "M. Gareth Gaskell"
+      ],
+      "doi": "10.1111/j.1467-9922.2010.00600.x",
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/lindsay-2010-complementary-systems-account-word/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/lindsay-2010-complementary-systems-account-word/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2010-complementary-systems-account-word/paper.pdf",
+        "doi": "https://doi.org/10.1111/j.1467-9922.2010.00600.x"
+      }
+    },
+    {
+      "id": "lindsay-2009-spaced-learning-novel-words",
+      "resource_type": "publication",
+      "status": "published",
+      "peer_reviewed": true,
+      "edition": "abstract-pdf",
+      "year": 2009,
+      "date": "2009",
+      "title": "Spaced learning and the lexical integration of novel words",
+      "authors": [
+        "Lindsay, S., & Gaskell, M. G."
+      ],
+      "doi": null,
+      "urls": {
+        "html": "https://brain-body-cognition.github.io/papers/lindsay-2009-spaced-learning-novel-words/",
+        "bibtex": "https://brain-body-cognition.github.io/papers/lindsay-2009-spaced-learning-novel-words/paper.bib",
+        "pdf": "https://brain-body-cognition.github.io/papers/lindsay-2009-spaced-learning-novel-words/paper.pdf"
+      }
+    },
+    {
+      "id": "bergen-2007-spatial-linguistic-aspects-visual",
+      "resource_type": "publication",
       "status": "published",
       "peer_reviewed": true,
       "edition": "abstract-pdf",

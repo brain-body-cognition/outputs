@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate abstract-and-PDF archive pages and rebuild the Papers index, catalog.json, and llms.txt."""
+"""Generate abstract-and-PDF archive pages and rebuild the Outputs index, catalog.json, and llms.txt."""
 
 import html
 import json
@@ -8,7 +8,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path("/Users/sl/projects/papers")
+from output_records import RESOURCE_TYPES, TYPE_NAMES, build_output_items
+
+ROOT = Path(__file__).resolve().parent.parent
 RAW_JSON = Path("/tmp/paper_port_prototype/backlist_raw.json")
 DATA_JSON = ROOT / "data" / "backlist_papers.json"
 SITE_URL = "https://brain-body-cognition.github.io/papers/"
@@ -439,6 +441,8 @@ def render_paper_page(e: dict) -> str:
         rail_links.append(
             f'<li><a href="{html.escape(e["zenodo_url"])}">{icon_svg("zenodo")}<span>Archived release</span></a><span class="link-meta">Zenodo ↗</span></li>'
         )
+    if e["slug"] == "lindsay-2026-single-correlation-variance":
+        rail_links.append('<li><a href="../covariance-matrices-2x2/"><span>Covariance matrix dataset</span></a><span class="link-meta">Dataset</span></li>')
     rail_links.append(f'<li><a href="paper.bib">{icon_svg("bib")}<span>BibTeX</span></a><span class="link-meta">.bib</span></li>')
 
     primary_btn = (
@@ -454,7 +458,7 @@ def render_paper_page(e: dict) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{html.escape(e["title"])} | Brain, Body &amp; Cognition Papers</title>
+  <title>{html.escape(e["title"])} | Brain, Body &amp; Cognition Outputs</title>
   <meta name="description" content="{html.escape(short_summary(e["abstract"], 180))}">
 {chr(10).join(meta_lines)}
   <link rel="icon" type="image/png" href="../assets/bbc-logo.png">
@@ -544,10 +548,10 @@ def render_paper_page(e: dict) -> str:
       <div class="wp-brand-wrap">
         <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="../assets/bbc-logo.png" alt="Brain, Body &amp; Cognition" width="30" height="30"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
         <span class="wp-brand-sep">/</span>
-        <a class="wp-brand-series" href="../">papers</a>
+        <a class="wp-brand-series" href="../">outputs</a>
       </div>
       <nav class="wp-topbar-links" aria-label="Site links">
-        <a class="active" aria-current="page" href="../">papers</a>
+        <a class="active" aria-current="page" href="../">outputs</a>
         <a href="https://brain-body-cognition.github.io/phrenic/">phrenic</a>
         <a href="https://brain-body-cognition.github.io/neuroresp/">neuroresp</a>
         <a href="https://github.com/brain-body-cognition">GitHub</a>
@@ -567,7 +571,7 @@ def render_paper_page(e: dict) -> str:
         <div class="abstract-label">Abstract</div>
         <p>{html.escape(e["abstract"])}</p>
       </section>
-      <p class="back-row"><a href="../">&larr; Back to all papers</a></p>
+      <p class="back-row"><a href="../">&larr; Back to all outputs</a></p>
     </main>
     <aside class="rail" aria-label="Downloads and citation">
       <div class="card">
@@ -796,6 +800,10 @@ def main():
 
     # Insert full-web working papers at top of 2026 (newest working paper first)
     all_items.extend([wp02, wp01])
+    for item in all_items:
+        item["resource_type"] = "publication"
+        item["type_label"] = TYPE_NAMES["publication"]
+    all_items.extend(build_output_items(ROOT, SITE_URL))
     status_rank = {"working-paper": 0, "preprint": 1, "published": 2}
     def wp_sort_num(item):
         num = item.get("number") or ""
@@ -818,7 +826,11 @@ def main():
         cards = []
         for it in by_year[y]:
             links = []
-            if it["edition"] == "full-web":
+            if it["edition"] == "resource-record":
+                links.append(f'<a class="primary" href="{it["slug"]}/">View dataset</a>')
+                links.append(f'<a href="{html.escape(it["urls"]["download"])}"><span>CSV</span></a>')
+                links.append(f'<a href="{html.escape(it["urls"]["source"])}">{icon_svg("github")}<span>Source ↗</span></a>')
+            elif it["edition"] == "full-web":
                 links.append(f'<a class="primary" href="{it["slug"]}/">Read</a>')
                 links.append(f'<a href="{it["slug"]}/paper.pdf">{icon_svg("pdf")}<span>PDF</span></a>')
                 for lbl, href in it.get("extra_links", []):
@@ -845,8 +857,13 @@ def main():
                 if it.get("zenodo_url"):
                     links.append(f'<a href="{html.escape(it["zenodo_url"])}">{icon_svg("zenodo")}<span>Zenodo ↗</span></a>')
 
-            cards.append(f"""      <article class="paper-card" data-status="{it["status"]}">
-        <div class="paper-meta"><span>{html.escape(it["meta_line"])}</span><span class="status-label status-{it["status"]}">{it["status_label"]}</span></div>
+            badge = (
+                f'<span class="status-label status-{it["status"]}">{it["status_label"]}</span>'
+                if it["resource_type"] == "publication"
+                else f'<span class="status-label type-{it["resource_type"]}">{html.escape(it["type_label"])}</span>'
+            )
+            cards.append(f"""      <article class="paper-card" data-type="{it["resource_type"]}" data-status="{it["status"] or ""}">
+        <div class="paper-meta"><span>{html.escape(it["meta_line"])}</span>{badge}</div>
         <h3 class="paper-title"><a href="{it["slug"]}/">{html.escape(it["title"])}</a></h3>
         <p class="paper-authors">{html.escape(it["authors_display"])}</p>
         <p class="paper-summary">{it["summary_html"]}</p>
@@ -867,16 +884,22 @@ def main():
     n_pre = sum(1 for i in all_items if i["status"] == "preprint")
     n_wp = sum(1 for i in all_items if i["status"] == "working-paper")
 
+    type_filters = []
+    for kind, label in RESOURCE_TYPES.items():
+        count = sum(it["resource_type"] == kind for it in all_items)
+        disabled = ' disabled title="No entries yet"' if not count else ""
+        type_filters.append(f'<button type="button" class="filter-btn" data-filter="{kind}" aria-pressed="false"{disabled}>{label} ({count})</button>')
+
     index_html = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Papers | Brain, Body &amp; Cognition</title>
-  <meta name="description" content="Working papers, preprints, and published articles from Brain, Body &amp; Cognition at the University of Hull.">
+  <title>Outputs | Brain, Body &amp; Cognition</title>
+  <meta name="description" content="Research publications, datasets, software, presentations and other outputs from Brain, Body &amp; Cognition at the University of Hull.">
   <link rel="icon" type="image/png" href="assets/bbc-logo.png">
-  <link rel="alternate" type="application/json" href="catalog.json" title="Papers catalog (JSON)">
-  <link rel="alternate" type="text/plain" href="llms.txt" title="Papers index (llms.txt)">
+  <link rel="alternate" type="application/json" href="catalog.json" title="Outputs catalog (JSON)">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Outputs index (llms.txt)">
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/theme.css">
   <script>if(localStorage.getItem('bbc-papers-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
@@ -917,7 +940,13 @@ def main():
     .hero h1 {{ font-family: var(--wp-serif); font-weight: 600; letter-spacing: -0.015em; color: var(--wp-ink); font-size: 1.95rem; line-height: 1.2; margin: 0 0 0.65rem 0; }}
     .hero p {{ margin: 0; max-width: 740px; color: var(--wp-muted); font-size: 0.98rem; }}
     .hero a {{ color: var(--wp-teal); text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 2.5px; }}
-    .filter-bar {{ display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.8rem; }}
+    .filter-controls {{ margin-bottom: 1.8rem; }}
+    .filter-label {{ font-size: 0.74rem; font-weight: 650; color: var(--wp-muted); margin: 0 0 0.38rem; }}
+    .filter-bar {{ display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.95rem; }}
+    .filter-bar[hidden] {{ display: none; }}
+    .filter-btn:disabled {{ opacity: 0.48; cursor: default; }}
+    .filter-count {{ font-size: 0.8rem; color: var(--wp-muted); margin: 0; }}
+    .status-label.type-dataset {{ background: #5b4681; }}
     .filter-btn {{ font-family: var(--wp-sans); font-size: 0.8rem; font-weight: 550; padding: 0.36rem 0.82rem; border-radius: 4px; border: 1px solid #d8dde4; background: #ffffff; color: var(--wp-muted); cursor: pointer; }}
     .filter-btn.active {{ background: var(--wp-btn); border-color: var(--wp-btn); color: #ffffff; }}
     .filter-btn:not(.active):hover {{ border-color: var(--wp-btn); color: var(--wp-ink); }}
@@ -965,10 +994,10 @@ def main():
       <div class="wp-brand-text">
         <a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="assets/bbc-logo.png" alt="Brain, Body &amp; Cognition" width="30" height="30"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a>
         <span class="wp-brand-sep">/</span>
-        <a class="wp-brand-series" href="./">papers</a>
+        <a class="wp-brand-series" href="./">outputs</a>
       </div>
       <nav class="wp-topbar-links" aria-label="Site links">
-        <a class="active" aria-current="page" href="./">papers</a>
+        <a class="active" aria-current="page" href="./">outputs</a>
         <a href="https://brain-body-cognition.github.io/phrenic/">phrenic</a>
         <a href="https://brain-body-cognition.github.io/neuroresp/">neuroresp</a>
         <a href="https://github.com/brain-body-cognition">GitHub</a>
@@ -977,23 +1006,32 @@ def main():
   </div>
   <main class="container">
     <section class="hero">
-      <h1>Papers</h1>
-      <p>Working papers, preprints, and published articles from Brain, Body &amp; Cognition at the University of Hull, led by <a href="https://shanelindsay.github.io/">Shane Lindsay</a>.</p>
+      <h1>Outputs</h1>
+      <p>A catalogue of research publications, datasets, software, presentations and other outputs from Brain, Body &amp; Cognition at the University of Hull, led by <a href="https://shanelindsay.github.io/">Shane Lindsay</a>.</p>
     </section>
-    <div id="status-filters" class="filter-bar" role="tablist" aria-label="Filter papers by status">
-      <button type="button" class="filter-btn active" data-filter="all">All ({n_all})</button>
-      <button type="button" class="filter-btn" data-filter="published">Published ({n_pub})</button>
-      <button type="button" class="filter-btn" data-filter="preprint">Preprints ({n_pre})</button>
-      <button type="button" class="filter-btn" data-filter="working-paper">Working papers ({n_wp})</button>
+    <div class="filter-controls">
+      <p class="filter-label" id="type-label">Resource type</p>
+      <div id="type-filters" class="filter-bar" role="group" aria-labelledby="type-label">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All ({n_all})</button>
+        {chr(10).join(type_filters)}
+      </div>
+      <p class="filter-label" id="stage-label">Publication category</p>
+      <div id="status-filters" class="filter-bar" role="group" aria-labelledby="stage-label">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All publication categories</button>
+        <button type="button" class="filter-btn" data-filter="published" aria-pressed="false">Published ({n_pub})</button>
+        <button type="button" class="filter-btn" data-filter="preprint" aria-pressed="false">Preprints ({n_pre})</button>
+        <button type="button" class="filter-btn" data-filter="working-paper" aria-pressed="false">Working papers ({n_wp})</button>
+      </div>
+      <p class="filter-count" id="filter-count" aria-live="polite">{n_all} outputs</p>
     </div>
 {chr(10).join(sections_html)}
   </main>
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <p>Each entry links to its archived PDF, official record, and code or data repository where available. See the <a href="about.html">About</a> page for versioning and open-science notes.</p>
+      <p>Entries link to their files, official records and related research where available. See the <a href="about.html">About</a> page for versioning and open-science notes.</p>
       <div class="site-footer-links">
         <a href="https://brain-body-cognition.github.io/">Brain, Body &amp; Cognition</a>
-        <a href="about.html">About Papers</a>
+        <a href="about.html">About Outputs</a>
         <a href="https://shanelindsay.github.io/">Shane Lindsay</a>
         <a href="https://github.com/brain-body-cognition">GitHub</a>
       </div>
@@ -1002,22 +1040,44 @@ def main():
   <script>
   document.addEventListener("DOMContentLoaded", function () {{
     var groups = Array.prototype.slice.call(document.querySelectorAll(".year-group"));
-    var bar = document.getElementById("status-filters");
-    if (!bar) return;
-    bar.querySelectorAll(".filter-btn").forEach(function (btn) {{
-      btn.addEventListener("click", function () {{
-        var f = btn.getAttribute("data-filter");
-        bar.querySelectorAll(".filter-btn").forEach(function (b) {{ b.classList.toggle("active", b === btn); }});
-        groups.forEach(function (g) {{
-          var visible = 0;
-          g.querySelectorAll(".paper-card").forEach(function (c) {{
-            var show = (f === "all" || c.getAttribute("data-status") === f);
-            c.hidden = !show;
-            if (show) visible += 1;
-          }});
-          g.hidden = (visible === 0);
-        }});
+    var typeBar = document.getElementById("type-filters");
+    var statusBar = document.getElementById("status-filters");
+    var stageLabel = document.getElementById("stage-label");
+    var count = document.getElementById("filter-count");
+    var type = "all", status = "all";
+    function mark(bar, value) {{
+      bar.querySelectorAll(".filter-btn").forEach(function (b) {{
+        var active = b.getAttribute("data-filter") === value;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
       }});
+    }}
+    function update() {{
+      var publicationEligible = (type === "all" || type === "publication");
+      if (!publicationEligible) status = "all";
+      statusBar.hidden = stageLabel.hidden = !publicationEligible;
+      mark(typeBar, type); mark(statusBar, status);
+      var total = 0;
+      groups.forEach(function (g) {{
+        var visible = 0;
+        g.querySelectorAll(".paper-card").forEach(function (c) {{
+          var show = (type === "all" || c.getAttribute("data-type") === type) &&
+                     (status === "all" || c.getAttribute("data-status") === status);
+          c.hidden = !show;
+          if (show) visible += 1;
+        }});
+        total += visible;
+        g.hidden = (visible === 0);
+      }});
+      count.textContent = total + (total === 1 ? " output" : " outputs");
+    }}
+    typeBar.addEventListener("click", function (event) {{
+      if (!event.target.matches(".filter-btn") || event.target.disabled) return;
+      type = event.target.getAttribute("data-filter"); status = "all"; update();
+    }});
+    statusBar.addEventListener("click", function (event) {{
+      if (!event.target.matches(".filter-btn") || event.target.disabled) return;
+      status = event.target.getAttribute("data-filter"); update();
     }});
   }});
   </script>
@@ -1031,6 +1091,7 @@ def main():
     for it in all_items:
         rec = {
             "id": it["id"],
+            "resource_type": it["resource_type"],
             "status": it["status"],
             "peer_reviewed": it["peer_reviewed"],
             "edition": it["edition"],
@@ -1048,31 +1109,36 @@ def main():
             if it.get("license_code"):
                 rec["license_code"] = it["license_code"]
             rec["keywords"] = it["keywords"]
+        if it["resource_type"] != "publication":
+            for key in ("description", "record_state", "source_commit", "license", "keywords", "files", "sources", "related", "source_repository"):
+                rec[key] = it[key]
         catalog_papers.append(rec)
 
     catalog = {
-        "series": "Brain, Body & Cognition Papers",
+        "series": "Brain, Body & Cognition Outputs",
         "institution": "University of Hull",
         "lead": "Shane Lindsay",
         "site_url": SITE_URL,
         "repository": "https://github.com/brain-body-cognition/papers",
-        "updated": "2026-12-09",
-        "papers": catalog_papers,
+        "updated": "2026-12-10",
+        "resource_types": RESOURCE_TYPES,
+        "outputs": catalog_papers,
+        "papers": [rec for rec in catalog_papers if rec["resource_type"] == "publication"],
     }
     (ROOT / "catalog.json").write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # Rebuild llms.txt
     llms_lines = [
-        "# Brain, Body & Cognition Papers",
+        "# Brain, Body & Cognition Outputs",
         "",
-        "> Working papers, preprints, and published articles from Brain, Body & Cognition (University of Hull, led by Shane Lindsay). New working papers and preprints ship as unified HTML, archival PDF, plain Markdown, and BibTeX bundles; earlier published articles are archived as abstract and PDF editions.",
+        "> Publications, datasets, software, presentations, interactive resources and other outputs from Brain, Body & Cognition (University of Hull, led by Shane Lindsay). New working papers and preprints ship as unified HTML, archival PDF, plain Markdown, and BibTeX bundles; earlier published articles are archived as abstract and PDF editions. Dataset records link to files, source provenance and related research.",
         "",
-        f"- Papers index: {SITE_URL}",
+        f"- Outputs index: {SITE_URL}",
         f"- About: {SITE_URL}about.html",
         f"- Structured catalog (JSON): {SITE_URL}catalog.json",
         "- Repository: https://github.com/brain-body-cognition/papers",
         "",
-        "## Papers",
+        "## Outputs",
         "",
     ]
     for it in all_items:
@@ -1082,6 +1148,8 @@ def main():
             extra.append(f"PDF: {it['urls']['pdf']}")
         if it.get("doi"):
             extra.append(f"DOI: https://doi.org/{it['doi']}")
+        if it["resource_type"] == "dataset":
+            extra.extend([f"CSV: {it['urls']['download']}", f"Source: {it['urls']['source']}"])
         llms_lines.append(f"- [{it['meta_line']}: {it['title']}]({target}): {it['summary_plain']} {' | '.join(extra)}")
     (ROOT / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
 

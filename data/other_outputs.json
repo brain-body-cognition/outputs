@@ -1,0 +1,118 @@
+[
+  {
+    "id": "covariance-matrices-2x2",
+    "resource_type": "dataset",
+    "year": 2026,
+    "title": "Covariance matrices from 2 × 2 within-participant experiments",
+    "authors": [
+      "Shane Lindsay"
+    ],
+    "description": "This dataset contains 344 sample covariance matrices derived from open participant-level data for fully within-participant 2 × 2 designs in 97 published cognitive studies. Comparisons span reaction time, accuracy, choice and response probability, physiological and oculomotor measures, model-derived outcomes and ratings. Each row represents one selected factorial comparison, outcome and participant sample, with sample sizes ranging from 9 to 1,510. It records the four condition means and standard deviations, all six pairwise Pearson correlations, factor-level labels, outcome units, study identifiers and whether the interaction was focal. Together, these statistics reconstruct the full 4 × 4 covariance matrix and allow main effects, interactions and other linear contrasts to be estimated with their sampling variances. The collection provides empirical distributions of covariance structure and design sensitivity for effect-size standardisation, power analysis, simulation and meta-analysis.",
+    "summary": "A collection of 344 covariance matrices from 97 cognitive studies, covering reaction time, accuracy, choice and other outcomes in fully within-participant 2 × 2 designs.",
+    "record_state": "published",
+    "source_commit": "7d3ad8e83033980650e38d91d7e41d3714de16e9",
+    "license": "CC-BY-4.0",
+    "doi": null,
+    "keywords": [
+      "covariance matrices",
+      "within-participant designs",
+      "factorial contrasts",
+      "effect sizes",
+      "meta-analysis",
+      "power"
+    ],
+    "files": [
+      {
+        "label": "Covariance matrices",
+        "format": "CSV",
+        "path": "data/matrices.csv",
+        "role": "data"
+      },
+      {
+        "label": "Data dictionary",
+        "format": "Markdown",
+        "path": "DATA_DICTIONARY.md",
+        "role": "documentation"
+      },
+      {
+        "label": "Supplement and source bibliography",
+        "format": "PDF",
+        "path": "supplement.pdf",
+        "role": "bibliography"
+      },
+      {
+        "label": "CC BY 4.0 licence",
+        "format": "Text",
+        "path": "LICENSE-CC-BY-4.0",
+        "role": "license"
+      }
+    ],
+    "source_repository": "https://github.com/shanelindsay/single-correlation-variance",
+    "sources": [
+      {
+        "label": "OpenCogData (NIMH Data Science and Sharing Team)",
+        "url": "https://github.com/nimh-dsst/OpenCogData",
+        "matrices": 291,
+        "publications": 91
+      },
+      {
+        "label": "Action-sentence compatibility effect (ACE), Morey, Kaschak and colleagues (2022)",
+        "url": "https://osf.io/4dru9/",
+        "matrices": 18,
+        "publications": 1
+      },
+      {
+        "label": "Participant nonnaïveté and reproducibility, Zwaan et al. (2018)",
+        "url": "https://osf.io/b27fd/",
+        "matrices": 18,
+        "publications": 1
+      },
+      {
+        "label": "Self-Regulation Ontology, Eisenberg et al. (2019)",
+        "url": "https://github.com/IanEisenberg/Self_Regulation_Ontology",
+        "matrices": 5,
+        "publications": 1
+      },
+      {
+        "label": "Self-regulation dataset, Bissett et al. (2024)",
+        "url": "https://openneuro.org/datasets/ds004636/",
+        "additional_links": [
+          {
+            "label": "OSF",
+            "url": "https://osf.io/sjvnw/"
+          }
+        ],
+        "matrices": 5,
+        "publications": 1
+      },
+      {
+        "label": "Reliability paradox, Hedge et al. (2018)",
+        "url": "https://osf.io/cwzds/",
+        "matrices": 4,
+        "publications": 1
+      },
+      {
+        "label": "Dual Mechanisms of Cognitive Control (DMCC), Etzel et al. (2022)",
+        "url": "https://openneuro.org/datasets/ds003465/",
+        "matrices": 3,
+        "publications": 1
+      }
+    ],
+    "related": [
+      {
+        "label": "Why a Single Correlation Misstates Effect Variance in Within-Participant Designs",
+        "type": "publication",
+        "stage": "preprint",
+        "url": "https://brain-body-cognition.github.io/papers/lindsay-2026-single-correlation-variance/",
+        "doi": "10.31234/r5spf"
+      },
+      {
+        "label": "Manuscript in preparation (generative meta-analysis of experimental contrasts)",
+        "type": "publication",
+        "stage": "in-preparation",
+        "url": null
+      }
+    ],
+    "date": "2026-12-10"
+  }
+]
