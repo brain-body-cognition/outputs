@@ -554,6 +554,7 @@ def render_paper_page(e: dict) -> str:
         <a class="active" aria-current="page" href="../">outputs</a>
         <a href="https://brain-body-cognition.github.io/phrenic/">phrenic Lab</a>
         <a href="https://brain-body-cognition.github.io/neuroresp/">neuroresp</a>
+        <a href="https://brain-body-cognition.github.io/genma-lab/">GenMA Lab</a>
         <a href="https://github.com/brain-body-cognition">GitHub</a>
       </nav>
     </div>
@@ -1020,6 +1021,7 @@ def main():
         <a class="active" aria-current="page" href="./">outputs</a>
         <a href="https://brain-body-cognition.github.io/phrenic/">phrenic Lab</a>
         <a href="https://brain-body-cognition.github.io/neuroresp/">neuroresp</a>
+        <a href="https://brain-body-cognition.github.io/genma-lab/">GenMA Lab</a>
         <a href="https://github.com/brain-body-cognition">GitHub</a>
       </nav>
     </div>

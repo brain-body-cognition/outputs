@@ -124,7 +124,7 @@ def render_dataset(item, site_url):
   <header class="wp-topbar">
     <div class="wp-topbar-inner">
       <div class="wp-brand-wrap"><a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="../assets/bbc-logo.png" alt="Brain, Body &amp; Cognition" width="30" height="30"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a><span class="wp-brand-sep">/</span><a class="wp-brand-series" href="../">outputs</a></div>
-      <nav class="wp-topbar-links" aria-label="Site links"><a class="active" href="../">outputs</a><a href="https://brain-body-cognition.github.io/phrenic/">phrenic Lab</a><a href="https://brain-body-cognition.github.io/neuroresp/">neuroresp</a><a href="https://github.com/brain-body-cognition">GitHub</a></nav>
+      <nav class="wp-topbar-links" aria-label="Site links"><a class="active" href="../">outputs</a><a href="https://brain-body-cognition.github.io/phrenic/">phrenic Lab</a><a href="https://brain-body-cognition.github.io/neuroresp/">neuroresp</a><a href="https://brain-body-cognition.github.io/genma-lab/">GenMA Lab</a><a href="https://github.com/brain-body-cognition">GitHub</a></nav>
     </div>
   </header>
   <div class="page-grid">
@@ -190,7 +190,7 @@ def render_software(item):
   <header class="wp-topbar">
     <div class="wp-topbar-inner">
       <div class="wp-brand-wrap"><a class="wp-brand" href="https://brain-body-cognition.github.io/"><img src="../assets/bbc-logo.png" alt="Brain, Body &amp; Cognition" width="30" height="30"><span class="wp-brand-name">Brain, Body &amp; Cognition</span></a><span class="wp-brand-sep">/</span><a class="wp-brand-series" href="../">outputs</a></div>
-      <nav class="wp-topbar-links" aria-label="Site links"><a class="active" href="../">outputs</a><a href="https://brain-body-cognition.github.io/phrenic/">phrenic Lab</a><a href="https://brain-body-cognition.github.io/neuroresp/">neuroresp</a><a href="https://github.com/brain-body-cognition">GitHub</a></nav>
+      <nav class="wp-topbar-links" aria-label="Site links"><a class="active" href="../">outputs</a><a href="https://brain-body-cognition.github.io/phrenic/">phrenic Lab</a><a href="https://brain-body-cognition.github.io/neuroresp/">neuroresp</a><a href="https://brain-body-cognition.github.io/genma-lab/">GenMA Lab</a><a href="https://github.com/brain-body-cognition">GitHub</a></nav>
     </div>
   </header>
   <div class="page-grid">

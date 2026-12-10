@@ -132,8 +132,8 @@
     "authors": [
       "Shane Lindsay"
     ],
-    "description": "GenMA models how scientific evidence is generated, from measurement and experimental design through statistical analysis, reporting and publication selection. The Python package synthesises one-degree-of-freedom experimental effects across independent-groups, repeated-measures and factorial designs using study-level test statistics and information about experimental sensitivity. It provides fast random-effects estimation, Bayesian model averaging across effect, heterogeneity and publication-bias models, participant-level simulation, power, sample-size planning and replication prediction. The release includes worked examples and numerical validation.",
-    "summary": "Generative meta-analysis of experimental contrasts, with Bayesian model averaging, simulation, power and replication prediction.",
+    "description": "GenMA models how scientific evidence is generated, from measurement and experimental design through statistical analysis, reporting and publication selection. The Python package currently focuses on synthesising experimental effects across independent-groups, repeated-measures and factorial designs. The current implementation uses one-degree-of-freedom study-level test statistics and information about experimental sensitivity. It provides fast random-effects estimation, Bayesian model averaging across effect, heterogeneity and publication-bias models, participant-level simulation, power, sample-size planning and replication prediction. The release includes worked examples and numerical validation.",
+    "summary": "Generative modelling of scientific evidence, from measurement and experimental design through analysis, reporting and publication selection.",
     "record_state": "published",
     "source_commit": "8cc677a2115bbb81c8282fef01c8215119f3befb",
     "source_repository": "https://github.com/brain-body-cognition/GenMA",
