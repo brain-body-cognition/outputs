@@ -955,6 +955,9 @@ def main():
     .filter-bar[hidden] {{ display: none; }}
     .filter-btn:disabled {{ opacity: 0.48; cursor: default; }}
     .filter-count {{ font-size: 0.8rem; color: var(--wp-muted); margin: 0; }}
+    .filter-options {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.2rem; }}
+    .abstract-toggle {{ display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--wp-muted); font-weight: 550; cursor: pointer; }}
+    .abstract-toggle input {{ margin: 0; width: 1rem; height: 1rem; accent-color: var(--wp-teal); cursor: pointer; }}
     .status-label.type-dataset {{ background: #5b4681; }}
     .filter-btn {{ font-family: var(--wp-sans); font-size: 0.8rem; font-weight: 550; padding: 0.36rem 0.82rem; border-radius: 4px; border: 1px solid #d8dde4; background: #ffffff; color: var(--wp-muted); cursor: pointer; }}
     .filter-btn.active {{ background: var(--wp-btn); border-color: var(--wp-btn); color: #ffffff; }}
@@ -1034,7 +1037,10 @@ def main():
         <button type="button" class="filter-btn" data-filter="preprint" aria-pressed="false">Preprints ({n_pre})</button>
         <button type="button" class="filter-btn" data-filter="working-paper" aria-pressed="false">Working papers ({n_wp})</button>
       </div>
-      <p class="filter-count" id="filter-count" aria-live="polite">{n_all} outputs</p>
+      <div class="filter-options">
+        <p class="filter-count" id="filter-count" aria-live="polite">{n_all} outputs</p>
+        <label class="abstract-toggle"><input type="checkbox" id="show-abstracts"> Show abstracts</label>
+      </div>
     </div>
 {chr(10).join(sections_html)}
   </main>
@@ -1056,6 +1062,19 @@ def main():
     var statusBar = document.getElementById("status-filters");
     var stageLabel = document.getElementById("stage-label");
     var count = document.getElementById("filter-count");
+    var abstractToggle = document.getElementById("show-abstracts");
+    var abstracts = Array.prototype.slice.call(document.querySelectorAll(".paper-abstract"));
+    function syncAbstractToggle() {{
+      var opened = abstracts.filter(function (d) {{ return d.open; }}).length;
+      abstractToggle.checked = abstracts.length > 0 && opened === abstracts.length;
+      abstractToggle.indeterminate = opened > 0 && opened < abstracts.length;
+    }}
+    abstractToggle.addEventListener("change", function () {{
+      var open = abstractToggle.checked;
+      abstracts.forEach(function (d) {{ d.open = open; }});
+    }});
+    abstracts.forEach(function (d) {{ d.addEventListener("toggle", syncAbstractToggle); }});
+    syncAbstractToggle();
     var type = "all", status = "all";
     function mark(bar, value) {{
       bar.querySelectorAll(".filter-btn").forEach(function (b) {{
