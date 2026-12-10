@@ -58,7 +58,7 @@ def format_working_paper(wp: dict) -> str:
     if urls.get("target_article"):
         links.append(("Target article", urls["target_article"]))
     if urls.get("explainer"):
-        links.append(("phrenic web", urls["explainer"]))
+        links.append(("phrenic Lab", urls["explainer"]))
     if urls.get("code"):
         links.append(("Code", urls["code"]))
     label = f"Working Paper {num}" if num else "Working Paper"
@@ -109,7 +109,7 @@ def build_publications_md() -> str:
     lines.extend([
         "## Software & data",
         "",
-        "Lindsay, S. (2026). *phrenic: Mechanistic modelling and detection of human breathing across physiological sensors* [Computer software]. [phrenic web](https://brain-body-cognition.github.io/phrenic/), [Overview]({{ '/software/' | relative_url }}), [Documentation](https://brain-body-cognition.github.io/phrenic/docs/), [GitHub](https://github.com/brain-body-cognition/phrenic), [PyPI](https://pypi.org/project/phrenic/)",
+        "Lindsay, S. (2026). *phrenic: Mechanistic modelling and detection of human breathing across physiological sensors* [Computer software]. [phrenic Lab](https://brain-body-cognition.github.io/phrenic/), [Overview]({{ '/software/' | relative_url }}), [Documentation](https://brain-body-cognition.github.io/phrenic/docs/), [GitHub](https://github.com/brain-body-cognition/phrenic), [PyPI](https://pypi.org/project/phrenic/)",
         "",
         "Lindsay, S. (2026). *neuroresp: Open-source Python toolkit for measuring and modelling human breathing in neuroimaging and physiology* [Computer software]. Zenodo. [DOI](https://doi.org/10.5281/zenodo.24832244), [Overview]({{ '/software/' | relative_url }}), [Documentation](https://brain-body-cognition.github.io/neuroresp/), [PyPI](https://pypi.org/project/neuroresp/), [GitHub](https://github.com/brain-body-cognition/neuroresp)",
         "",

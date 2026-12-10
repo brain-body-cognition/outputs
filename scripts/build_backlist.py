@@ -552,7 +552,7 @@ def render_paper_page(e: dict) -> str:
       </div>
       <nav class="wp-topbar-links" aria-label="Site links">
         <a class="active" aria-current="page" href="../">outputs</a>
-        <a href="https://brain-body-cognition.github.io/phrenic/">phrenic</a>
+        <a href="https://brain-body-cognition.github.io/phrenic/">phrenic Lab</a>
         <a href="https://brain-body-cognition.github.io/neuroresp/">neuroresp</a>
         <a href="https://github.com/brain-body-cognition">GitHub</a>
       </nav>
@@ -685,7 +685,7 @@ def main():
         "doi": None,
         "license_code": "MIT",
         "extra_links": [
-            ("phrenic web ↗", "https://brain-body-cognition.github.io/phrenic/"),
+            ("phrenic Lab ↗", "https://brain-body-cognition.github.io/phrenic/"),
             ("Code ↗", "https://github.com/brain-body-cognition/phrenic"),
         ],
         "urls": {
@@ -1013,7 +1013,7 @@ def main():
       </div>
       <nav class="wp-topbar-links" aria-label="Site links">
         <a class="active" aria-current="page" href="./">outputs</a>
-        <a href="https://brain-body-cognition.github.io/phrenic/">phrenic</a>
+        <a href="https://brain-body-cognition.github.io/phrenic/">phrenic Lab</a>
         <a href="https://brain-body-cognition.github.io/neuroresp/">neuroresp</a>
         <a href="https://github.com/brain-body-cognition">GitHub</a>
       </nav>
