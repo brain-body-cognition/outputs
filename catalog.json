@@ -4,7 +4,7 @@
   "lead": "Shane Lindsay",
   "site_url": "https://brain-body-cognition.github.io/outputs/",
   "repository": "https://github.com/brain-body-cognition/outputs",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "resource_types": {
     "publication": "Publications",
     "dataset": "Datasets",
@@ -37,6 +37,25 @@
         "pdf": "https://brain-body-cognition.github.io/outputs/lindsay-2027-fast-mapping-accelerate-lexical/paper.pdf",
         "doi": "https://doi.org/10.1016/j.jml.2026.104815"
       }
+    },
+    {
+      "id": "lindsay-2026-publication-bias-corrections",
+      "resource_type": "publication",
+      "publication_category": "preprint",
+      "manuscript_stage": null,
+      "revision_round": null,
+      "version": null,
+      "versions": [],
+      "status": "preprint",
+      "peer_reviewed": false,
+      "edition": "citation-only",
+      "year": 2026,
+      "date": "2026-12-11",
+      "title": "Publication Bias Corrections Fail for Within-Participant Standardised Mean Differences",
+      "authors": [
+        "Shane Lindsay"
+      ],
+      "urls": {}
     },
     {
       "id": "recent-remote-cue-generalisation",
@@ -1525,6 +1544,25 @@
         "pdf": "https://brain-body-cognition.github.io/outputs/lindsay-2027-fast-mapping-accelerate-lexical/paper.pdf",
         "doi": "https://doi.org/10.1016/j.jml.2026.104815"
       }
+    },
+    {
+      "id": "lindsay-2026-publication-bias-corrections",
+      "resource_type": "publication",
+      "publication_category": "preprint",
+      "manuscript_stage": null,
+      "revision_round": null,
+      "version": null,
+      "versions": [],
+      "status": "preprint",
+      "peer_reviewed": false,
+      "edition": "citation-only",
+      "year": 2026,
+      "date": "2026-12-11",
+      "title": "Publication Bias Corrections Fail for Within-Participant Standardised Mean Differences",
+      "authors": [
+        "Shane Lindsay"
+      ],
+      "urls": {}
     },
     {
       "id": "recent-remote-cue-generalisation",
