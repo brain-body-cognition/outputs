@@ -55,7 +55,10 @@
       "authors": [
         "Shane Lindsay"
       ],
-      "urls": {}
+      "urls": {
+        "doi": "https://doi.org/10.31234/7uq8w_v1",
+        "psyarxiv": "https://www.psyarxiv.org/preprint/7uq8w/v1"
+      }
     },
     {
       "id": "recent-remote-cue-generalisation",
@@ -1563,7 +1566,10 @@
       "authors": [
         "Shane Lindsay"
       ],
-      "urls": {}
+      "urls": {
+        "doi": "https://doi.org/10.31234/7uq8w_v1",
+        "psyarxiv": "https://www.psyarxiv.org/preprint/7uq8w/v1"
+      }
     },
     {
       "id": "recent-remote-cue-generalisation",
