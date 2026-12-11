@@ -134,7 +134,8 @@
       "edition": "abstract-pdf",
       "year": 2026,
       "date": "2026",
-      "title": "Why a Single Correlation Misstates Effect Variance in Within-Participant Designs",
+      "title": "Why One Correlation Is Not Enough for Within-Participant Factorial Designs",
+      "preprint_title": "Why a Single Correlation Misstates Effect Variance in Within-Participant Designs",
       "authors": [
         "Shane Lindsay"
       ],
@@ -379,7 +380,7 @@
       ],
       "related": [
         {
-          "label": "Why a Single Correlation Misstates Effect Variance in Within-Participant Designs",
+          "label": "Why One Correlation Is Not Enough for Within-Participant Factorial Designs",
           "type": "publication",
           "stage": "preprint",
           "url": "https://brain-body-cognition.github.io/outputs/lindsay-2026-single-correlation-variance/",
@@ -1641,7 +1642,8 @@
       "edition": "abstract-pdf",
       "year": 2026,
       "date": "2026",
-      "title": "Why a Single Correlation Misstates Effect Variance in Within-Participant Designs",
+      "title": "Why One Correlation Is Not Enough for Within-Participant Factorial Designs",
+      "preprint_title": "Why a Single Correlation Misstates Effect Variance in Within-Participant Designs",
       "authors": [
         "Shane Lindsay"
       ],
