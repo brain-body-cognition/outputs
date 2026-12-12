@@ -361,12 +361,14 @@ def make_ris(e: dict) -> str:
 def render_paper_page(e: dict) -> str:
     has_pdf = (ROOT / e["slug"] / "paper.pdf").exists()
     is_pub = e["status"] == "published"
-    badge_text = "Published" if is_pub else "Preprint"
-    badge_cls = "eyebrow-status status-published" if is_pub else "eyebrow-status status-preprint"
+    accepted = not is_pub and bool(e.get("accepted_journal"))
+    badge_text = "Published" if is_pub else ("Accepted" if accepted else "Preprint")
+    badge_cls = "eyebrow-status status-published" if is_pub else ("eyebrow-status status-accepted" if accepted else "eyebrow-status status-preprint")
     venue_label = e.get("journal") or strip_md(e["venue_md"]).split(",")[0].strip()
     if not venue_label or venue_label.lower().startswith("manuscript"):
         venue_label = "Preprint"
     eyebrow_venue = f"{venue_label}, {e['year']}" if is_pub else preprint_venue_label(e)
+    eyebrow_venue_html = f'\n        <span>{html.escape(eyebrow_venue)}</span>' if not accepted else ""
     authors_disp = format_authors_display(e)
     apa_plain = make_apa_plain(e)
     apa_html = md_italics_to_html(e["cite_md"]).rstrip(".") + (
@@ -567,8 +569,7 @@ def render_paper_page(e: dict) -> str:
   <div class="page-grid">
     <main>
       <div class="eyebrow">
-        <span class="{badge_cls}">{badge_text}</span>
-        <span>{html.escape(eyebrow_venue)}</span>
+        <span class="{badge_cls}">{badge_text}</span>{eyebrow_venue_html}
       </div>
       <h1>{html.escape(e["title"])}</h1>
       <p class="authors">{html.escape(authors_disp)}</p>
