@@ -286,7 +286,8 @@ def make_bibtex(e: dict) -> str:
             f"  author = {{{author_bib}}},",
             f"  title = {{{e['title']}}},",
             f"  year = {{{e['year']}}},",
-            f"  howpublished = {{Preprint / manuscript under review}},",
+            ("  howpublished = {PsyArXiv preprint}," if e.get("accepted_journal")
+             else "  howpublished = {Preprint / manuscript under review},"),
         ]
         if e.get("doi"):
             lines.append(f"  doi = {{{e['doi']}}},")
@@ -339,7 +340,11 @@ def make_ris(e: dict) -> str:
         lines.append(f"AU  - {a}")
     lines.append(f"TI  - {e['title']}")
     venue = e.get("journal") or strip_md(e["venue_md"]).split(",")[0].strip()
-    if venue:
+    if e.get("accepted_journal") and e["status"] == "preprint":
+        lines.append("PB  - PsyArXiv")
+        if e.get("psyarxiv"):
+            lines.append(f"UR  - {e['psyarxiv']}")
+    elif venue:
         lines.append(f"JO  - {venue}")
     lines.append(f"PY  - {e['year']}")
     if e.get("volume"):
@@ -754,7 +759,10 @@ def main():
         venue_short = e.get("journal") or strip_md(e["venue_md"]).split(",")[0].strip()
         if not venue_short or venue_short.lower().startswith("manuscript"):
             venue_short = "Preprint / under review"
-        meta_line = f"{venue_short}, {e['year']}" if is_pub else preprint_venue_label(e)
+        accepted_journal = e.get("accepted_journal") if not is_pub else None
+        meta_line = f"{venue_short}, {e['year']}" if is_pub else (
+            f"Accepted at {accepted_journal}" if accepted_journal else preprint_venue_label(e)
+        )
         urls = {
             "html": f"{SITE_URL}{e['slug']}/",
             "bibtex": f"{SITE_URL}{e['slug']}/paper.bib",
@@ -783,7 +791,8 @@ def main():
             "year": e["year"],
             "date": str(e["year"]),
             "meta_line": meta_line,
-            "status_label": "Published" if is_pub else "Preprint",
+            "status_label": "Published" if is_pub else ("Accepted" if accepted_journal else "Preprint"),
+            "accepted_journal": accepted_journal,
             "title": e["title"],
             "authors_display": format_authors_display(e),
             "authors": e.get("cr_authors") or [e["authors_apa"]],
@@ -875,6 +884,8 @@ def main():
                 if it["resource_type"] == "publication"
                 else f'<span class="status-label type-{it["resource_type"]}">{html.escape(it["type_label"])}</span>'
             )
+            if it.get("accepted_journal"):
+                badge = ""  # The venue line already states the acceptance.
             abstract = it.get("abstract") or (it.get("description") if it["resource_type"] != "publication" else None)
             disclosure = (f'<details class="paper-abstract"><summary>Abstract</summary><p>{html.escape(abstract)}</p></details>' if abstract else "")
             cards.append(f"""      <article class="paper-card" data-type="{it["resource_type"]}" data-status="{it["status"] or ""}">
@@ -1140,6 +1151,8 @@ def main():
             "doi": it.get("doi"),
             "urls": it["urls"],
         }
+        if it.get("accepted_journal"):
+            rec["accepted_journal"] = it["accepted_journal"]
         if it.get("number"):
             rec["number"] = it["number"]
             rec["version"] = it["version"]

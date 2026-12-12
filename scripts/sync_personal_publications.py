@@ -42,7 +42,9 @@ def format_backlist_item(e: dict) -> str:
         links.append(("GitHub", e["code_url"]))
     if e.get("zenodo_url"):
         links.append(("Zenodo", e["zenodo_url"]))
-    return f"{cite}. {format_links(links)}"
+    acceptance = (f"Accepted at *{e['accepted_journal']}*. "
+                  if e.get("accepted_journal") and e.get("status") == "preprint" else "")
+    return f"{cite}. {acceptance}{format_links(links)}"
 
 
 def format_working_paper(wp: dict) -> str:
