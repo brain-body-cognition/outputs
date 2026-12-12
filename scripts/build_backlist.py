@@ -853,7 +853,6 @@ def main():
                 links.append(f'<a href="{html.escape(it["urls"]["download"])}"><span>CSV</span></a>')
                 links.append(f'<a href="{html.escape(it["urls"]["source"])}">{icon_svg("github")}<span>Source ↗</span></a>')
             elif it["edition"] == "full-web":
-                links.append(f'<a class="primary" href="{it["urls"]["html"]}">Read</a>')
                 links.append(f'<a href="{it["urls"]["pdf"]}">{icon_svg("pdf")}<span>PDF</span></a>')
                 for lbl, href in it.get("extra_links", []):
                     ico = icon_svg(icon_for_extra(lbl, href))
